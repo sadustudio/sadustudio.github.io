@@ -10,160 +10,186 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #101418; --bg-2: #171d23; --cream: #f4efe6; --soft: rgba(244, 239, 230, .74); --copper: #e9b949; --line: rgba(244, 239, 230, .16); --ease: cubic-bezier(.16, 1, .3, 1); --dock-h: 0px; }
+:root {
+  /* spacing scale */
+  --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  /* rhythm */
+  --sec: var(--s-96); --gutter: var(--s-48); --max: 1184px; --gap: var(--s-16); --head-gap: var(--s-32);
+  /* type scale */
+  --fs-display: clamp(44px, 5.4vw, 76px);
+  --fs-h: clamp(30px, 3.6vw, 48px);
+  --fs-sub: clamp(20px, 1.9vw, 24px);
+  --fs-body: clamp(16px, 1.3vw, 18px);
+  --fs-small: 14px;
+  --fs-tiny: 12px;
+  --lh-tight: 1.12; --lh-body: 1.6;
+  /* colour */
+  --bg: #101418; --surface: #171d23; --text: #f4efe6; --muted: rgba(244, 239, 230, .72); --line: rgba(244, 239, 230, .16); --accent: #e9b949;
+  /* shape */
+  --r-card: 16px; --r-btn: 999px; --bw: 1px; --btn-h: 48px;
+  --ease: cubic-bezier(.16, 1, .3, 1); --dock-h: 0px;
+}
+@media (max-width: 760px) { :root { --sec: var(--s-64); --gutter: var(--s-24); --gap: var(--s-12); --head-gap: var(--s-24); } }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--cream); font-family: 'Tajawal', system-ui, sans-serif; font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--dock-h); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--dock-h); }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
 a { color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
-svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
-.display { font-weight: 800; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-html[lang="en"] .display { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.04; letter-spacing: -.02em; }
+p, h1, h2, h3 { margin: 0; }
 p { text-wrap: pretty; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.display { font-weight: 800; line-height: var(--lh-tight); text-wrap: balance; }
+html[lang="en"] .display { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -.02em; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.label { font-size: var(--fs-tiny); font-weight: 700; line-height: var(--lh-body); color: var(--accent); }
+html[lang="en"] .label { letter-spacing: .12em; text-transform: uppercase; }
+.muted { color: var(--muted); }
 
-.preview-bar { position: relative; z-index: 5; background: var(--copper); color: #101418; font-size: 13px; font-weight: 500; line-height: 1.45; text-align: center; padding: 7px 16px; }
+.preview-bar { background: var(--accent); color: var(--bg); font-size: var(--fs-small); font-weight: 500; line-height: 1.45; text-align: center; padding: var(--s-8) var(--s-16); }
+
+/* buttons: two styles */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8); min-height: var(--btn-h); padding: 0 var(--s-24); border-radius: var(--r-btn); border: var(--bw) solid var(--accent); font: inherit; font-size: var(--fs-small); font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .25s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-fill { background: var(--accent); color: var(--bg); }
+.btn-fill:hover { background: var(--text); border-color: var(--text); }
+.btn-line { background: transparent; color: var(--text); border-color: var(--line); }
+.btn-line:hover { border-color: var(--accent); color: var(--accent); }
 
 /* header */
-.top { position: absolute; z-index: 4; inset-inline: 0; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
-.brand { font-size: 24px; font-weight: 800; text-decoration: none; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); padding-block: var(--s-16); }
+.brand { font-size: var(--fs-sub); font-weight: 800; text-decoration: none; }
 html[lang="en"] .brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.nav { display: flex; align-items: center; gap: 24px; font-size: 16px; font-weight: 500; }
-.nav a { text-decoration: none; opacity: .86; transition: opacity .2s, color .2s; }
-.nav a:hover { opacity: 1; color: var(--copper); }
-.lang { font: inherit; font-size: 14px; cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(244, 239, 230, .45); background: rgba(16, 20, 24, .45); color: var(--cream); transition: background .2s, color .2s, transform .2s var(--ease); }
-.lang:hover { background: var(--cream); color: var(--bg); }
-.lang:active { transform: scale(.96); }
-@media (max-width: 640px) { .nav a { display: none; } }
+.nav { display: flex; align-items: center; gap: var(--s-24); font-size: var(--fs-small); font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--accent); }
+@media (max-width: 520px) { .nav a { display: none; } }
 
-/* hero */
-.hero { position: relative; min-height: min(100svh, 880px); display: grid; align-items: end; overflow: hidden; }
-.hero-img { position: absolute; inset: -6% 0; }
-.hero-zoom { width: 100%; height: 100%; transform-origin: 50% 60%; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 20, 24, .6) 0%, rgba(16, 20, 24, .18) 32%, rgba(16, 20, 24, .55) 62%, rgba(16, 20, 24, .96) 100%); }
-.hero-body { position: relative; z-index: 2; padding: 140px 0 clamp(40px, 7vw, 80px); }
-.rating { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 14px 7px 12px; border-radius: 999px; background: rgba(16, 20, 24, .72); border: 1px solid var(--line); font-size: 14px; line-height: 1.3; text-decoration: none; transition: border-color .2s, transform .25s var(--ease); }
-.rating:hover { border-color: var(--copper); }
-.rating:active { transform: scale(.97); }
-.rating b { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; direction: ltr; unicode-bidi: isolate; }
-.rating .stars { width: 86px; height: 16px; flex: none; }
-html[dir="rtl"] .rating .stars { transform: scaleX(-1); }
-.rating .meta { color: var(--soft); }
-.rating .meta .n { direction: ltr; unicode-bidi: isolate; }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--copper); }
-.eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--copper); }
-html[lang="en"] .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
-h1 { margin: 0; font-size: clamp(50px, 12vw, 138px); }
-.mask { display: block; overflow: hidden; padding-block: .08em; }
-.mask > span { display: block; }
-.tagline { margin: 16px 0 0; max-width: 26ch; font-size: clamp(15px, 2vw, 19px); font-weight: 500; line-height: 1.5; letter-spacing: .18em; color: var(--soft); direction: ltr; unicode-bidi: isolate; }
-html[dir="rtl"] .tagline { text-align: right; }
-.tagline-sub { margin: 6px 0 0; max-width: 30ch; font-size: clamp(18px, 2.3vw, 22px); line-height: 1.5; color: var(--soft); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 28px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; border: 1px solid var(--cream); transition: transform .25s var(--ease), background .2s, color .2s, border-color .2s; }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: scale(.97); }
-.btn-solid { background: var(--cream); color: var(--bg); }
-.btn-solid:hover { background: var(--copper); border-color: var(--copper); color: var(--bg); }
-.btn-line { background: rgba(16, 20, 24, .3); }
-.btn-line:hover { background: var(--cream); color: var(--bg); }
-.btn-accent { background: var(--copper); border-color: var(--copper); color: #101418; }
-.btn-accent:hover { background: var(--cream); border-color: var(--cream); }
-@media (max-width: 520px) { .cta .btn { flex: 1 1 0; padding: 0 16px; } }
+/* bento */
+.bento-sec { padding-bottom: var(--sec); }
+.bento { display: grid; gap: var(--gap); grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(208px, auto);
+  grid-template-areas:
+    "big big name name"
+    "big big rate ig"
+    "sm1 dir sm2 sm2"; }
+.t { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--surface); border: var(--bw) solid var(--line); }
+.t-pad { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-16); padding: var(--s-24); }
+a.t { text-decoration: none; transition: border-color .2s, transform .3s var(--ease); }
+a.t:hover { border-color: var(--accent); transform: translateY(-4px); }
+a.t:active { transform: scale(.98); }
+.t-photo { border: 0; }
+.t-photo img { transition: transform 1.1s var(--ease); }
+.t-photo:hover img { transform: scale(1.05); }
+.t-photo figcaption { position: absolute; z-index: 1; inset-inline: var(--s-24); bottom: var(--s-24); font-size: var(--fs-sub); font-weight: 800; line-height: var(--lh-tight); }
+html[lang="en"] .t-photo figcaption { font-family: 'Fraunces', serif; font-weight: 600; }
+.t-photo.has-cap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 20, 24, 0) 45%, rgba(16, 20, 24, .85)); }
+figure { margin: 0; }
 
-/* marquee */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 16px 0; background: var(--bg-2); direction: ltr; }
-.track { display: flex; width: max-content; gap: 0; }
-.track span { padding-inline: 22px; font-size: clamp(22px, 3.4vw, 40px); font-weight: 800; white-space: nowrap; }
-html[lang="en"] .track span { font-family: 'Fraunces', serif; font-weight: 500; font-style: normal; }
-.track span:nth-child(even) { color: var(--copper); }
-@media (prefers-reduced-motion: no-preference) { .track { animation: slide 38s linear infinite; } }
-@keyframes slide { to { transform: translateX(-50%); } }
+.t-big { grid-area: big; }
+.t-name { grid-area: name; justify-content: flex-end; }
+.t-rate { grid-area: rate; }
+.t-ig { grid-area: ig; background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.t-ig .label { color: var(--bg); }
+a.t-ig:hover { border-color: var(--text); }
+.t-dir { grid-area: dir; }
+.t-sm1 { grid-area: sm1; }
+.t-sm2 { grid-area: sm2; }
 
-section { padding: clamp(72px, 10vw, 128px) 0; }
-h2 { margin: 0; font-size: clamp(34px, 6vw, 72px); }
-.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
-.head p { margin: 0; max-width: 30ch; color: var(--soft); }
+.t-name h1 { font-size: var(--fs-display); }
+.t-name .tagline { margin-top: var(--s-8); font-size: var(--fs-small); font-weight: 700; letter-spacing: .16em; color: var(--accent); direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .t-name .tagline { text-align: right; }
+.t-name .sub { margin-top: var(--s-4); color: var(--muted); max-width: 36ch; }
 
-/* menu cards */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.card { position: relative; aspect-ratio: 3 / 4.2; border-radius: 18px; overflow: hidden; background: var(--bg-2); transition: transform .35s var(--ease); }
-.card:nth-child(even) { margin-top: 44px; }
-.card img { transition: transform 1.1s var(--ease); }
-.card:hover img { transform: scale(1.07); }
-.card:active { transform: scale(.98); }
-.card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 20, 24, 0) 40%, rgba(16, 20, 24, .55) 68%, rgba(16, 20, 24, .94)); }
-.card h3 { position: absolute; z-index: 1; inset-inline: 18px; bottom: 18px; margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
-.card h3::before { content: ''; display: block; width: 28px; height: 2px; margin-bottom: 10px; background: var(--copper); transform-origin: right; transition: transform .4s var(--ease); }
-html[lang="en"] .card h3::before { transform-origin: left; }
-.card:hover h3::before { transform: scaleX(1.6); }
-html[lang="en"] .card h3 { font-family: 'Fraunces', serif; font-weight: 600; }
-@media (max-width: 860px) {
-  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { scroll-snap-align: center; }
-  .card:nth-child(even) { margin-top: 0; }
+.t-rate .score { display: flex; align-items: baseline; gap: var(--s-8); }
+.t-rate b { font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-display); line-height: 1; direction: ltr; unicode-bidi: isolate; }
+.t-rate .of { font-size: var(--fs-sub); color: var(--muted); direction: ltr; unicode-bidi: isolate; }
+.stars { width: 120px; height: 24px; display: block; }
+html[dir="rtl"] .stars { transform: scaleX(-1); }
+.t-rate .meta { margin-top: var(--s-8); font-size: var(--fs-small); color: var(--muted); }
+.t-rate .meta .n { direction: ltr; unicode-bidi: isolate; }
+
+.t-link strong { font-size: var(--fs-sub); font-weight: 800; line-height: var(--lh-tight); }
+html[lang="en"] .t-link strong { font-family: 'Fraunces', serif; font-weight: 600; }
+.t-link .go { display: flex; align-items: center; gap: var(--s-8); font-size: var(--fs-small); font-weight: 500; }
+.t-dir .go { color: var(--muted); }
+
+.intro [data-tile], .intro [data-tile] img { transition: none !important; }
+@media (max-width: 1024px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto;
+    grid-template-areas:
+      "name name"
+      "big big"
+      "rate rate"
+      "ig dir"
+      "sm1 sm1"
+      "sm2 sm2"; }
+  .t-big { aspect-ratio: 4 / 3; }
+  .t-sm1, .t-sm2 { aspect-ratio: 16 / 10; }
 }
-.swipe { display: none; margin: 12px 0 0; font-size: 14px; color: var(--soft); }
-@media (max-width: 860px) { .swipe { display: block; } }
-.also { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(32px, 5vw, 56px); }
-.also span { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; font-weight: 500; transition: border-color .2s, color .2s; }
-.also span:hover { border-color: var(--copper); color: var(--copper); }
-@media (max-width: 400px) { .also span { padding: 8px 16px; font-size: 15px; } }
+@media (max-width: 760px) {
+  .t-pad { padding: var(--s-16); }
+  .t-link strong { font-size: var(--fs-body); }
+  .t-name { padding-block: var(--s-24); }
+  .t-photo figcaption { inset-inline: var(--s-16); bottom: var(--s-16); }
+  .t-link { min-height: 144px; }
+}
 
-/* room */
-.room { position: relative; padding: 0; min-height: min(92svh, 760px); display: grid; align-items: center; overflow: hidden; }
-.room-img { position: absolute; inset: -12% 0; }
-.room::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 20, 24, .85) 0%, rgba(16, 20, 24, .55) 45%, rgba(16, 20, 24, .85) 100%); }
-.room .wrap { position: relative; z-index: 2; padding-block: 88px; }
-.words { margin: 26px 0 0; padding: 0; list-style: none; }
-.words li { font-size: clamp(34px, 6.4vw, 84px); font-weight: 800; line-height: 1.22; color: transparent; -webkit-text-stroke: 1px rgba(244, 239, 230, .75); transition: color .4s; }
-html[lang="en"] .words li { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.08; }
-.words li.lit { color: var(--cream); -webkit-text-stroke-color: transparent; }
+/* from the oven */
+.oven { padding-block: var(--sec); border-top: var(--bw) solid var(--line); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-12) var(--s-32); margin-bottom: var(--head-gap); }
+.head h2 { font-size: var(--fs-h); }
+.head p { max-width: 32ch; color: var(--muted); }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.strip figure .ph { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-card); background: var(--surface); }
+.strip figure img { transition: transform 1.1s var(--ease); }
+.strip figure:hover img { transform: scale(1.05); }
+.strip figcaption { padding-top: var(--s-16); }
+.strip h3 { font-size: var(--fs-sub); font-weight: 800; line-height: var(--lh-tight); }
+html[lang="en"] .strip h3 { font-family: 'Fraunces', serif; font-weight: 600; }
+.strip figcaption p { margin-top: var(--s-4); font-size: var(--fs-small); color: var(--muted); }
+@media (max-width: 760px) { .strip { grid-template-columns: 1fr; gap: var(--s-32); } }
 
-/* visit */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-@media (max-width: 820px) { .tiles { grid-template-columns: 1fr; gap: 12px; } }
-.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 200px; padding: 26px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; transition: transform .3s var(--ease), border-color .2s, background .2s; }
-@media (max-width: 820px) { .tile { min-height: 0; padding: 22px; } }
-a.tile:hover { transform: translateY(-4px); border-color: var(--copper); }
-a.tile:active { transform: scale(.98); }
-.tile small { font-size: 14px; font-weight: 500; color: var(--copper); }
-html[lang="en"] .tile small { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
-.tile strong { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.25; text-wrap: balance; }
-html[lang="en"] .tile strong { font-family: 'Fraunces', serif; font-weight: 600; }
-.tile em { font-style: normal; font-size: 15px; color: var(--soft); }
-.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+/* footer */
+footer { padding-block: var(--s-48); border-top: var(--bw) solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+footer .wrap { display: grid; gap: var(--s-24); }
+.foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-8) var(--s-24); }
+.foot-brand { font-size: var(--fs-sub); font-weight: 800; color: var(--text); }
+html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; }
+.foot-links { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-24); }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color .2s; }
+.foot-links a:hover { color: var(--accent); }
+.foot-note { padding-top: var(--s-16); border-top: var(--bw) solid var(--line); font-size: var(--fs-tiny); }
 
-/* phone action dock */
+/* phone dock */
 .dock { display: none; }
 @media (max-width: 760px) {
   :root { --dock-h: calc(72px + env(safe-area-inset-bottom)); }
-  .actions { display: none; }
-  .dock { position: fixed; z-index: 6; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(16, 20, 24, .97); border-top: 1px solid var(--line); }
-  .dock a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform .2s var(--ease), background .2s; }
-  .dock a:active { transform: scale(.96); }
-  .dock a.ig { background: var(--copper); border-color: var(--copper); color: #101418; }
-  .dock svg.i { width: 18px; height: 18px; }
+  .dock { position: fixed; z-index: 6; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-8); padding: var(--s-12) var(--s-12) calc(var(--s-12) + env(safe-area-inset-bottom)); background: var(--bg); border-top: var(--bw) solid var(--line); }
+  .dock .btn { padding: 0 var(--s-8); white-space: nowrap; }
 }
 
-footer { padding: 44px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
-footer .wrap { display: grid; gap: 22px; }
-.foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; }
-.foot-brand { font-size: 22px; font-weight: 800; color: var(--cream); }
-html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.foot-links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
-.foot-links a:hover { color: var(--copper); }
-.foot-note { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
-:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
 </style>
 </head>
 <body>
@@ -186,110 +212,81 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   <div class="wrap">
     <a class="brand" href="#top"><span class="ar">واتش هاو</span><span class="en">WATCHhow</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#menu"><span class="ar">القائمة</span><span class="en">Menu</span></a>
-      <a href="#room"><span class="ar">الأجواء</span><span class="en">The room</span></a>
-      <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
-      <button class="lang" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+      <a href="#oven"><span class="ar">طازج من الفرن</span><span class="en">From the oven</span></a>
+      <button class="btn btn-line" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="hero-img" data-parallax="8"><div class="hero-zoom"><img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div></div>
+  <div class="bento-sec">
     <div class="wrap">
-      <div class="hero-body">
-        <a class="rating" data-hero href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener">
-          <svg class="stars" viewBox="0 0 120 24" aria-hidden="true">
-            <g fill="rgba(244,239,230,.25)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
-            <g fill="#e9b949" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
-          </svg>
-          <b data-count="4.2" data-decimals="1">4.2</b>
-          <span class="meta"><span class="ar">من <span class="n" data-count="1294">1,294</span> تقييم على قوقل</span><span class="en"><span class="n" data-count="1294">1,294</span> Google reviews</span></span>
-        </a>
-        <p class="eyebrow" data-hero><span class="ar">الرياض · مخبز ومقهى</span><span class="en">Riyadh · Bakery &amp; cafe</span></p>
-        <h1 class="display"><span class="mask"><span data-hero-title><span class="ar">واتش هاو</span><span class="en">WATCHhow</span></span></span></h1>
-        <p class="tagline" data-hero>WATCH HOW WE DO IT</p>
-        <p class="tagline-sub" data-hero><span class="ar">مخبوزات طازجة وقهوة طيبة، بكل عناية.</span><span class="en">Fresh bakes and good coffee, made with care.</span></p>
-        <div class="cta" data-hero>
-          <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
-          <a class="btn btn-line" href="#menu"><span class="ar">القائمة</span><span class="en">See the menu</span></a>
+      <div class="bento">
+        <figure class="t t-photo t-big" data-tile><img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?w=1400&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></figure>
+
+        <div class="t t-pad t-name" data-tile>
+          <p class="label"><span class="ar">الرياض · مخبز ومقهى</span><span class="en">Riyadh · Bakery &amp; cafe</span></p>
+          <div>
+            <h1 class="display"><span class="ar">واتش هاو</span><span class="en">WATCHhow</span></h1>
+            <p class="tagline">WATCH HOW WE DO IT</p>
+            <p class="sub"><span class="ar">مخبوزات طازجة وقهوة طيبة، بكل عناية.</span><span class="en">Fresh bakes and good coffee, made with care.</span></p>
+          </div>
         </div>
+
+        <a class="t t-pad t-rate" data-tile href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener">
+          <p class="label"><span class="ar">تقييم قوقل</span><span class="en">Google rating</span></p>
+          <div>
+            <div class="score"><b data-count="4.2" data-decimals="1">4.2</b><span class="of">/ 5</span></div>
+            <svg class="stars" viewBox="0 0 120 24" aria-hidden="true">
+              <g fill="rgba(244,239,230,.25)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+              <g fill="#e9b949" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+            </svg>
+            <p class="meta"><span class="ar">من <span class="n" data-count="1294">1,294</span> تقييم على قوقل</span><span class="en"><span class="n" data-count="1294">1,294</span> Google reviews</span></p>
+          </div>
+        </a>
+
+        <a class="t t-pad t-link t-ig" data-tile href="https://www.instagram.com/watchhow.sa/" target="_blank" rel="noopener">
+          <p class="label"><span class="ar">إنستغرام</span><span class="en">Instagram</span></p>
+          <div>
+            <strong><span class="ltr">@watchhow.sa</span></strong>
+            <p class="go"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><span class="ar">تابعونا وراسلونا</span><span class="en">Follow and message us</span></p>
+          </div>
+        </a>
+
+        <a class="t t-pad t-link t-dir" data-tile href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener">
+          <p class="label"><span class="ar">الموقع</span><span class="en">Location</span></p>
+          <div>
+            <strong><span class="ar">الرياض</span><span class="en">Riyadh</span></strong>
+            <p class="go"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات في خرائط قوقل</span><span class="en">Directions in Google Maps</span></p>
+          </div>
+        </a>
+
+        <figure class="t t-photo t-sm1" data-tile><img src="https://images.unsplash.com/photo-1763207291761-e27bb059d851?w=900&q=70&auto=format&fit=crop" alt=""></figure>
+
+        <figure class="t t-photo t-sm2 has-cap" data-tile><img src="https://images.unsplash.com/photo-1626920370508-cf4d8f916448?w=1200&q=70&auto=format&fit=crop" alt=""><figcaption><span class="ar">ساندويتشات العجين المخمّر</span><span class="en">Sourdough sandwiches</span></figcaption></figure>
       </div>
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>كرواسون</span><span>Halloumi croissant</span><span>رول القرفة</span><span>Babka</span><span>توست فرنسي</span><span>Flat white</span><span>ماتشا</span><span>Sourdough sandwiches</span>
-      <span>كرواسون</span><span>Halloumi croissant</span><span>رول القرفة</span><span>Babka</span><span>توست فرنسي</span><span>Flat white</span><span>ماتشا</span><span>Sourdough sandwiches</span>
-    </div>
-  </div>
-
-  <section id="menu">
+  <section class="oven" id="oven">
     <div class="wrap">
       <div class="head">
         <h2 class="display" data-reveal><span class="ar">طازج من الفرن</span><span class="en">Fresh from the oven</span></h2>
         <p data-reveal><span class="ar">مخبوزات وقهوة، بكل دفء.</span><span class="en">Bakes and coffee, warm and made with care.</span></p>
       </div>
-      <div class="cards">
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1623334044303-241021148842?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">كرواسون</span><span class="en">Croissants</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1721324390033-661a350668d6?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">معجنات</span><span class="en">Pastries</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1620124302502-9143f273d860?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">قهوة</span><span class="en">Coffee</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1626920370508-cf4d8f916448?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">ساندويتشات العجين المخمّر</span><span class="en">Sourdough sandwiches</span></h3></article>
-      </div>
-      <p class="swipe" aria-hidden="true"><span class="ar">اسحب لرؤية المزيد</span><span class="en">Swipe to see more</span></p>
-      <div class="also">
-        <span data-chip><span class="ar">كرواسون الحلومي</span><span class="en">Halloumi croissant</span></span>
-        <span data-chip><span class="ar">رولز القرفة</span><span class="en">Cinnamon rolls</span></span>
-        <span data-chip><span class="ar">بابكا</span><span class="en">Babka</span></span>
-        <span data-chip><span class="ar">توست فرنسي</span><span class="en">French toast</span></span>
-        <span data-chip><span class="ar">فلات وايت</span><span class="en">Flat white</span></span>
-        <span data-chip><span class="ar">لاتيه</span><span class="en">Latte</span></span>
-        <span data-chip><span class="ar">ماتشا</span><span class="en">Matcha</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="room" id="room">
-    <div class="room-img" data-parallax="14"><img loading="lazy" src="https://images.unsplash.com/photo-1763207291761-e27bb059d851?w=2000&q=75&auto=format&fit=crop" alt=""></div>
-    <div class="wrap">
-      <p class="eyebrow" data-reveal><span class="ar">الأجواء</span><span class="en">The room</span></p>
-      <h2 class="display" data-reveal><span class="ar">مخبز ومقهى دافئ في الرياض</span><span class="en">A cosy bakery cafe in Riyadh</span></h2>
-      <ul class="words">
-        <li data-word><span class="ar">مخبوزات طازجة</span><span class="en">Fresh bakes</span></li>
-        <li data-word><span class="ar">قهوة طيبة</span><span class="en">Good coffee</span></li>
-        <li data-word><span class="ar">جلسة مريحة</span><span class="en">Easy company</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="visit">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="display" data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></h2>
-        <p data-reveal><span class="ar">تابعونا على إنستغرام أو اتبعوا الاتجاهات إلينا.</span><span class="en">Follow us on Instagram or get directions to find us.</span></p>
-      </div>
-      <div class="tiles">
-        <a class="tile" data-tile href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener">
-          <small><span class="ar">الموقع</span><span class="en">Location</span></small>
-          <strong><span class="ar">الرياض</span><span class="en">Riyadh</span></strong>
-          <em><span class="ar">افتح في خرائط قوقل ←</span><span class="en">Open in Google Maps →</span></em>
-        </a>
-        <a class="tile" data-tile href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener">
-          <small><span class="ar">تقييم قوقل</span><span class="en">Google rating</span></small>
-          <strong><span class="ltr">4.2 / 5</span></strong>
-          <em><span class="ar">من <span class="ltr">1,294</span> تقييم</span><span class="en">from 1,294 reviews</span></em>
-        </a>
-        <a class="tile" data-tile href="https://www.instagram.com/watchhow.sa/" target="_blank" rel="noopener">
-          <small><span class="ar">إنستغرام</span><span class="en">Instagram</span></small>
-          <strong><span class="ltr">@watchhow.sa</span></strong>
-          <em><span class="ar">تابعونا وراسلونا ←</span><span class="en">Follow and message us →</span></em>
-        </a>
-      </div>
-      <div class="actions">
-        <a class="btn btn-accent" data-act href="https://www.instagram.com/watchhow.sa/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><span class="ar">إنستغرام</span><span class="en">Instagram</span></a>
-        <a class="btn btn-line" data-act href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+      <div class="strip">
+        <figure data-shot>
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1623334044303-241021148842?w=900&q=70&auto=format&fit=crop" alt=""></div>
+          <figcaption><h3><span class="ar">كرواسون</span><span class="en">Croissants</span></h3><p><span class="ar">ومنها كرواسون الحلومي</span><span class="en">Including the halloumi croissant</span></p></figcaption>
+        </figure>
+        <figure data-shot>
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1721324390033-661a350668d6?w=900&q=70&auto=format&fit=crop" alt=""></div>
+          <figcaption><h3><span class="ar">معجنات</span><span class="en">Pastries</span></h3><p><span class="ar">رولز القرفة، بابكا، توست فرنسي</span><span class="en">Cinnamon rolls, babka, French toast</span></p></figcaption>
+        </figure>
+        <figure data-shot>
+          <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1620124302502-9143f273d860?w=900&q=70&auto=format&fit=crop" alt=""></div>
+          <figcaption><h3><span class="ar">قهوة</span><span class="en">Coffee</span></h3><p><span class="ar">فلات وايت، لاتيه، ماتشا</span><span class="en">Flat white, latte, matcha</span></p></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -310,8 +307,8 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 </footer>
 
 <nav class="dock" aria-label="Contact">
-  <a class="ig" href="https://www.instagram.com/watchhow.sa/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><span class="ar">إنستغرام</span><span class="en">Instagram</span></a>
-  <a href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+  <a class="btn btn-fill" href="https://www.instagram.com/watchhow.sa/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><span class="ar">إنستغرام</span><span class="en">Instagram</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=WATCHhow+Riyadh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -332,50 +329,30 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   if (window.gsap && window.ScrollTrigger && !calm) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero entrance: one master timeline (freeze it with ?t=seconds)
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-img img', { scale: 1.18, duration: 2.4, ease: 'power2.out' }, 0)
-      .to('.hero-zoom', { scale: 1.08, duration: 18, ease: 'sine.inOut', repeat: -1, yoyo: true }, 0)
-      .from('[data-hero-title]', { yPercent: 110, duration: 1.1, ease: 'power4.out' }, 0.25)
-      .from('[data-hero]', { y: 26, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, 0.45)
-      .from('.dock', { yPercent: 110, duration: 0.7, ease: 'power3.out' }, 1.2);
+    // Bento entrance: one master timeline (freeze it with ?t=seconds)
+    root.classList.add('intro');
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => root.classList.remove('intro') });
+    tl.from('[data-tile]', { y: 24, scale: 0.97, autoAlpha: 0, duration: 0.8, stagger: 0.08, clearProps: 'transform' }, 0.1)
+      .from('.t-big img', { scale: 1.15, duration: 1.8, ease: 'power2.out', clearProps: 'transform' }, 0.1);
+    if (matchMedia('(max-width: 760px)').matches) tl.from('.dock', { yPercent: 110, duration: 0.7 }, 0.9);
     document.querySelectorAll('[data-count]').forEach((el) => {
-      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0), suffix = el.dataset.suffix || '';
+      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0);
       const n = { v: 0 };
-      tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
-        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-      } }, 0.6);
+      tl.to(n, { v: end, duration: 1.4, ease: 'power2.out', onUpdate: () => {
+        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      } }, 0.4);
     });
     const t = query.get('t');
     if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
 
-    // Gentle parallax on the big photos
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      gsap.to(el, { yPercent: +el.dataset.parallax, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-
-    // Staggered scroll reveals
+    // "From the oven" strip reveals on scroll
+    gsap.set('[data-reveal], [data-shot]', { autoAlpha: 0 });
     const reveal = (sel, vars) => ScrollTrigger.batch(sel, {
       start: 'top 88%', once: true,
       onEnter: (els) => gsap.fromTo(els, { y: vars.y, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: vars.d, ease: 'power3.out', stagger: vars.s, overwrite: true })
     });
-    gsap.set('[data-reveal], [data-card], [data-chip], [data-tile], [data-act]', { autoAlpha: 0 });
-    reveal('[data-reveal]', { y: 40, d: 0.9, s: 0.12 });
-    reveal('[data-card]', { y: 70, d: 1, s: 0.12 });
-    reveal('[data-chip]', { y: 18, d: 0.5, s: 0.06 });
-    reveal('[data-tile]', { y: 50, d: 0.8, s: 0.12 });
-    reveal('[data-act]', { y: 24, d: 0.6, s: 0.08 });
-    // Horizontally scrolled cards on phones sit outside the viewport: show them with the first card
-    if (matchMedia('(max-width: 860px)').matches) {
-      ScrollTrigger.create({ trigger: '.cards', start: 'top 88%', once: true, onEnter: () => gsap.to('[data-card]', { y: 0, autoAlpha: 1, duration: 1, ease: 'power3.out', stagger: 0.12, overwrite: true }) });
-    }
-
-    // The three words fill in one by one as you scroll
-    gsap.utils.toArray('[data-word]').forEach((el) => {
-      ScrollTrigger.create({ trigger: el, start: 'top 68%', end: 'bottom 30%', toggleClass: { targets: el, className: 'lit' } });
-    });
-  } else {
-    document.querySelectorAll('[data-word]').forEach((el) => el.classList.add('lit'));
+    reveal('[data-reveal]', { y: 24, d: 0.8, s: 0.1 });
+    reveal('[data-shot]', { y: 32, d: 0.9, s: 0.12 });
   }
   window.__ready = true;
 </script>

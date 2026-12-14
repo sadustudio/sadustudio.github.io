@@ -12,186 +12,169 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #09090b; --bg-2: #141417; --cream: #f1f1ef; --soft: rgba(241, 241, 239, .72); --copper: #e23b2e; --line: rgba(241, 241, 239, .15);
+  /* spacing scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
+  /* rhythm */
+  --section: var(--sp-8);
+  --gutter: var(--sp-5);
+  --max: 1184px;
+  /* type scale (six sizes) */
+  --fs-display: clamp(176px, 52vw, 420px);
+  --fs-h: clamp(36px, 6vw, 80px);
+  --fs-sub: clamp(22px, 2.4vw, 28px);
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-tiny: 13px;
+  --lh-tight: 1.15;
+  --lh-body: 1.6;
+  /* colour */
+  --bg: #09090b;
+  --surface: #141417;
+  --text: #f1f1ef;
+  --muted: rgba(241, 241, 239, .72);
+  --line: rgba(241, 241, 239, .15);
+  --accent: #e23b2e;
+  /* shape */
+  --r-img: 16px;
+  --r-btn: 999px;
+  --bw: 1px;
+  --btn-h: 48px;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --gutter: 20px;
-  --bar-h: 64px;
 }
+@media (min-width: 761px) {
+  :root { --section: var(--sp-9); --gutter: var(--sp-7); --fs-body: 18px; }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--cream); font-family: 'Tajawal', system-ui, sans-serif; font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
 a { color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wrap { width: min(1160px, 100% - var(--gutter) * 2); margin-inline: auto; }
-.display { font-weight: 800; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-html[lang="en"] .display { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.04; letter-spacing: -.02em; }
+.wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto; }
 .icon { width: 20px; height: 20px; flex: none; }
 .sr-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ltr, .num { direction: ltr; unicode-bidi: isolate; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.preview-bar { position: relative; z-index: 5; background: var(--copper); color: #fff; font-size: 13px; font-weight: 500; line-height: 1.45; text-align: center; padding: 8px 16px; text-wrap: balance; }
+/* preview bar */
+.preview-bar { background: var(--accent); color: var(--text); font-size: var(--fs-tiny); font-weight: 500; line-height: 1.45; text-align: center; padding: var(--sp-2) var(--sp-4); text-wrap: balance; }
+
+/* small labels (spec-sheet feel) */
+.label { margin: 0; font-size: var(--fs-tiny); font-weight: 500; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
+html[lang="en"] .label { text-transform: uppercase; letter-spacing: .14em; }
+.label.accent { color: var(--accent); }
+
+/* buttons: two styles, one height */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); height: var(--btn-h); padding: 0 var(--sp-5); border-radius: var(--r-btn); border: var(--bw) solid var(--text); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s; }
+.btn:active { transform: scale(.97); }
+.btn-solid { background: var(--accent); border-color: var(--accent); }
+@media (hover: hover) {
+  .btn:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+}
 
 /* header */
-.top { position: absolute; z-index: 4; inset-inline: 0; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
-.brand { font-size: 26px; font-weight: 800; text-decoration: none; letter-spacing: .02em; }
-html[lang="en"] .brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.nav { display: flex; align-items: center; gap: 24px; font-size: 16px; font-weight: 500; }
-.nav a { text-decoration: none; opacity: .86; transition: opacity .2s, color .2s; }
-.nav a:hover { opacity: 1; color: var(--copper); }
-.lang { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(241, 241, 239, .45); background: rgba(9, 9, 11, .45); color: var(--cream); transition: background .2s, color .2s, transform .2s var(--ease); }
-.lang:hover { background: var(--cream); color: var(--bg); }
-.lang:active { transform: scale(.96); }
-@media (max-width: 760px) { .nav a { display: none; } }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-block: var(--sp-4); }
+.nav { display: flex; align-items: center; gap: var(--sp-5); font-size: var(--fs-small); font-weight: 500; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--text); }
+.lang { padding: 0 var(--sp-4); }
 
-/* hero */
-.hero { position: relative; min-height: min(100svh, 880px); display: grid; align-items: end; overflow: hidden; }
-.hero-img { position: absolute; inset: -6% 0; will-change: transform; }
-.hero-img img { transform-origin: 50% 60%; will-change: transform; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, .62) 0%, rgba(9, 9, 11, .18) 32%, rgba(9, 9, 11, .55) 62%, rgba(9, 9, 11, .96) 100%); }
-.hero-body { position: relative; z-index: 2; padding: 150px 0 clamp(44px, 7vw, 80px); }
-.rating { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 22px; padding: 8px 16px 8px 14px; border-radius: 999px; background: rgba(20, 20, 23, .82); border: 1px solid var(--line); font-size: 14px; line-height: 1.3; color: var(--soft); text-decoration: none; transition: border-color .2s, transform .25s var(--ease); }
-a.rating:hover { border-color: var(--copper); }
-a.rating:active { transform: scale(.97); }
-.stars { display: inline-flex; gap: 2px; color: #f4b63f; direction: ltr; }
-.stars svg { width: 15px; height: 15px; }
-.rating b { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; color: var(--cream); direction: ltr; unicode-bidi: isolate; }
-.rating .dot { opacity: .5; }
-.num { direction: ltr; unicode-bidi: isolate; font-weight: 700; color: var(--cream); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--copper); }
-.eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--copper); flex: none; }
-html[lang="en"] .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
-h1 { margin: 0; font-size: clamp(76px, 15vw, 148px); }
-.mask { display: block; overflow: hidden; padding-block: .06em; }
-.mask > span { display: block; }
-.tagline { margin: 14px 0 0; max-width: 28ch; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.5; color: var(--soft); text-wrap: balance; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 17px; line-height: 1; text-decoration: none; border: 1px solid var(--cream); transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s; }
-.btn:active { transform: scale(.97); }
-.btn-solid { background: var(--copper); border-color: var(--copper); color: #fff; }
-.btn-line { background: rgba(9, 9, 11, .3); }
-@media (hover: hover) {
-  .btn:hover { transform: translateY(-2px); }
-  .btn-solid:hover { background: var(--cream); border-color: var(--cream); color: var(--bg); }
-  .btn-line:hover { background: var(--cream); color: var(--bg); }
-}
+/* sections */
+section { padding-block: var(--section); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-7); }
+.head .label { margin-bottom: var(--sp-3); }
+.head > p { margin: 0; max-width: 32ch; color: var(--muted); }
+h2 { margin: 0; font-size: var(--fs-h); font-weight: 800; line-height: var(--lh-tight); text-wrap: balance; max-width: 16ch; }
+html[lang="en"] h2 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
 
-/* marquee */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 16px 0; background: var(--bg-2); direction: ltr; }
-.track { display: flex; width: max-content; gap: 0; }
-.track span { padding-inline: 22px; font-size: clamp(22px, 3.4vw, 40px); font-weight: 800; white-space: nowrap; }
-html[lang="en"] .track span { font-family: 'Fraunces', serif; font-weight: 500; }
-.track span:nth-child(even) { color: var(--copper); }
-@media (prefers-reduced-motion: no-preference) { .track { animation: slide 38s linear infinite; } }
-@keyframes slide { to { transform: translateX(-50%); } }
+/* hero: the number */
+.hero h1 { margin: 0 0 var(--sp-4); font-size: var(--fs-sub); font-weight: 800; line-height: var(--lh-tight); }
+html[lang="en"] .hero h1 { font-family: 'Fraunces', serif; font-weight: 600; }
+.score { display: flex; flex-wrap: wrap; align-items: last baseline; gap: var(--sp-5) var(--sp-7); }
+.big { margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-display); line-height: .82; letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.rating { display: flex; flex-direction: column; gap: var(--sp-2); text-decoration: none; }
+.stars { display: inline-flex; gap: var(--sp-1); color: var(--accent); direction: ltr; }
+.stars svg { width: 20px; height: 20px; }
+.rating strong { font-size: var(--fs-sub); font-weight: 700; line-height: var(--lh-tight); }
+html[lang="en"] .rating strong { font-family: 'Fraunces', serif; font-weight: 600; }
+.rating small { font-size: var(--fs-small); color: var(--muted); transition: color .2s; }
+.rating:hover small { color: var(--accent); }
+.tagline { margin: var(--sp-6) 0 0; max-width: 32ch; color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
+.hero-photo { margin: var(--sp-8) 0 0; aspect-ratio: 21 / 9; border-radius: var(--r-img); overflow: hidden; background: var(--surface); }
+.hero-photo img { transform-origin: 50% 60%; }
 
-section { padding: clamp(72px, 10vw, 128px) 0; }
-h2 { margin: 0; font-size: clamp(38px, 6vw, 72px); }
-.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
-.head p { margin: 0; max-width: 30ch; color: var(--soft); text-wrap: balance; }
+/* spec sheet */
+.spec { margin: 0; padding: 0; list-style: none; border-bottom: var(--bw) solid var(--line); }
+.spec li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-2) var(--sp-6); padding-block: var(--sp-5); }
+.rule { position: absolute; inset-inline: 0; top: 0; height: var(--bw); background: var(--line); transform-origin: 0 0; }
+html[dir="rtl"] .rule { transform-origin: 100% 0; }
+.spec .label { display: flex; gap: var(--sp-2); padding-top: var(--sp-1); }
+.spec .n { color: var(--accent); direction: ltr; unicode-bidi: isolate; }
+.spec-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); }
+.spec h3 { margin: 0; font-size: var(--fs-sub); font-weight: 700; line-height: var(--lh-tight); transition: color .2s; }
+html[lang="en"] .spec h3 { font-family: 'Fraunces', serif; font-weight: 600; }
+.spec p { margin: 0; color: var(--muted); }
+@media (hover: hover) { .spec li:hover h3 { color: var(--accent); } }
 
-/* service cards */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.card { position: relative; aspect-ratio: 3 / 4.2; border-radius: 18px; overflow: hidden; background: var(--bg-2); transition: transform .4s var(--ease); }
-.card:nth-child(even) { margin-top: 44px; }
-.card img { transition: transform 1.2s var(--ease); }
-.card::before { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
-.card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0) 40%, rgba(9, 9, 11, .55) 68%, rgba(9, 9, 11, .94)); }
-.card h3 { position: absolute; z-index: 2; inset-inline: 18px; bottom: 18px; margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; line-height: 1.2; text-wrap: balance; }
-.card h3::before { content: ''; display: block; width: 26px; height: 2px; margin-bottom: 12px; background: var(--copper); transition: width .5s var(--ease); }
-html[lang="en"] .card h3 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.1; }
-.card:active { transform: scale(.98); }
-@media (hover: hover) {
-  .card:hover img { transform: scale(1.07); }
-  .card:hover h3::before { width: 48px; }
-}
-@media (max-width: 860px) {
-  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .cards::-webkit-scrollbar { display: none; }
-  .card { scroll-snap-align: start; }
-  .card:nth-child(even) { margin-top: 0; }
-}
-.swipe { display: none; margin: 14px 0 0; font-size: 14px; color: var(--soft); }
-@media (max-width: 860px) { .swipe { display: block; } }
-.also { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(28px, 5vw, 56px); }
-.also span { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; font-weight: 500; line-height: 1.4; transition: border-color .2s, color .2s; }
-.also span:hover { border-color: var(--copper); color: var(--copper); }
+/* two photos, one baseline */
+.pair { display: grid; grid-template-columns: 7fr 5fr; gap: var(--sp-5); align-items: end; }
+.pair figure { position: relative; margin: 0; border-radius: var(--r-img); overflow: hidden; background: var(--surface); }
+.pair .tall { aspect-ratio: 4 / 5; }
+.pair .short { aspect-ratio: 1 / 1; }
+.px { position: absolute; inset: -8% 0; }
 
-/* room */
-.room { position: relative; padding: 0; min-height: min(92svh, 760px); display: grid; align-items: center; overflow: hidden; }
-.room-img { position: absolute; inset: -12% 0; will-change: transform; }
-.room::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, .9) 0%, rgba(9, 9, 11, .55) 40%, rgba(9, 9, 11, .62) 70%, rgba(9, 9, 11, .92) 100%); }
-.room .wrap { position: relative; z-index: 2; padding-block: 88px; }
-.room h2 { max-width: 14ch; }
-.words { margin: 26px 0 0; padding: 0; list-style: none; }
-.words li { font-size: clamp(44px, 8vw, 96px); font-weight: 800; line-height: 1.2; color: transparent; -webkit-text-stroke: 1px rgba(241, 241, 239, .75); transition: color .5s, -webkit-text-stroke-color .5s; }
-html[lang="en"] .words li { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.08; }
-.words li.lit { color: var(--cream); -webkit-text-stroke-color: transparent; }
-
-/* visit */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.tile { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 220px; padding: 26px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; transition: transform .35s var(--ease), border-color .2s; }
-a.tile:active { transform: scale(.98); }
-@media (hover: hover) { a.tile:hover { transform: translateY(-4px); border-color: var(--copper); } }
-.tile small { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--copper); }
-html[lang="en"] .tile small { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
-.tile strong { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; line-height: 1.25; text-wrap: balance; }
-html[lang="en"] .tile strong { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.12; }
-.tile em { font-style: normal; font-size: 15px; line-height: 1.5; color: var(--soft); }
-.tile .stars svg { width: 18px; height: 18px; }
-.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-.visit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-
-/* bottom action bar (phones) */
-.action-bar { display: none; }
-@media (max-width: 760px) {
-  body { padding-bottom: calc(var(--bar-h) + 16px + env(safe-area-inset-bottom)); }
-  .action-bar { position: fixed; z-index: 20; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--bg-2); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(0, 0, 0, .35); }
-  .action-bar a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; border-radius: 14px; border: 1px solid rgba(241, 241, 239, .28); font-size: 15px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; transition: transform .2s var(--ease), background .2s; }
-  .action-bar a:active { transform: scale(.96); background: rgba(241, 241, 239, .08); }
-  .action-bar .wa { background: var(--copper); border-color: var(--copper); color: #fff; }
-  .action-bar .wa:active { background: var(--copper); }
-  .action-bar .icon { width: 18px; height: 18px; }
-  .visit-actions { display: none; }
-}
+/* contact */
+.phone { display: inline-block; margin-top: var(--sp-3); font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-h); line-height: 1.05; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: var(--bw); text-underline-offset: .14em; text-decoration-color: var(--accent); white-space: nowrap; transition: color .2s; }
+.phone:hover { color: var(--accent); }
+.contact-note { margin: var(--sp-4) 0 0; max-width: 40ch; color: var(--muted); }
+.contact .cta { margin-top: var(--sp-6); }
 
 /* footer */
-footer { padding: 48px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
-.foot-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; padding-bottom: 28px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
-.foot-brand { margin: 0; font-size: 40px; font-weight: 800; line-height: 1; color: var(--cream); }
-html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.foot-brand + p { margin: 8px 0 0; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
-.foot-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--cream); transition: color .2s; }
-.foot-links a:hover { color: var(--copper); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; line-height: 1.5; }
+footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-5); }
+.foot strong { color: var(--text); }
 
-:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+/* phone action bar */
+.action-bar { display: none; }
 
-/* small phones */
 @media (max-width: 760px) {
-  body { font-size: 17px; }
-  .top .wrap { padding: 14px 0; }
-  .hero { min-height: min(100svh, 760px); }
-  .hero-body { padding-top: 120px; }
-  .cta .btn { flex: 1 1 140px; }
-  .tiles { grid-template-columns: 1fr; gap: 12px; }
-  .tile { min-height: 0; padding: 22px; gap: 12px; }
-  .room .wrap { padding-block: 72px; }
-  .foot-brand { font-size: 34px; }
+  .nav a { display: none; }
+  .score { gap: var(--sp-5); }
+  .cta .btn { flex: 1 1 auto; }
+  .hero-photo { margin-top: var(--sp-7); aspect-ratio: 4 / 3; }
+  .spec li { grid-template-columns: minmax(0, 1fr); }
+  .spec-body { grid-template-columns: minmax(0, 1fr); }
+  .pair { gap: var(--sp-3); }
+  body { padding-bottom: calc(var(--btn-h) + var(--sp-4) + env(safe-area-inset-bottom)); }
+  .action-bar { position: fixed; z-index: 20; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--bw) solid var(--line); }
+  .action-bar .btn { padding: 0 var(--sp-2); gap: var(--sp-1); }
 }
 @media (max-width: 380px) {
-  :root { --gutter: 18px; }
-  .rating { font-size: 13px; padding-inline: 12px; }
-  .btn { padding: 0 18px; font-size: 16px; }
-  .action-bar { gap: 6px; padding-inline: 10px; }
-  .action-bar a { font-size: 14px; gap: 5px; }
-  .also span { font-size: 15px; padding: 9px 15px; }
+  .action-bar .btn { font-size: var(--fs-tiny); }
+  .action-bar .icon { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
 </style>
 </head>
 <body>
@@ -201,7 +184,6 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.95 13.83L2.8 21.2l4.69-1.22A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M9.1 7.3c.2 0 .4 0 .55.36l.75 1.8c.07.17.05.36-.05.5l-.55.7c-.1.13-.1.3-.02.44.72 1.22 1.7 2.14 2.98 2.78.15.07.32.04.43-.08l.68-.8c.13-.15.34-.2.52-.12l1.75.82c.2.1.3.3.28.5-.08.98-.86 1.78-1.86 1.86-.9.07-2.36-.28-4.12-1.7-1.6-1.3-2.5-2.9-2.75-3.9-.27-1.06.13-2.05.82-2.62.17-.14.37-.24.6-.24z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
 </svg>
 
 <div class="preview-bar">
@@ -211,136 +193,114 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="ar">IB9</span><span class="en">IB9</span></a>
+    <p class="label" data-h><span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></p>
     <nav class="nav" aria-label="Main">
       <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
-      <a href="#room"><span class="ar">من نحن</span><span class="en">About</span></a>
-      <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
-      <button class="lang" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+      <a href="#visit"><span class="ar">تواصل</span><span class="en">Contact</span></a>
+      <button class="btn lang" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="hero-img" data-parallax="8"><img src="https://images.unsplash.com/photo-1552176625-e47ff529b595?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div>
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-body">
-        <a class="rating" data-hero href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+      <h1 data-h>IB9</h1>
+      <div class="score">
+        <p class="big"><span data-count="4.9" data-decimals="1">4.9</span></p>
+        <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
           <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          <b data-count="4.9" data-decimals="1">4.9</b>
-          <span class="dot" aria-hidden="true">·</span>
-          <span><span class="ar"><span class="num" data-count="311">311</span> تقييمًا على قوقل</span><span class="en"><span class="num" data-count="311">311</span> Google reviews</span></span>
+          <strong data-hero><span class="ar">من <span class="num" data-count="311">311</span> تقييمًا على قوقل</span><span class="en">from <span class="num" data-count="311">311</span> Google reviews</span></strong>
+          <small data-hero><span class="ar">التقييم على خرائط قوقل ←</span><span class="en">Rating on Google Maps →</span></small>
         </a>
-        <p class="eyebrow" data-hero><span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></p>
-        <h1 class="display"><span class="mask"><span data-hero-title><span class="ar">IB9</span><span class="en">IB9</span></span></span></h1>
-        <p class="tagline" data-hero><span class="ar">لمعة تراها، وعناية بأدق التفاصيل.</span><span class="en">A shine you can see, care in every detail.</span></p>
-        <div class="cta" data-hero>
-          <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا واتساب</span><span class="en">WhatsApp us</span></a>
-          <a class="btn btn-line" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصل الآن</span><span class="en">Call now</span></a>
-        </div>
       </div>
+      <p class="tagline" data-hero><span class="ar">لمعة تراها، وعناية بأدق التفاصيل.</span><span class="en">A shine you can see, care in every detail.</span></p>
+      <div class="cta" data-hero>
+        <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا واتساب</span><span class="en">WhatsApp us</span></a>
+        <a class="btn" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصل الآن</span><span class="en">Call now</span></a>
+      </div>
+      <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1552176625-e47ff529b595?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></figure>
     </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>تلميع</span><span>Paint protection film</span><span>تنظيف داخلي</span><span>Detailing</span><span>غسيل تفصيلي</span><span>Polishing</span><span>حماية الطلاء</span><span>Specialised wash</span>
-      <span>تلميع</span><span>Paint protection film</span><span>تنظيف داخلي</span><span>Detailing</span><span>غسيل تفصيلي</span><span>Polishing</span><span>حماية الطلاء</span><span>Specialised wash</span>
-    </div>
-  </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
       <div class="head">
-        <h2 class="display" data-reveal><span class="ar">التفاصيل تفرق</span><span class="en">Details matter</span></h2>
+        <div>
+          <p class="label accent" data-reveal><span class="ar">الخدمات</span><span class="en">Services</span></p>
+          <h2 data-reveal><span class="ar">التفاصيل تفرق</span><span class="en">Details matter</span></h2>
+        </div>
         <p data-reveal><span class="ar">تلميع وحماية وعناية، بإتقان.</span><span class="en">Polish, protection and care, done right.</span></p>
       </div>
-      <div class="cards">
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">تلميع</span><span class="en">Polishing</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></h3></article>
-        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1694678505383-676d78ea3b96?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></h3></article>
-      </div>
-      <p class="swipe" aria-hidden="true"><span class="ar">اسحب لرؤية المزيد</span><span class="en">Swipe to see more</span></p>
-      <div class="also">
-        <span data-chip><span class="ar">عمل نظيف</span><span class="en">Clean work</span></span>
-        <span data-chip><span class="ar">تعامل ودود</span><span class="en">Friendly service</span></span>
-        <span data-chip><span class="ar">غسيل متخصص</span><span class="en">Specialised wash</span></span>
-        <span data-chip><span class="ar">يوميًا من ٣ العصر</span><span class="en">Daily from 3 PM</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section class="room" id="room">
-    <div class="room-img" data-parallax="14"><img loading="lazy" src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=2000&q=75&auto=format&fit=crop" alt=""></div>
-    <div class="wrap">
-      <p class="eyebrow" data-reveal><span class="ar">من نحن</span><span class="en">About</span></p>
-      <h2 class="display" data-reveal><span class="ar">لمعة ترى فيها نفسك</span><span class="en">A finish you can see yourself in</span></h2>
-      <ul class="words">
-        <li data-word><span class="ar">تلميع</span><span class="en">Polish</span></li>
-        <li data-word><span class="ar">حماية</span><span class="en">Protect</span></li>
-        <li data-word><span class="ar">تفاصيل</span><span class="en">Detail</span></li>
+      <ul class="spec">
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">01</span><span class="ar">الخارج</span><span class="en">Exterior</span></p>
+          <div class="spec-body"><h3><span class="ar">تلميع</span><span class="en">Polishing</span></h3><p><span class="ar">إعادة اللمعة العميقة إلى طلاء السيارة.</span><span class="en">Deep gloss brought back to the paintwork.</span></p></div>
+        </li>
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">02</span><span class="ar">الحماية</span><span class="en">Protection</span></p>
+          <div class="spec-body"><h3><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></h3><p><span class="ar">طبقة شفافة تحمي الطلاء في الاستخدام اليومي.</span><span class="en">A clear film that guards the paint day to day.</span></p></div>
+        </li>
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">03</span><span class="ar">الداخل</span><span class="en">Interior</span></p>
+          <div class="spec-body"><h3><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></h3><p><span class="ar">المقاعد والأرضيات وكل زاوية من الداخل.</span><span class="en">Seats, carpets and every corner inside.</span></p></div>
+        </li>
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">04</span><span class="ar">الغسيل</span><span class="en">Wash</span></p>
+          <div class="spec-body"><h3><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></h3><p><span class="ar">غسيل متخصص، قطعة قطعة.</span><span class="en">A specialised wash, panel by panel.</span></p></div>
+        </li>
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">05</span><span class="ar">التعامل</span><span class="en">Service</span></p>
+          <div class="spec-body"><h3><span class="ar">عمل نظيف، تعامل ودود</span><span class="en">Clean work, friendly service</span></h3><p><span class="ar">ما يذكره عملاؤنا في تقييماتهم.</span><span class="en">What customers mention in their reviews.</span></p></div>
+        </li>
+        <li><span class="rule" aria-hidden="true"></span>
+          <p class="label"><span class="n">06</span><span class="ar">الدوام</span><span class="en">Hours</span></p>
+          <div class="spec-body"><h3><span class="ar">يوميًا، من ٣ العصر</span><span class="en">Daily, from 3 PM</span></h3><p><span class="ar">للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Call ahead to check closing time.</span></p></div>
+        </li>
       </ul>
     </div>
   </section>
 
-  <section id="visit">
+  <section id="studio">
     <div class="wrap">
       <div class="head">
-        <h2 class="display" data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></h2>
-        <p data-reveal><span class="ar">تواصل معنا واتساب أو اتصال، أو تعال مباشرة.</span><span class="en">Message us, call us, or just drop by.</span></p>
-      </div>
-      <div class="tiles">
-        <a class="tile" data-tile href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
-          <small><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الموقع</span><span class="en">Location</span></small>
-          <strong><span class="ar">الرياض</span><span class="en">Riyadh</span></strong>
-          <em><span class="ar">افتح الاتجاهات في خرائط قوقل ←</span><span class="en">Get directions in Google Maps →</span></em>
-        </a>
-        <div class="tile" data-tile>
-          <small><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="ar">ساعات العمل</span><span class="en">Hours</span></small>
-          <strong><span class="ar">يوميًا، من ٣ العصر</span><span class="en">Daily, from 3 PM</span></strong>
-          <em><span class="ar">للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Call ahead to check closing time.</span></em>
+        <div>
+          <p class="label accent" data-reveal><span class="ar">من نحن</span><span class="en">About</span></p>
+          <h2 data-reveal><span class="ar">لمعة ترى فيها نفسك</span><span class="en">A finish you can see yourself in</span></h2>
         </div>
-        <a class="tile" data-tile href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
-          <small><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></small>
-          <strong><span class="ar"><span class="ltr">4.9</span> على خرائط قوقل</span><span class="en"><span class="ltr">4.9</span> on Google Maps</span></strong>
-          <em><span class="ar">من <span class="ltr">311</span> تقييمًا من العملاء ←</span><span class="en">From 311 customer reviews →</span></em>
-        </a>
       </div>
-      <div class="visit-actions" data-reveal>
+      <div class="pair">
+        <figure class="tall" data-pair><div class="px" data-parallax="6"><img loading="lazy" src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=1400&q=72&auto=format&fit=crop" alt=""></div></figure>
+        <figure class="short" data-pair><div class="px" data-parallax="3"><img loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1000&q=72&auto=format&fit=crop" alt=""></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="visit">
+    <div class="wrap">
+      <p class="label accent" data-reveal><span class="ar">اتصل بنا</span><span class="en">Call us</span></p>
+      <a class="phone" href="tel:+966500079993" data-reveal><span class="ltr">050 007 9993</span></a>
+      <p class="contact-note" data-reveal><span class="ar">الرياض · يوميًا من ٣ العصر. للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Riyadh · Daily from 3 PM. Call ahead to check closing time.</span></p>
+      <div class="cta" data-reveal>
         <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-        <a class="btn btn-line" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span> <span class="ltr">050 007 9993</span></a>
-        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+        <a class="btn" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <p class="foot-brand">IB9</p>
-        <p><span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></p>
-      </div>
-      <ul class="foot-links">
-        <li><a href="https://wa.me/966500079993" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a></li>
-        <li><a href="tel:+966500079993"><span class="ltr">050 007 9993</span></a></li>
-        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">الاتجاهات</span><span class="en">Directions</span></a></li>
-      </ul>
-    </div>
-    <div class="foot-bottom">
-      <span><span class="ar">يوميًا من ٣ العصر</span><span class="en">Open daily from 3 PM</span></span>
-      <span><span class="ar">نموذج تجريبي من «سدو ستوديو». الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio. Illustrative photos from Unsplash.</span></span>
-    </div>
+  <div class="wrap foot">
+    <span><strong>IB9</strong> · <span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></span>
+    <span><span class="ar">نموذج تجريبي من «سدو ستوديو». الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio. Illustrative photos from Unsplash.</span></span>
   </div>
 </footer>
 
 <nav class="action-bar" aria-label="Contact">
-  <a class="wa" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-  <a href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+  <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -361,44 +321,40 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   if (window.gsap && window.ScrollTrigger && !calm) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Hero entrance: one master timeline (freeze it with ?t=seconds)
+    // One master timeline for the first screen (freeze it with ?t=seconds)
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero-img img', { scale: 1.2 }, { scale: 1.04, duration: 9, ease: 'power1.out' }, 0)
-      .from('[data-hero-title]', { yPercent: 110, duration: 1.1, ease: 'power4.out' }, 0.25)
-      .from('[data-hero]', { y: 26, autoAlpha: 0, duration: 0.8, stagger: 0.12, clearProps: 'transform' }, 0.5)
-      .from('.action-bar', { yPercent: 120, duration: 0.8 }, 1.1);
+    tl.from('[data-h]', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.1, clearProps: 'transform' }, 0.1)
+      .from('.big', { yPercent: 16, autoAlpha: 0, duration: 1.2, ease: 'power4.out' }, 0.2)
+      .from('.rating .stars svg', { scale: 0, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(2)' }, 0.9)
+      .from('[data-hero]', { y: 20, autoAlpha: 0, duration: 0.7, stagger: 0.1, clearProps: 'transform' }, 1.0)
+      .fromTo('.hero-photo', { y: 48, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, clearProps: 'transform' }, 1.2)
+      .fromTo('.hero-photo img', { scale: 1.15 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 1.2)
+      .from('.action-bar', { yPercent: 120, duration: 0.8 }, 1.4);
     document.querySelectorAll('[data-count]').forEach((el) => {
-      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0), suffix = el.dataset.suffix || '';
+      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0);
       const n = { v: 0 };
       tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
-        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-      } }, 0.8);
+        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      } }, 0.2);
     });
     const t = query.get('t');
     if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
 
-    // Gentle parallax on the big photos
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      gsap.to(el, { yPercent: +el.dataset.parallax, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-    // Hero copy drifts up and fades a little as you scroll away
-    gsap.to('.hero-body', { y: -40, autoAlpha: 0.35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-    // Scroll reveals (transforms are cleared afterwards so CSS hover/press states work)
+    // Scroll reveals (transforms cleared afterwards so hover/press states work)
     gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.from(el, { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%' } });
+      gsap.from(el, { y: 32, autoAlpha: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%' } });
     });
-    gsap.from('[data-card]', { y: 70, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: { trigger: '.cards', start: 'top 82%' } });
-    gsap.from('[data-card] img', { scale: 1.18, duration: 1.6, ease: 'power2.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: { trigger: '.cards', start: 'top 82%' } });
-    gsap.from('[data-chip]', { y: 18, autoAlpha: 0, duration: 0.5, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: '.also', start: 'top 92%' } });
-    gsap.from('[data-tile]', { y: 50, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: { trigger: '.tiles', start: 'top 86%' } });
 
-    // The three words fill in one by one as you scroll
-    gsap.utils.toArray('[data-word]').forEach((el) => {
-      ScrollTrigger.create({ trigger: el, start: 'top 70%', end: 'bottom 28%', toggleClass: { targets: el, className: 'lit' } });
+    // Spec sheet: hairlines draw across, then each row settles in
+    gsap.from('.spec .rule', { scaleX: 0, duration: 1, ease: 'power3.inOut', stagger: 0.08, scrollTrigger: { trigger: '.spec', start: 'top 85%' } });
+    gsap.from('.spec .label, .spec-body', { y: 16, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, clearProps: 'transform', scrollTrigger: { trigger: '.spec', start: 'top 85%' } });
+
+    // Photo pair: rise in together, then drift at different speeds inside their frames
+    gsap.from('[data-pair]', { y: 48, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.15, clearProps: 'transform', scrollTrigger: { trigger: '.pair', start: 'top 85%' } });
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      const v = +el.dataset.parallax;
+      gsap.fromTo(el, { yPercent: -v }, { yPercent: v, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-  } else {
-    document.querySelectorAll('[data-word]').forEach((el) => el.classList.add('lit'));
   }
   window.__ready = true;
 </script>
