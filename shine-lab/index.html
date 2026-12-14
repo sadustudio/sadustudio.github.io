@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>شاين لاب | Shine Lab Car Wash (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0d0f14; --bg-2: #161a22; --cream: #f3f4f1; --soft: rgba(243, 244, 241, .74); --copper: #d8f04a; --line: rgba(243, 244, 241, .16); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--cream); font-family: 'Tajawal', system-ui, sans-serif; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.display { font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+html[lang="en"] .display { font-family: 'Archivo', sans-serif; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+
+.preview-bar { position: relative; z-index: 5; background: var(--copper); color: #0d0f14; font-size: 13px; font-weight: 500; text-align: center; padding: 7px 16px; }
+
+/* header */
+.top { position: absolute; z-index: 4; inset-inline: 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+.brand { font-size: 24px; font-weight: 800; text-decoration: none; }
+html[lang="en"] .brand { font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -.02em; }
+.nav { display: flex; align-items: center; gap: 24px; font-size: 16px; font-weight: 500; }
+.nav a { text-decoration: none; opacity: .86; transition: opacity .2s, color .2s; }
+.nav a:hover { opacity: 1; color: var(--copper); }
+.lang { font: inherit; font-size: 14px; cursor: pointer; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(243, 244, 241, .45); background: rgba(13, 15, 20, .35); color: var(--cream); transition: background .2s, color .2s; }
+.lang:hover { background: var(--cream); color: var(--bg); }
+@media (max-width: 640px) { .nav a { display: none; } }
+
+/* hero */
+.hero { position: relative; min-height: min(100svh, 860px); display: grid; align-items: end; overflow: hidden; }
+.hero-img { position: absolute; inset: -6% 0; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 15, 20, .55) 0%, rgba(13, 15, 20, .2) 35%, rgba(13, 15, 20, .92) 100%); }
+.hero-body { position: relative; z-index: 2; padding: 150px 0 clamp(36px, 6vw, 64px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15px; font-weight: 500; color: var(--copper); }
+.eyebrow::before { content: ''; width: 34px; height: 1px; background: var(--copper); }
+html[lang="en"] .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
+h1 { margin: 0; font-size: clamp(54px, 11vw, 138px); }
+.mask { display: block; overflow: hidden; padding-block: .08em; }
+.mask > span { display: block; }
+.tagline { margin: 16px 0 0; max-width: 26ch; font-size: clamp(19px, 2.4vw, 24px); color: var(--soft); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 17px; text-decoration: none; border: 1px solid var(--cream); transition: transform .25s cubic-bezier(.16, 1, .3, 1), background .2s, color .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-solid { background: var(--copper); border-color: var(--copper); color: var(--bg); }
+.btn-solid:hover { background: var(--cream); border-color: var(--cream); }
+.btn-line:hover { background: var(--cream); color: var(--bg); }
+.stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.stat { padding: 20px 0; }
+.stat + .stat { padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+.stat b { display: block; font-family: 'Archivo', sans-serif; font-weight: 700; letter-spacing: -.02em; font-size: clamp(30px, 4.6vw, 52px); line-height: 1; direction: ltr; text-align: start; unicode-bidi: plaintext; }
+html[dir="rtl"] .stat b { text-align: right; }
+.stat span { font-size: 14px; color: var(--soft); }
+
+/* marquee */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 16px 0; background: var(--bg-2); direction: ltr; }
+.track { display: flex; width: max-content; gap: 0; }
+.track span { padding-inline: 22px; font-size: clamp(22px, 3.4vw, 40px); font-weight: 800; white-space: nowrap; }
+html[lang="en"] .track span { font-family: 'Archivo', sans-serif; font-weight: 700; font-style: normal; }
+.track span:nth-child(even) { color: var(--copper); }
+@media (prefers-reduced-motion: no-preference) { .track { animation: slide 38s linear infinite; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+section { padding: clamp(64px, 10vw, 128px) 0; }
+h2 { margin: 0; font-size: clamp(36px, 6vw, 72px); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
+.head p { margin: 0; max-width: 30ch; color: var(--soft); }
+
+/* service cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { position: relative; aspect-ratio: 3 / 4.2; border-radius: 18px; overflow: hidden; background: var(--bg-2); }
+.card:nth-child(even) { margin-top: 44px; }
+.card img { transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+.card:hover img { transform: scale(1.07); }
+.card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(13, 15, 20, .9)); }
+.card h3 { position: absolute; z-index: 1; inset-inline: 18px; bottom: 16px; margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; line-height: 1.2; }
+html[lang="en"] .card h3 { font-family: 'Archivo', sans-serif; font-weight: 700; letter-spacing: -.02em; }
+@media (max-width: 860px) {
+  .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: center; }
+  .card:nth-child(even) { margin-top: 0; }
+}
+.also { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(32px, 5vw, 56px); }
+.also span { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line); font-size: 17px; font-weight: 500; transition: border-color .2s, color .2s; }
+.also span:hover { border-color: var(--copper); color: var(--copper); }
+.also small { font-size: 12px; color: var(--copper); margin-inline-start: 6px; }
+
+/* room */
+.room { position: relative; padding: 0; min-height: min(92svh, 760px); display: grid; align-items: center; overflow: hidden; }
+.room-img { position: absolute; inset: -12% 0; }
+.room::after { content: ''; position: absolute; inset: 0; background: rgba(13, 15, 20, .62); }
+.room .wrap { position: relative; z-index: 2; padding-block: 80px; }
+.words { margin: 26px 0 0; padding: 0; list-style: none; }
+.words li { font-size: clamp(30px, 6.4vw, 84px); font-weight: 800; line-height: 1.22; color: transparent; -webkit-text-stroke: 1px rgba(243, 244, 241, .75); transition: color .4s; }
+html[lang="en"] .words li { font-family: 'Archivo', sans-serif; font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+.words li.lit { color: var(--cream); -webkit-text-stroke-color: transparent; }
+.words li.lit:first-child { color: var(--copper); }
+
+/* visit */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 820px) { .tiles { grid-template-columns: 1fr; } }
+.tile { display: flex; flex-direction: column; justify-content: space-between; min-height: 210px; padding: 26px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); text-decoration: none; transition: transform .3s cubic-bezier(.16, 1, .3, 1), border-color .2s, background .2s; }
+a.tile:hover { transform: translateY(-4px); border-color: var(--copper); }
+.tile small { font-size: 14px; font-weight: 500; color: var(--copper); }
+html[lang="en"] .tile small { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+.tile strong { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; line-height: 1.25; }
+html[lang="en"] .tile strong { font-family: 'Archivo', sans-serif; font-weight: 700; letter-spacing: -.02em; }
+.tile em { font-style: normal; font-size: 15px; color: var(--soft); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+footer { padding: 30px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span class="ar">نموذج تجريبي من «سدو ستوديو»، وليس الموقع الرسمي للمغسلة. الصور توضيحية.</span>
+  <span class="en">Preview concept by Sadu Studio. Not the car wash's official website. Photos are illustrative.</span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ar">شاين لاب</span><span class="en">Shine Lab</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
+      <a href="#room"><span class="ar">عنّا</span><span class="en">About</span></a>
+      <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
+      <button class="lang" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-img" data-parallax="8"><img src="https://images.unsplash.com/photo-1704796141009-5ed5cc8ca5f3?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="hero-body">
+        <p class="eyebrow" data-hero><span class="ar">الرياض · العوالي</span><span class="en">Riyadh · Alawali</span></p>
+        <h1 class="display"><span class="mask"><span data-hero-title><span class="ar">شاين لاب</span><span class="en">Shine Lab</span></span></span></h1>
+        <p class="tagline" data-hero><span class="ar">سيارتك تلمع، وأنت مرتاح.</span><span class="en">Your car shines. You relax.</span></p>
+        <div class="cta" data-hero>
+          <a class="btn btn-solid" href="tel:+966555884695"><span class="ar">اتصل الآن</span><span class="en">Call now</span></a>
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%D9%86+%D9%84%D8%A7%D8%A8+%D9%85%D8%BA%D8%B3%D9%84%D8%A9+%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">الاتجاهات</span><span class="en">Get directions</span></a>
+        </div>
+      </div>
+      <div class="stats" data-hero>
+        <div class="stat"><b data-count="4.6" data-decimals="1">4.6</b><span><span class="ar">تقييم خرائط قوقل</span><span class="en">Google Maps rating</span></span></div>
+        <div class="stat"><b data-count="320" data-suffix="+">320+</b><span><span class="ar">تقييم من العملاء</span><span class="en">customer reviews</span></span></div>
+        <div class="stat"><b>2 AM</b><span><span class="ar">مفتوح يوميًا حتى</span><span class="en">open daily until</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>غسيل خارجي</span><span>Hand drying</span><span>تنظيف داخلي</span><span>Wheels</span><span>تنشيف يدوي</span><span>Exterior wash</span><span>الجنوط</span><span>Interior cleaning</span>
+      <span>غسيل خارجي</span><span>Hand drying</span><span>تنظيف داخلي</span><span>Wheels</span><span>تنشيف يدوي</span><span>Exterior wash</span><span>الجنوط</span><span>Interior cleaning</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" data-reveal><span class="ar">شغل نظيف</span><span class="en">Clean work</span></h2>
+        <p data-reveal><span class="ar">من الخارج إلى الداخل، بعناية.</span><span class="en">Outside in, done with care.</span></p>
+      </div>
+      <div class="cards">
+        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1611239179213-d972da54091a?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">غسيل خارجي</span><span class="en">Exterior wash</span></h3></article>
+        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">تنشيف يدوي</span><span class="en">Hand drying</span></h3></article>
+        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">تنظيف داخلي</span><span class="en">Interior cleaning</span></h3></article>
+        <article class="card" data-card><img loading="lazy" src="https://images.unsplash.com/photo-1708805283017-c662be2c7a44?w=900&q=70&auto=format&fit=crop" alt=""><h3><span class="ar">الجنوط</span><span class="en">Wheels</span></h3></article>
+      </div>
+      <div class="also">
+        <span data-chip><span class="ar">صالة انتظار مكيّفة</span><span class="en">Air-conditioned waiting room</span></span>
+        <span data-chip><span class="ar">صالة انتظار للنساء</span><span class="en">Women's waiting area</span></span>
+        <span data-chip><span class="ar">خدمة راقية</span><span class="en">Classy service</span></span>
+        <span data-chip><span class="ar">مفتوح حتى 2 فجرًا</span><span class="en">Open until 2 AM</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room">
+    <div class="room-img" data-parallax="14"><img loading="lazy" src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=2000&q=75&auto=format&fit=crop" alt=""></div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal><span class="ar">صالة الانتظار</span><span class="en">The waiting room</span></p>
+      <h2 class="display" data-reveal><span class="ar">استرخِ، وسيارتك تلمع</span><span class="en">Relax while it shines</span></h2>
+      <ul class="words">
+        <li data-word><span class="ar">لمعة</span><span class="en">Shine</span></li>
+        <li data-word><span class="ar">راحة</span><span class="en">Comfort</span></li>
+        <li data-word><span class="ar">حتى 2 فجرًا</span><span class="en">Until 2 AM</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="head"><h2 class="display" data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></h2></div>
+      <div class="tiles">
+        <a class="tile" data-tile href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D9%8A%D9%86+%D9%84%D8%A7%D8%A8+%D9%85%D8%BA%D8%B3%D9%84%D8%A9+%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+          <small><span class="ar">العنوان</span><span class="en">Address</span></small>
+          <strong><span class="ar">شارع التوحيد، العوالي</span><span class="en">Al Tawhed St, Alawali</span></strong>
+          <em><span class="ar">افتح في خرائط قوقل ←</span><span class="en">Open in Google Maps →</span></em>
+        </a>
+        <div class="tile" data-tile>
+          <small><span class="ar">ساعات العمل</span><span class="en">Hours</span></small>
+          <strong><span class="ar">يوميًا حتى 2 فجرًا</span><span class="en">Daily, until 2 AM</span></strong>
+          <em><span class="ar">نخدمكم حتى آخر الليل</span><span class="en">Here late, every night</span></em>
+        </div>
+        <div class="tile" data-tile>
+          <small><span class="ar">اتصل بنا</span><span class="en">Call us</span></small>
+          <strong><a class="ltr" href="tel:+966555884695">055 588 4695</a></strong>
+          <em><span class="ar">تعامل راقٍ من أول اتصال</span><span class="en">Courteous from the first call</span></em>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="ar">شاين لاب · الرياض</span><span class="en">Shine Lab · Riyadh</span></span>
+    <span><span class="ar">نموذج تجريبي من «سدو ستوديو». الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio. Illustrative photos from Unsplash.</span></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const root = document.documentElement;
+  function setLang(lang) {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'شاين لاب | نموذج تجريبي' : 'Shine Lab Car Wash | Preview';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  const query = new URLSearchParams(location.search);
+  if (query.get('lang') === 'en') setLang('en');
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && window.ScrollTrigger && !calm) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance: one master timeline (freeze it with ?t=seconds)
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.hero-img img', { scale: 1.18, duration: 2.4, ease: 'power2.out' }, 0)
+      .from('[data-hero-title]', { yPercent: 110, duration: 1.1, ease: 'power4.out' }, 0.25)
+      .from('[data-hero]', { y: 26, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, 0.55);
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0), suffix = el.dataset.suffix || '';
+      const n = { v: 0 };
+      tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
+        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
+      } }, 0.9);
+    });
+    const t = query.get('t');
+    if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
+
+    // Parallax on the big photos
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      gsap.to(el, { yPercent: +el.dataset.parallax, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // Scroll reveals
+    gsap.utils.toArray('[data-reveal]').forEach((el) => {
+      gsap.from(el, { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
+    });
+    gsap.from('[data-card]', { y: 70, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.cards', start: 'top 80%' } });
+    gsap.from('[data-chip]', { y: 18, autoAlpha: 0, duration: 0.5, ease: 'power2.out', stagger: 0.05, scrollTrigger: { trigger: '.also', start: 'top 90%' } });
+    gsap.from('[data-tile]', { y: 50, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.tiles', start: 'top 85%' } });
+
+    // The three words fill in one by one as you scroll
+    gsap.utils.toArray('[data-word]').forEach((el) => {
+      ScrollTrigger.create({ trigger: el, start: 'top 68%', end: 'bottom 30%', toggleClass: { targets: el, className: 'lit' } });
+    });
+  } else {
+    document.querySelectorAll('[data-word]').forEach((el) => el.classList.add('lit'));
+  }
+  window.__ready = true;
+</script>
+</body>
+</html>
