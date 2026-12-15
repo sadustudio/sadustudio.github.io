@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tessera | Dashboards for AI companies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090a; --panel: #111112; --panel-2: #18181a; --panel-3: #202023;
+  --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .13);
+  --text: #f4f1ea; --muted: #99958d; --dim: #5f5c56;
+  --accent: #ff5a1f; --accent-ink: #1a0700; --accent-soft: rgba(255, 90, 31, .13); --accent-line: rgba(255, 90, 31, .4);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --r-s: 8px; --r-m: 14px; --r-l: 22px;
+  --fs-tiny: 12px; --fs-small: 14px; --fs-body: 17px; --fs-h3: 22px;
+  --fs-h2: clamp(34px, 4.6vw, 60px); --fs-h1: clamp(44px, 7.4vw, 104px);
+  --max: 1240px; --gutter: clamp(20px, 4vw, 40px); --section: clamp(88px, 12vw, 168px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: 'Geist', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --serif: 'Instrument Serif', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; overflow-x: hidden; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--accent); }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, header, footer { position: relative; z-index: 1; }
+
+/* split words */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .05em .14em; margin: 0 -.05em -.14em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* eyebrow + headings */
+.eyebrow { display: inline-flex; align-items: center; gap: var(--s2); font-family: var(--mono); font-size: var(--fs-tiny); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+h2 { font-size: var(--fs-h2); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.sec-head { display: grid; gap: var(--s5); max-width: 820px; margin-bottom: var(--s8); }
+.sec-head p { max-width: 54ch; color: var(--muted); }
+section { padding-block: var(--section); }
+
+/* buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 48px; padding: 0 22px; border-radius: 14px; font-size: 15px; font-weight: 500; white-space: nowrap; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); transition: scale .16s var(--ease), background .2s, border-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; user-select: none; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 22px; } }
+.btn:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+.btn:active { scale: .96; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 10px 30px -10px rgba(255, 90, 31, .7); }
+.btn-primary:hover { background: #ff6d38; border-color: #ff6d38; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 14px 40px -10px rgba(255, 90, 31, .9); }
+.btn-primary:active { box-shadow: inset 0 2px 6px rgba(0, 0, 0, .3); }
+.btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn-sm { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 11px; }
+@supports (corner-shape: squircle) { .btn-sm { border-radius: 18px; } }
+
+/* nav */
+.nav { position: fixed; top: var(--s4); left: 0; right: 0; z-index: 50; pointer-events: none; }
+.nav-in { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); max-width: 980px; margin-inline: auto; padding: var(--s2) var(--s2) var(--s2) var(--s5); border-radius: 18px; border: 1px solid transparent; transition: background .4s, border-color .4s, backdrop-filter .4s; }
+.nav.is-stuck .nav-in { background: rgba(14, 14, 15, .72); border-color: var(--line); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; }
+.logo-mark { display: grid; grid-template-columns: repeat(2, 7px); gap: 2px; }
+.logo-mark i { width: 7px; height: 7px; border-radius: 2px; background: var(--text); }
+.logo-mark i:nth-child(2) { background: var(--accent); }
+.nav-links { display: flex; gap: var(--s6); font-size: var(--fs-small); color: var(--muted); }
+.nav-links a { transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta { display: flex; align-items: center; gap: var(--s2); }
+@media (max-width: 820px) { .nav-links, .nav-cta .btn:first-child { display: none; } .nav { top: var(--s2); padding-inline: var(--s2); } .nav-in { padding-inline-start: var(--s4); } }
+
+/* hero */
+.hero { padding-top: clamp(124px, 12.5vw, 176px); padding-bottom: 0; text-align: center; }
+.hero h1 { margin: var(--s5) auto 0; max-width: 13ch; font-size: var(--fs-h1); font-weight: 500; line-height: .96; letter-spacing: -.05em; }
+.hero h1 em { letter-spacing: -.03em; }
+.hero-sub { margin: var(--s6) auto 0; max-width: 56ch; font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); text-wrap: pretty; }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s6); }
+.hero-note { margin-top: var(--s4); font-family: var(--mono); font-size: var(--fs-tiny); color: var(--dim); }
+.hero-visual { position: relative; margin-top: clamp(48px, 5vw, 72px); perspective: 2200px; }
+.hero-glow { position: absolute; left: 50%; top: -6%; width: min(900px, 90%); height: 420px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 90, 31, .34), rgba(255, 90, 31, 0)); filter: blur(30px); pointer-events: none; }
+.dash-tilt, .dash-frame { transform-style: preserve-3d; will-change: transform; }
+.dash-tilt { transform-origin: 50% 0%; }
+
+/* dashboard mock */
+.dash-frame { position: relative; display: grid; grid-template-columns: 212px minmax(0, 1fr); text-align: left; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-l); overflow: hidden; box-shadow: 0 80px 140px -50px rgba(0, 0, 0, .95), 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.dash-frame::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); z-index: 2; }
+.side { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5) var(--s4); border-right: 1px solid var(--line); background: rgba(0, 0, 0, .25); font-size: 13px; }
+.side-org { display: flex; align-items: center; gap: var(--s2); padding: 6px 8px; border: 1px solid var(--line); border-radius: var(--r-s); font-weight: 500; }
+.side-org b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 600; }
+.side-label { padding: 0 8px; margin-bottom: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.side li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 7px; color: var(--muted); }
+.side li i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .7; }
+.side li.on { background: rgba(255, 255, 255, .06); color: var(--text); }
+.side li.on i { border-color: var(--accent); background: var(--accent-soft); opacity: 1; }
+.side li span { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.side-foot { margin-top: auto; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-s); color: var(--muted); font-size: 12px; }
+.side-foot .meter { height: 4px; margin-top: 8px; border-radius: 4px; background: var(--panel-3); overflow: hidden; }
+.side-foot .meter i { display: block; width: 62%; height: 100%; background: var(--accent); border-radius: 4px; }
+.board { display: grid; gap: var(--s4); padding: var(--s5); min-width: 0; }
+.board-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.crumb { font-size: 13px; color: var(--muted); }
+.crumb b { color: var(--text); font-weight: 500; }
+.board-tools { display: flex; align-items: center; gap: var(--s3); }
+.seg { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 9px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.seg span { padding: 4px 9px; border-radius: 6px; }
+.seg .on { background: var(--panel-3); color: var(--text); }
+.live { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: ping 1.6s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 31, .6); } 100% { box-shadow: 0 0 0 9px rgba(255, 90, 31, 0); } }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+.tile { position: relative; padding: var(--s4); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-m); min-width: 0; }
+.tile-label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.chip { padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: 10px; background: rgba(255, 255, 255, .06); color: var(--muted); }
+.chip.up { background: var(--accent-soft); color: var(--accent); }
+.tile-val { margin-top: var(--s2); font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile-val small { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+.spark { display: block; width: 100%; height: 30px; margin-top: var(--s2); overflow: visible; }
+.spark path { fill: none; stroke: var(--dim); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.tile.hot .spark path { stroke: var(--accent); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: var(--s3); }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s3); font-size: 13px; }
+.card-h span { color: var(--muted); font-size: 12px; }
+.card-h .mono { color: var(--text); font-size: 13px; }
+.chart { width: 100%; height: 210px; display: block; }
+.chart .grid line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .l1 { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.chart .l2 { fill: none; stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.legend { display: flex; gap: var(--s4); margin-top: var(--s2); font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.legend i { display: inline-block; width: 10px; height: 2px; margin-right: 6px; vertical-align: middle; background: var(--accent); }
+.legend span + span i { background: var(--dim); }
+.models li { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--s3); padding: 7px 0; font-size: 12px; }
+.models li .mono { color: var(--muted); font-size: 11px; }
+.bar { grid-column: 1 / -1; height: 5px; border-radius: 5px; background: var(--panel-3); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--muted); transform-origin: left; }
+.models li:first-child .bar i { background: var(--accent); }
+.log { font-family: var(--mono); font-size: 11.5px; }
+.log-head, .log-row { display: grid; grid-template-columns: 16px minmax(0, 1.5fr) minmax(0, 1fr) 70px 70px; gap: var(--s3); align-items: center; padding: 0 var(--s2); }
+.log-head { color: var(--dim); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.log-body { height: 174px; overflow: hidden; }
+.log-row { height: 29px; color: var(--muted); border-bottom: 1px solid var(--line); overflow: hidden; }
+.log-row b { font-weight: 400; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-row i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+.log-row.warn i { background: var(--accent); }
+.log-row.warn span:nth-child(4) { color: var(--accent); }
+.log-head span:nth-child(n+4), .log-row span:nth-child(n+4) { text-align: right; }
+@media (max-width: 980px) { .dash-frame { grid-template-columns: 1fr; } .side { display: none; } .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .board { padding: var(--s4); gap: var(--s3); } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .tile { padding: var(--s3); } .tile-val { font-size: 21px; } .seg { display: none; } .chart { height: 150px; }
+  .log-head, .log-row { grid-template-columns: 12px minmax(0, 1fr) 64px 56px; } .log-head span:nth-child(3), .log-row span:nth-child(3) { display: none; }
+  .models-card { display: none; }
+}
+
+/* marquee */
+.proof { padding-block: var(--s9) 0; }
+.proof p { text-align: center; font-family: var(--mono); font-size: var(--fs-tiny); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: var(--s6); }
+.marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee ul { display: flex; flex: none; align-items: center; gap: var(--s9); padding-right: var(--s9); animation: slide 38s linear infinite; }
+.marquee li { font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: var(--muted); white-space: nowrap; opacity: .75; }
+.marquee li:nth-child(3n) { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 27px; letter-spacing: 0; }
+.marquee li:nth-child(3n+1) { font-family: var(--mono); font-weight: 500; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; }
+@keyframes slide { to { transform: translateX(-100%); } }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); }
+.cell { --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; min-height: 400px; padding: var(--s6); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; isolation: isolate; }
+.cell::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(480px circle at var(--mx) var(--my), rgba(255, 90, 31, .13), transparent 60%); opacity: 0; transition: opacity .4s; }
+.cell::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 120, 70, .8), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.cell:hover::before, .cell:hover::after { opacity: 1; }
+.c4 { grid-column: span 4; } .c3 { grid-column: span 3; } .c2 { grid-column: span 2; }
+.cell h3 { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+.cell > p { margin-top: var(--s2); max-width: 40ch; color: var(--muted); font-size: 15px; }
+.viz { margin-top: auto; padding-top: var(--s6); }
+@media (max-width: 980px) { .c4, .c3, .c2 { grid-column: span 6; } .cell { min-height: 0; padding: var(--s5); } }
+
+.cost-total { display: flex; align-items: baseline; gap: var(--s3); margin-bottom: var(--s4); }
+.cost-total b { font-size: 44px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.cost-total span { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.stack { display: flex; gap: 3px; height: 44px; }
+.stack i { height: 100%; border-radius: 6px; background: var(--panel-3); transform-origin: left; }
+.stack i:nth-child(1) { flex: 46; background: var(--accent); } .stack i:nth-child(2) { flex: 24; background: #b9b4aa; } .stack i:nth-child(3) { flex: 17; background: #6d6a64; } .stack i:nth-child(4) { flex: 13; }
+.stack-key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); font-size: 12px; color: var(--muted); }
+.stack-key b { display: block; font-family: var(--mono); font-weight: 400; color: var(--text); font-size: 13px; }
+@media (max-width: 520px) { .stack-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cost-total b { font-size: 36px; } }
+
+.gauge { position: relative; width: 168px; margin-inline: auto; }
+.gauge svg { display: block; width: 100%; transform: rotate(-90deg); }
+.gauge circle { fill: none; stroke-width: 9; }
+.gauge .track { stroke: var(--panel-3); }
+.gauge .fill { stroke: var(--accent); stroke-linecap: round; }
+.gauge div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.gauge b { font-size: 34px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.gauge span { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.suites { margin-top: var(--s4); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.suites li { display: flex; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); }
+.suites b { font-weight: 400; color: var(--text); }
+
+.toasts { display: grid; gap: var(--s2); }
+.toast { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-m); font-size: 13px; }
+.toast i { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.toast.hot { border-color: var(--accent-line); }
+.toast.hot i { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.toast span { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.toast b { display: block; font-weight: 500; }
+.toast small { color: var(--muted); font-size: 12px; }
+
+.trace { position: relative; display: grid; gap: 9px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.trace li { display: grid; grid-template-columns: 92px 1fr 52px; gap: var(--s3); align-items: center; }
+.trace .lane { position: relative; height: 16px; border-radius: 4px; background: rgba(255, 255, 255, .03); }
+.trace .lane i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--panel-3); border: 1px solid var(--line-2); transform-origin: left; }
+.trace li.hot .lane i { background: var(--accent); border-color: var(--accent); }
+.trace li.hot { color: var(--text); }
+.trace li > span:last-child { text-align: right; }
+.playhead { position: absolute; top: -6px; bottom: -6px; left: 104px; right: 64px; pointer-events: none; }
+.playhead i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--text); opacity: .5; animation: sweep 3.6s linear infinite; }
+@keyframes sweep { from { left: 0; } to { left: 100%; } }
+@media (max-width: 520px) { .trace li { grid-template-columns: 70px 1fr 44px; } .playhead { left: 82px; right: 56px; } }
+
+.heat { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; }
+.heat i { aspect-ratio: 1; border-radius: 3px; background: var(--accent); opacity: var(--o); animation: breathe 5s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes breathe { 50% { opacity: calc(var(--o) * .45 + .03); } }
+.heat-axis { display: flex; justify-content: space-between; margin-top: var(--s2); font-family: var(--mono); font-size: 10px; color: var(--dim); }
+
+.chips { display: grid; gap: var(--s2); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); overflow: hidden; margin-inline: calc(var(--s6) * -1); }
+.chips div { display: flex; }
+.chips ul { display: flex; flex: none; gap: var(--s2); padding-right: var(--s2); animation: slide 30s linear infinite; }
+.chips div:nth-child(2) ul { animation-direction: reverse; animation-duration: 36s; }
+.chips li { padding: 9px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--panel-2); font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+
+/* how it works */
+.how-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s9); align-items: center; }
+.steps { position: relative; display: grid; gap: var(--s6); padding-left: var(--s6); }
+.rail { position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+.rail i { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+.step { opacity: .35; transition: opacity .4s; }
+.step.on { opacity: 1; }
+.step .mono { font-size: 12px; color: var(--accent); }
+.step h3 { margin-top: 6px; font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.12; }
+.step p { margin-top: var(--s2); color: var(--muted); font-size: 16px; max-width: 38ch; }
+.stages { position: relative; display: grid; }
+.stage { grid-area: 1 / 1; padding: var(--s6); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--r-l); min-height: 460px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 50px 100px -50px rgba(0, 0, 0, .9); }
+.code { font-family: var(--mono); font-size: 15px; line-height: 1.9; color: var(--muted); white-space: pre; overflow: hidden; }
+.code b { font-weight: 400; color: var(--text); } .code u { text-decoration: none; color: var(--accent); } .code s { text-decoration: none; color: var(--dim); }
+.term-bar { display: flex; gap: 6px; margin-bottom: var(--s5); } .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--panel-3); }
+.map { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s5); align-items: center; }
+.raw { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--dim); }
+.raw li { padding: 8px 10px; border: 1px dashed var(--line-2); border-radius: 8px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.raw li b { color: var(--muted); font-weight: 400; }
+.map > svg { width: 28px; color: var(--accent); }
+.fields li { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; margin-bottom: 8px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
+.fields li span { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.mini .tile-val { font-size: 30px; }
+.mini .tile { padding: var(--s5); }
+.mini .wide { grid-column: 1 / -1; }
+.mini-bars { display: flex; align-items: flex-end; gap: 5px; height: 120px; margin-top: var(--s3); }
+.mini-bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--panel-3); height: var(--h); }
+.mini-bars i:nth-last-child(-n+3) { background: var(--accent); }
+@media (max-width: 899px) {
+  .how-grid { display: flex; flex-direction: column; gap: var(--s5); align-items: stretch; }
+  .steps, .stages { display: contents; } .rail { display: none; } .step { opacity: 1; margin-top: var(--s5); }
+  .step:nth-child(2) { order: 1; } .stage:nth-child(1) { order: 2; } .step:nth-child(3) { order: 3; } .stage:nth-child(2) { order: 4; } .step:nth-child(4) { order: 5; } .stage:nth-child(3) { order: 6; }
+  .stage { min-height: 0; padding: var(--s5); } .code { font-size: 11.5px; white-space: pre-wrap; } .map { grid-template-columns: 1fr; } .map > svg { transform: rotate(90deg); margin-inline: auto; }
+}
+
+/* numbers */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.stat { padding: var(--s8) var(--s5); border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font-size: clamp(40px, 5vw, 68px); font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat b small { font-size: .5em; color: var(--accent); letter-spacing: -.02em; margin-left: 2px; }
+.stat > span { display: block; margin-top: var(--s3); color: var(--muted); font-size: 15px; max-width: 22ch; }
+@media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat { padding: var(--s6) var(--s4); } .stat:nth-child(odd) { border-left: 0; padding-left: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* pricing */
+.price-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s8); }
+.price-head .sec-head { margin-bottom: 0; }
+.toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid var(--line-2); border-radius: 14px; font-size: 14px; background: var(--panel); }
+.toggle button { position: relative; z-index: 1; padding: 9px 18px; border-radius: 10px; color: var(--muted); transition: color .3s; }
+.toggle button.on { color: var(--text); }
+.toggle button small { color: var(--accent); font-family: var(--mono); font-size: 11px; margin-left: 4px; }
+.toggle i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: var(--panel-3); transition: transform .45s var(--ease); }
+.toggle.annual i { transform: translateX(100%); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }
+.plan { display: flex; flex-direction: column; padding: var(--s6); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-l); }
+.plan.best { background: var(--panel-2); border-color: var(--accent-line); box-shadow: 0 40px 90px -50px rgba(255, 90, 31, .55); }
+.plan-name { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500; }
+.plan-name span { padding: 3px 8px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.plan-price { display: flex; align-items: baseline; gap: 6px; margin-top: var(--s5); }
+.plan-price b { font-size: 56px; font-weight: 500; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan-price > span { color: var(--muted); font-size: 14px; }
+.plan > p { margin-top: var(--s3); color: var(--muted); font-size: 15px; min-height: 3.1em; }
+.plan ul { margin-block: var(--s5) var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line); display: grid; gap: var(--s3); font-size: 15px; }
+.plan li { display: flex; gap: var(--s3); align-items: baseline; }
+.plan li::before { content: ''; flex: none; width: 10px; height: 6px; border-left: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(-45deg) translateY(-3px); }
+.plan .btn { margin-top: auto; width: 100%; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .plan > p { min-height: 0; } }
+
+/* cta + footer */
+.cta { text-align: center; padding-bottom: var(--s10); }
+.cta h2 { font-size: clamp(48px, 9.5vw, 148px); line-height: .92; letter-spacing: -.055em; }
+.cta p { margin: var(--s6) auto 0; max-width: 46ch; color: var(--muted); }
+.cta .hero-cta { margin-top: var(--s6); }
+footer { border-top: 1px solid var(--line); padding-block: var(--s6); font-size: var(--fs-small); color: var(--dim); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); }
+footer nav { display: flex; gap: var(--s5); }
+footer a:hover { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee ul, .chips ul, .heat i, .playhead i, .live::before { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>Tessera</a>
+    <nav class="nav-links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav>
+    <div class="nav-cta"><a class="btn btn-sm" href="#pricing">Sign in</a><a class="btn btn-sm btn-primary magnetic" href="#pricing">Start free</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-hero>Dashboards for AI companies</p>
+      <h1 data-split>Every model you run, on <em>one</em> honest screen.</h1>
+      <p class="hero-sub" data-hero>Tessera turns the raw exhaust of your AI product (tokens, latency, evals and spend) into dashboards the whole company can read. Live in an afternoon.</p>
+      <div class="hero-cta" data-hero>
+        <a class="btn btn-primary magnetic" href="#pricing">Start free <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn magnetic" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note" data-hero>No card. 5M events a month, free.</p>
+
+      <div class="hero-visual" id="heroVisual">
+        <div class="hero-glow" data-glow></div>
+        <div class="dash-rise"><div class="dash-tilt"><div class="dash-frame" id="dash">
+          <aside class="side">
+            <div class="side-org"><b>N</b>Northpass AI</div>
+            <div>
+              <p class="side-label">Boards</p>
+              <ul>
+                <li class="on"><i></i>Overview</li>
+                <li><i></i>Spend<span>$</span></li>
+                <li><i></i>Latency</li>
+                <li><i></i>Evals<span>12</span></li>
+                <li><i></i>Traces</li>
+              </ul>
+            </div>
+            <div>
+              <p class="side-label">Models</p>
+              <ul><li><i></i>atlas-large</li><li><i></i>atlas-mini</li><li><i></i>embed-v3</li></ul>
+            </div>
+            <div class="side-foot">Events this month<div class="meter"><i></i></div></div>
+          </aside>
+          <div class="board">
+            <div class="board-top">
+              <p class="crumb">Production / <b>Overview</b></p>
+              <div class="board-tools"><div class="seg"><span>1h</span><span class="on">24h</span><span>7d</span><span>30d</span></div><span class="live">LIVE</span></div>
+            </div>
+            <div class="kpis">
+              <div class="tile hot" data-tile><p class="tile-label">Requests today <span class="chip up">+12.4%</span></p><p class="tile-val" id="kReq">1,284,019</p><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path data-spark="1"/></svg></div>
+              <div class="tile" data-tile><p class="tile-label">Tokens <span class="chip up">+8.1%</span></p><p class="tile-val"><span id="kTok">4.82</span><small>B</small></p><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path data-spark="2"/></svg></div>
+              <div class="tile" data-tile><p class="tile-label">p95 latency <span class="chip">-31 ms</span></p><p class="tile-val"><span id="kLat">412</span><small>ms</small></p><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path data-spark="3"/></svg></div>
+              <div class="tile" data-tile><p class="tile-label">Spend today <span class="chip">-6.0%</span></p><p class="tile-val" id="kCost">$18,240</p><svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><path data-spark="4"/></svg></div>
+            </div>
+            <div class="grid2">
+              <div class="tile" data-tile>
+                <div class="card-h">Tokens per minute <span class="mono" id="tpm">3.41M</span></div>
+                <svg class="chart" id="chart" viewBox="0 0 800 210" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".32"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient>
+                    <clipPath id="clip"><rect id="clipRect" x="0" y="0" width="800" height="210"/></clipPath>
+                  </defs>
+                  <g class="grid"><line x1="0" x2="800" y1="52" y2="52"/><line x1="0" x2="800" y1="105" y2="105"/><line x1="0" x2="800" y1="158" y2="158"/></g>
+                  <g clip-path="url(#clip)"><g id="stream"><path id="area" fill="url(#fade)"/><path id="line2" class="l2"/><path id="line1" class="l1"/></g></g>
+                </svg>
+                <div class="legend"><span><i></i>atlas-large</span><span><i></i>atlas-mini</span></div>
+              </div>
+              <div class="tile models-card" data-tile>
+                <div class="card-h">Spend by model <span>24h</span></div>
+                <ul class="models">
+                  <li>atlas-large <span class="mono">$9,120</span><div class="bar"><i style="width:100%" data-bar></i></div></li>
+                  <li>atlas-mini <span class="mono">$4,870</span><div class="bar"><i style="width:53%" data-bar></i></div></li>
+                  <li>vision-pro <span class="mono">$2,930</span><div class="bar"><i style="width:32%" data-bar></i></div></li>
+                  <li>embed-v3 <span class="mono">$1,320</span><div class="bar"><i style="width:14%" data-bar></i></div></li>
+                </ul>
+              </div>
+            </div>
+            <div class="tile" data-tile>
+              <div class="card-h">Live requests <span>streaming</span></div>
+              <div class="log">
+                <div class="log-head"><span></span><span>Route</span><span>Model</span><span>Latency</span><span>Tokens</span></div>
+                <div class="log-body" id="log"></div>
+              </div>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof">
+    <p data-reveal>Built for teams that ship models every week</p>
+    <div class="marquee" aria-hidden="true">
+      <ul><li>Kestrel AI</li><li>Ovalis</li><li>Brightwell</li><li>Tarn Labs</li><li>Holloway</li><li>Quillon</li><li>Sablefield</li><li>Marrow</li><li>Ninefold</li></ul>
+      <ul><li>Kestrel AI</li><li>Ovalis</li><li>Brightwell</li><li>Tarn Labs</li><li>Holloway</li><li>Quillon</li><li>Sablefield</li><li>Marrow</li><li>Ninefold</li></ul>
+    </div>
+  </div>
+
+  <section id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>The product</p>
+        <h2 data-split>Built for the questions AI teams <em>actually</em> get asked.</h2>
+        <p data-reveal>What did that feature cost us? Did the new model get worse? Why was Tuesday slow? Each one has a board, and each board is already wired up.</p>
+      </div>
+      <div class="bento">
+        <article class="cell c4" data-cell>
+          <h3>Cost, down to the prompt</h3>
+          <p>Split spend by model, feature, customer or a single prompt template. See the expensive one before finance does.</p>
+          <div class="viz">
+            <div class="cost-total"><b class="num" data-count="18240" data-prefix="$">$18,240</b><span>-6.0% vs yesterday</span></div>
+            <div class="stack"><i data-grow></i><i data-grow></i><i data-grow></i><i data-grow></i></div>
+            <div class="stack-key"><div><b>46%</b>Chat assistant</div><div><b>24%</b>Doc search</div><div><b>17%</b>Summaries</div><div><b>13%</b>Everything else</div></div>
+          </div>
+        </article>
+        <article class="cell c2" data-cell>
+          <h3>Evals that gate the deploy</h3>
+          <p>Every release is scored against your own test sets.</p>
+          <div class="viz">
+            <div class="gauge"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7" data-gauge=".942"/></svg><div><b class="num" data-count="94.2" data-dec="1" data-suffix="%">94.2%</b><span>pass rate</span></div></div>
+            <ul class="suites"><li>grounding <b>98.1</b></li><li>tone <b>93.4</b></li><li>refusals <b>91.0</b></li></ul>
+          </div>
+        </article>
+        <article class="cell c2" data-cell>
+          <h3>Alerts before the invoice</h3>
+          <p>Budgets and latency limits that speak up in the channel you already use.</p>
+          <div class="viz"><div class="toasts" id="toasts">
+            <div class="toast hot"><i></i><div><b>Spend pacing 140%</b><small>atlas-large, chat assistant</small></div><span>now</span></div>
+            <div class="toast"><i></i><div><b>p95 back under 500 ms</b><small>eu-west gateway</small></div><span>4m</span></div>
+            <div class="toast"><i></i><div><b>Eval run finished</b><small>release 2.14, 94.2%</small></div><span>11m</span></div>
+          </div></div>
+        </article>
+        <article class="cell c4" data-cell>
+          <h3>Trace any request, end to end</h3>
+          <p>Open a slow answer and see exactly where the time went: retrieval, rerank, generation, guardrails.</p>
+          <div class="viz"><ul class="trace">
+            <li><span>gateway</span><div class="lane"><i style="left:0;width:6%" data-grow></i></div><span>18 ms</span></li>
+            <li><span>retrieval</span><div class="lane"><i style="left:6%;width:19%" data-grow></i></div><span>74 ms</span></li>
+            <li><span>rerank</span><div class="lane"><i style="left:25%;width:11%" data-grow></i></div><span>41 ms</span></li>
+            <li class="hot"><span>generation</span><div class="lane"><i style="left:36%;width:55%" data-grow></i></div><span>236 ms</span></li>
+            <li><span>guardrail</span><div class="lane"><i style="left:91%;width:9%" data-grow></i></div><span>29 ms</span></li>
+            <div class="playhead"><i></i></div>
+          </ul></div>
+        </article>
+        <article class="cell c3" data-cell>
+          <h3>Know your slow hours</h3>
+          <p>A week of latency at a glance, so capacity planning stops being a guess.</p>
+          <div class="viz"><div class="heat" id="heat"></div><div class="heat-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div>
+        </article>
+        <article class="cell c3" data-cell>
+          <h3>Fits the stack you have</h3>
+          <p>Two lines of SDK, or point your existing telemetry at us. No rewrite.</p>
+          <div class="viz"><div class="chips" aria-hidden="true">
+            <div><ul><li>Python SDK</li><li>TypeScript SDK</li><li>OpenTelemetry</li><li>REST API</li><li>Webhooks</li><li>SQL export</li></ul><ul><li>Python SDK</li><li>TypeScript SDK</li><li>OpenTelemetry</li><li>REST API</li><li>Webhooks</li><li>SQL export</li></ul></div>
+            <div><ul><li>Role-based access</li><li>SSO</li><li>Audit log</li><li>CSV</li><li>Scheduled reports</li><li>Embeds</li></ul><ul><li>Role-based access</li><li>SSO</li><li>Audit log</li><li>CSV</li><li>Scheduled reports</li><li>Embeds</li></ul></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="how-pin">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal>How it works</p>
+        <h2 data-split>From raw logs to a board in <em>three</em> moves.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="steps">
+          <div class="rail"><i></i></div>
+          <div class="step on"><p class="mono">01</p><h3>Drop in the SDK</h3><p>Wrap your model client once. Every call is captured from then on, with no change to your prompts.</p></div>
+          <div class="step"><p class="mono">02</p><h3>We shape the data</h3><p>Raw events become clean fields: tokens, cost, latency, model, customer. No schema work on your side.</p></div>
+          <div class="step"><p class="mono">03</p><h3>Open your board</h3><p>Start from a ready-made board, then drag it into the shape your team needs. Share it with one link.</p></div>
+        </div>
+        <div class="stages">
+          <div class="stage"><div class="term-bar"><i></i><i></i><i></i></div><div class="code"><s># install</s>
+<b>pip install</b> tessera
+
+<s># wrap your client once</s>
+<u>from</u> tessera <u>import</u> observe
+client = <b>observe</b>(client, project=<u>"production"</u>)
+
+<s># that's it. calls now show up live.</s></div></div>
+          <div class="stage"><div class="map">
+            <ul class="raw"><li><b>{"ts":</b>"09:41:07","m":"atlas-large"...</li><li><b>{"ts":</b>"09:41:07","m":"embed-v3"...</li><li><b>{"ts":</b>"09:41:08","m":"atlas-mini"...</li><li><b>{"ts":</b>"09:41:08","m":"atlas-large"...</li></ul>
+            <svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h22M18 2l6 6-6 6"/></svg>
+            <ul class="fields"><li>Tokens <span>number</span></li><li>Cost <span>currency</span></li><li>Latency <span>duration</span></li><li>Customer <span>dimension</span></li></ul>
+          </div></div>
+          <div class="stage"><div class="mini">
+            <div class="tile"><p class="tile-label">Spend today</p><p class="tile-val">$18,240</p></div>
+            <div class="tile"><p class="tile-label">Eval pass rate</p><p class="tile-val">94.2<small>%</small></p></div>
+            <div class="tile wide"><p class="tile-label">Requests, last 24 hours <span class="chip up">+12.4%</span></p><div class="mini-bars" id="miniBars"></div></div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section style="padding-block: 0">
+    <div class="wrap"><div class="stats">
+      <div class="stat" data-reveal><b><span data-count="4.8" data-dec="1">4.8</span><small>B</small></b><span>tokens tracked every day</span></div>
+      <div class="stat" data-reveal><b><span data-count="312">312</span><small>ms</small></b><span>median board load, at any scale</span></div>
+      <div class="stat" data-reveal><b><span data-count="38">38</span><small>%</small></b><span>average spend cut in the first quarter</span></div>
+      <div class="stat" data-reveal><b><span data-count="14">14</span><small>min</small></b><span>from sign-up to first live board</span></div>
+    </div></div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="price-head">
+        <div class="sec-head"><p class="eyebrow" data-reveal>Pricing</p><h2 data-split>Priced like a tool, not a <em>tax.</em></h2></div>
+        <div class="toggle" id="toggle" data-reveal><i></i><button class="on" data-mode="monthly">Monthly</button><button data-mode="annual">Annual <small>-20%</small></button></div>
+      </div>
+      <div class="plans">
+        <div class="plan" data-plan><p class="plan-name">Starter</p><p class="plan-price"><b>$<span data-m="0" data-y="0">0</span></b><span>/ month</span></p><p>For a side project or a first model in production.</p><ul><li>5M events a month</li><li>3 boards</li><li>7 days of history</li></ul><a class="btn" href="#top">Start free</a></div>
+        <div class="plan best" data-plan><p class="plan-name">Team <span>Most picked</span></p><p class="plan-price"><b>$<span data-m="290" data-y="232">290</span></b><span>/ month</span></p><p>For a product team that answers to finance and to users.</p><ul><li>250M events a month</li><li>Unlimited boards and seats</li><li>Evals, alerts and traces</li><li>13 months of history</li></ul><a class="btn btn-primary magnetic" href="#top">Start 14-day trial</a></div>
+        <div class="plan" data-plan><p class="plan-name">Scale</p><p class="plan-price"><b>$<span data-m="1200" data-y="960">1,200</span></b><span>/ month</span></p><p>For companies where the model is the product.</p><ul><li>Volume pricing past 2B events</li><li>SSO and audit log</li><li>Customer-facing embeds</li><li>A named engineer on call</li></ul><a class="btn" href="#top">Talk to us</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2 data-split>See your models <em>clearly.</em></h2>
+      <p data-reveal>Fourteen minutes from now you could be looking at your own numbers.</p>
+      <div class="hero-cta" data-reveal><a class="btn btn-primary magnetic" href="#pricing">Start free <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn magnetic" href="#top">Book a walkthrough</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Tessera is a concept site by Sadu Studio. The company, numbers and names are made up.</span><nav><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a></nav></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  gsap.registerPlugin(ScrollTrigger);
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;            // no entrance motion, no loops
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let seed = 7; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const fmt = (n, dec = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const clamp = gsap.utils.clamp;
+
+  /* ---------- smooth scroll ---------- */
+  if (window.Lenis && !still) {
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -80 }); } }));
+  }
+
+  /* ---------- background dot field ---------- */
+  (() => {
+    const c = $('#field'), x = c.getContext('2d'); let w, h, dpr, cols, rows; const gap = 30; const m = { x: -999, y: -999 };
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(w / gap) + 1; rows = Math.ceil(h / gap) + 1; };
+    const draw = t => {
+      x.clearRect(0, 0, w, h);
+      const s = scrollY * .0016;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const px = i * gap, py = j * gap;
+        const wave = Math.sin(i * .34 + t * .7 + s * 3) * Math.cos(j * .29 - t * .45 + s) + Math.sin((i + j) * .16 + t * .25);
+        const d = Math.hypot(px - m.x, py - m.y), near = Math.max(0, 1 - d / 190);
+        const a = .085 + Math.max(0, wave - .35) * .2 + near * .55;
+        if (near > .02 || wave > 1.25) x.fillStyle = `rgba(255,${110 + near * 60 | 0},${60 + near * 40 | 0},${Math.min(a + .12, .9)})`; else x.fillStyle = `rgba(244,241,234,${a})`;
+        const r = 1 + near * 1.6;
+        x.fillRect(px - r / 2, py - r / 2, r, r);
+      }
+    };
+    size(); addEventListener('resize', size);
+    if (fine) addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
+    if (still) draw(1.3); else gsap.ticker.add(t => { if (!document.hidden) draw(t); });
+  })();
+
+  /* ---------- split headings into masked words ---------- */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, words: split(el) }));
+
+  /* ---------- static generated bits ---------- */
+  $$('[data-spark]').forEach(p => { let v = 15, d = 'M0,15'; for (let i = 1; i <= 24; i++) { v = clamp(4, 26, v + (rnd() - .5 + (p.dataset.spark === '1' ? -.12 : 0)) * 9); d += ` L${(i / 24 * 100).toFixed(1)},${v.toFixed(1)}`; } p.setAttribute('d', d); });
+  const heat = $('#heat'); for (let r = 0; r < 7; r++) for (let col = 0; col < 24; col++) { const i = document.createElement('i'); const day = Math.exp(-Math.pow((col - 14) / 5.5, 2)); const o = clamp(.06, 1, day * (.55 + rnd() * .5) * (r > 4 ? .45 : 1) + rnd() * .08); i.style.setProperty('--o', o.toFixed(2)); i.style.setProperty('--d', ((col + r) * .09).toFixed(2) + 's'); heat.append(i); }
+  const mb = $('#miniBars'); for (let i = 0; i < 28; i++) { const b = document.createElement('i'); b.style.setProperty('--h', (22 + Math.sin(i / 4.2) * 18 + rnd() * 30 + i * 1.1).toFixed(0) + '%'); mb.append(b); }
+
+  /* ---------- streaming chart ---------- */
+  const chart = (() => {
+    const N = 44, W = 800, H = 210, step = W / (N - 1); const a = [], b = []; let va = .5, vb = .24, p = 0, last = 0, on = false;
+    const next = () => { va = clamp(.3, .9, va + (rnd() - .46) * .1); vb = clamp(.08, .42, vb + (rnd() - .5) * .06); a.push(va); b.push(vb); };
+    for (let i = 0; i < N + 2; i++) next();
+    const path = arr => { const pts = arr.map((v, i) => [i * step, H - 10 - v * (H - 34)]); let d = `M${pts[0][0]},${pts[0][1].toFixed(1)}`; for (let i = 1; i < pts.length; i++) { const cx = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1); d += ` C${cx},${pts[i - 1][1].toFixed(1)} ${cx},${pts[i][1].toFixed(1)} ${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`; } return d; };
+    const l1 = $('#line1'), l2 = $('#line2'), area = $('#area'), g = $('#stream'), tpm = $('#tpm');
+    const render = () => { const d = path(a); l1.setAttribute('d', d); l2.setAttribute('d', path(b)); area.setAttribute('d', `${d} L${(a.length - 1) * step},${H} L0,${H} Z`); tpm.textContent = (2.2 + a[a.length - 3] * 1.9).toFixed(2) + 'M'; };
+    render();
+    const tick = t => { if (!on || document.hidden) { last = t; return; } p += (t - last) / .95; last = t; if (p >= 1) { p -= 1; a.shift(); b.shift(); next(); render(); } g.setAttribute('transform', `translate(${(-p * step).toFixed(2)},0)`); };
+    if (!still) gsap.ticker.add(tick);
+    return { set on(v) { on = v; } };
+  })();
+
+  /* ---------- live log ---------- */
+  const routes = ['/v1/chat/assistant', '/v1/search/docs', '/v1/summarize', '/v1/embed/batch', '/v1/chat/support', '/v1/vision/extract', '/v1/classify/intent'];
+  const models = ['atlas-large', 'atlas-mini', 'embed-v3', 'vision-pro'];
+  const logEl = $('#log');
+  const row = () => { const slow = rnd() > .84, el = document.createElement('div'); el.className = 'log-row' + (slow ? ' warn' : ''); const lat = slow ? 900 + rnd() * 900 | 0 : 120 + rnd() * 380 | 0; el.innerHTML = `<i></i><b>${routes[rnd() * routes.length | 0]}</b><span>${models[rnd() * models.length | 0]}</span><span>${lat} ms</span><span>${fmt(200 + rnd() * 4200 | 0)}</span>`; return el; };
+  for (let i = 0; i < 6; i++) logEl.append(row());
+  let live = false;
+  const pushRow = () => { if (!live || document.hidden) return; const el = row(); logEl.prepend(el); gsap.from(el, { height: 0, opacity: 0, duration: .45, ease: 'power3.out' }); if (logEl.children.length > 7) logEl.lastElementChild.remove(); };
+  const kp = { req: 1284019, tok: 4.82, lat: 412, cost: 18240 };
+  const bump = () => { if (!live || document.hidden) return; kp.req += 9 + rnd() * 40 | 0; kp.cost += rnd() * 3; kp.lat = clamp(380, 448, kp.lat + (rnd() - .5) * 14); $('#kReq').textContent = fmt(kp.req); $('#kCost').textContent = '$' + fmt(kp.cost | 0); $('#kLat').textContent = fmt(kp.lat | 0); };
+  if (!still) { setInterval(pushRow, 1300); setInterval(bump, 700); }
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; chart.on = live; }, { threshold: .05 }).observe($('#dash'));
+
+  /* ---------- hero entrance: one master timeline ---------- */
+  const heroWords = heads[0].words;
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.from('#nav', { y: -24, autoAlpha: 0, duration: .8 }, 0)
+    .from('.hero .eyebrow',{ y: 16, autoAlpha: 0, duration: .7 }, .1)
+    .from(heroWords, { yPercent: 115, duration: 1.1, stagger: .055 }, .18)
+    .from('.hero-sub, .hero-cta, .hero-note', { y: 22, autoAlpha: 0, duration: .9, stagger: .09 }, .75)
+    .from('.dash-rise', { y: 110, autoAlpha: 0, duration: 1.5, ease: 'expo.out' }, .85)
+    .from('[data-glow]', { autoAlpha: 0, scale: .6, duration: 2, ease: 'power2.out' }, .95)
+    .from('#dash [data-tile]', { y: 22, autoAlpha: 0, duration: .8, stagger: .07 }, 1.25)
+    .from('#clipRect', { attr: { width: 0 }, duration: 1.6, ease: 'power2.inOut' }, 1.5)
+    .from('#dash [data-bar]', { scaleX: 0, duration: 1, stagger: .08, ease: 'power3.out' }, 1.7)
+    .from('#log .log-row', { autoAlpha: 0, x: -10, duration: .5, stagger: .06 }, 1.8);
+  if (frozen) tl.seek(parseFloat(params.get('t')) || 0); else if (reduce) tl.progress(1); else document.fonts.ready.then(() => tl.play());
+
+  /* ---------- hero dashboard: flattens on scroll, leans to the cursor ---------- */
+  gsap.fromTo('.dash-tilt', { rotateX: 20, scale: .93 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#heroVisual', start: 'top 92%', end: 'top 18%', scrub: .8 } });
+  gsap.to('[data-glow]', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (fine && !still) {
+    const ry = gsap.quickTo('#dash', 'rotateY', { duration: .9, ease: 'power3' }), rx = gsap.quickTo('#dash', 'rotateX', { duration: .9, ease: 'power3' });
+    addEventListener('pointermove', e => { ry((e.clientX / innerWidth - .5) * 5); rx((.5 - e.clientY / innerHeight) * 3); }, { passive: true });
+  }
+  ScrollTrigger.create({ start: 40, onUpdate: s => $('#nav').classList.toggle('is-stuck', s.scroll() > 40) });
+
+  /* ---------- count up ---------- */
+  const count = (el, dur = 1.6) => { const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, pre = el.dataset.prefix || '', suf = el.dataset.suffix || ''; const o = { v: 0 }; gsap.to(o, { v: end, duration: dur, ease: 'power3.out', onUpdate: () => el.textContent = pre + fmt(o.v, dec) + suf }); };
+
+  /* ---------- scroll reveals ---------- */
+  if (!still) {
+    heads.slice(1).forEach(({ el, words }) => gsap.from(words, { yPercent: 115, duration: 1, stagger: .04, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
+    gsap.set('[data-reveal]', { y: 24, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .08, ease: 'power3.out', onStart: () => els.forEach(e => $$('[data-count]', e).forEach(n => count(n))) }) });
+    gsap.set('[data-cell], [data-plan]', { y: 48, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-cell], [data-plan]', { start: 'top 88%', once: true, onEnter: els => els.forEach((el, i) => {
+      gsap.to(el, { y: 0, autoAlpha: 1, duration: 1.1, delay: i * .09, ease: 'power3.out' });
+      gsap.from($$('[data-grow]', el), { scaleX: 0, duration: 1.1, delay: .25 + i * .09, stagger: .09, ease: 'power3.out' });
+      $$('[data-count]', el).forEach(n => count(n, 1.8));
+      const g = $('[data-gauge]', el); if (g) gsap.to(g, { strokeDashoffset: 326.7 * (1 - parseFloat(g.dataset.gauge)), duration: 1.8, delay: .3, ease: 'power3.out' });
+    }) });
+  } else { const g = $('[data-gauge]'); g.style.strokeDashoffset = 326.7 * (1 - parseFloat(g.dataset.gauge)); }
+
+  /* ---------- alert toasts cycle ---------- */
+  if (!still) { const box = $('#toasts'); setInterval(() => { if (document.hidden) return; const first = box.firstElementChild, h = first.offsetHeight + 8; gsap.to(first, { autoAlpha: 0, x: 24, duration: .4, ease: 'power2.in' }); gsap.to(box.children, { y: -h, duration: .6, delay: .15, ease: 'power3.inOut', onComplete: () => { box.append(first); gsap.set(box.children, { y: 0 }); $$('.toast', box).forEach((t, i) => t.classList.toggle('hot', i === 0)); gsap.fromTo(first, { autoAlpha: 0, x: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'power3.out' }); } }); }, 3200); }
+
+  /* ---------- how it works: pinned, scrubbed ---------- */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const stages = $$('.stage'), steps = $$('.step');
+    gsap.set(stages.slice(1), { autoAlpha: 0, y: 40, scale: .97 });
+    const setStep = n => steps.forEach((s, i) => s.classList.toggle('on', i === n));
+    const t = gsap.timeline({ defaults: { duration: .5, ease: 'power2.inOut' }, scrollTrigger: { trigger: '.how-pin', start: 'center center', end: '+=1500', pin: true, scrub: .6, onUpdate: s => setStep(s.progress < .34 ? 0 : s.progress < .7 ? 1 : 2) } });
+    t.to('.rail i', { scaleY: 1, duration: 3, ease: 'none' }, 0)
+     .to(stages[0], { autoAlpha: 0, y: -40, scale: .97 }, .8).to(stages[1], { autoAlpha: 1, y: 0, scale: 1 }, .95)
+     .from('.fields li', { x: 24, autoAlpha: 0, stagger: .08, duration: .35 }, 1.05)
+     .to(stages[1], { autoAlpha: 0, y: -40, scale: .97 }, 1.9).to(stages[2], { autoAlpha: 1, y: 0, scale: 1 }, 2.05)
+     .from('#miniBars i', { scaleY: 0, transformOrigin: 'bottom', stagger: .012, duration: .35 }, 2.15);
+    return () => setStep(0);
+  });
+
+  /* ---------- pricing toggle ---------- */
+  const toggle = $('#toggle');
+  $$('button', toggle).forEach(b => b.addEventListener('click', () => {
+    const annual = b.dataset.mode === 'annual'; toggle.classList.toggle('annual', annual); $$('button', toggle).forEach(x => x.classList.toggle('on', x === b));
+    $$('.plan-price [data-m]').forEach(el => { const o = { v: parseFloat(el.textContent.replace(/,/g, '')) }; gsap.to(o, { v: +(annual ? el.dataset.y : el.dataset.m), duration: reduce ? 0 : .7, ease: 'power3.out', onUpdate: () => el.textContent = fmt(Math.round(o.v)) }); });
+  }));
+
+  /* ---------- cursor: card spotlight + magnetic buttons ---------- */
+  if (fine) {
+    $$('.cell').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+    if (!reduce) $$('.magnetic').forEach(b => { const x = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .3); }); b.addEventListener('pointerleave', () => { x(0); y(0); }); });
+  }
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
