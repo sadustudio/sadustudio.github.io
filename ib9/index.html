@@ -4,161 +4,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#0a0b0d">
 <title>IB9 للتلميع والعناية بالسيارة | IB9 Car Polishing &amp; Care (preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;600;800&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* spacing scale */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
-  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px; --sp-10: 128px;
-  /* rhythm */
-  --section: var(--sp-8);
-  --gutter: var(--sp-5);
-  --max: 1184px;
-  /* type scale (six sizes) */
-  --fs-display: clamp(176px, 52vw, 420px);
-  --fs-h: clamp(36px, 6vw, 80px);
-  --fs-sub: clamp(22px, 2.4vw, 28px);
-  --fs-body: 17px;
-  --fs-small: 15px;
-  --fs-tiny: 13px;
-  --lh-tight: 1.15;
-  --lh-body: 1.6;
-  /* colour */
-  --bg: #09090b;
-  --surface: #141417;
-  --text: #f1f1ef;
-  --muted: rgba(241, 241, 239, .72);
-  --line: rgba(241, 241, 239, .15);
-  --accent: #e23b2e;
-  /* shape */
-  --r-img: 16px;
-  --r-btn: 999px;
-  --bw: 1px;
-  --btn-h: 48px;
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --bg: #0a0b0d; --panel: #101215; --panel-2: #16191e; --panel-3: #1e2228;
+  --line: rgba(214, 226, 255, .08); --line-2: rgba(214, 226, 255, .16);
+  --ink: #eef2f7; --muted: #8e96a2; --dim: #5b626d;
+  --red: #ff2b3a; --red-soft: rgba(255, 43, 58, .14); --red-line: rgba(255, 43, 58, .45);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --r-s: 10px; --r-m: 16px; --r-l: 24px;
+  --fs-tiny: 12px; --fs-small: 14px; --fs-body: 17px; --fs-h3: 21px;
+  --fs-h2: clamp(34px, 5vw, 68px); --fs-h1: clamp(42px, 7.2vw, 108px);
+  --max: 1280px; --gutter: clamp(18px, 4vw, 44px); --section: clamp(88px, 11vw, 160px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: 'Readex Pro', system-ui, sans-serif; --display: 'Handjet', 'Readex Pro', monospace;
 }
-@media (min-width: 761px) {
-  :root { --section: var(--sp-9); --gutter: var(--sp-7); --fs-body: 18px; }
-}
-
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: var(--fs-body); line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
-a { color: inherit; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.wrap { width: min(var(--max), 100% - var(--gutter) * 2); margin-inline: auto; }
-.icon { width: 20px; height: 20px; flex: none; }
-.sr-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+em { font-family: var(--display); font-style: normal; font-weight: 600; color: var(--red); }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 .ltr, .num { direction: ltr; unicode-bidi: isolate; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mono { font-family: var(--display); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.icon { width: 18px; height: 18px; flex: none; }
+.sr-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.preview-bar, header, main, footer { position: relative; z-index: 1; }
+
+/* masked words: split by words only, Arabic letters stay joined */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .1em .06em .22em; margin: -.1em -.06em -.22em; }
+.wi { display: inline-block; will-change: transform; }
 
 /* preview bar */
-.preview-bar { background: var(--accent); color: var(--text); font-size: var(--fs-tiny); font-weight: 500; line-height: 1.45; text-align: center; padding: var(--sp-2) var(--sp-4); text-wrap: balance; }
+.preview-bar { display: flex; justify-content: center; align-items: center; gap: var(--s2); padding: var(--s2) var(--s4); background: #060708; border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--fs-tiny); line-height: 1.45; text-align: center; text-wrap: balance; }
+.preview-bar::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
 
-/* small labels (spec-sheet feel) */
-.label { margin: 0; font-size: var(--fs-tiny); font-weight: 500; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
-html[lang="en"] .label { text-transform: uppercase; letter-spacing: .14em; }
-.label.accent { color: var(--accent); }
+/* labels */
+.eyebrow { display: inline-flex; align-items: center; gap: var(--s3); font-size: var(--fs-small); color: var(--muted); }
+.eyebrow b { direction: ltr; unicode-bidi: isolate; font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .06em; color: var(--red); }
+html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-tiny); }
+h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.08; text-wrap: balance; }
+html[lang="en"] h2, html[lang="en"] h1 { letter-spacing: -.04em; }
+h2 em, h1 em { font-size: 1.12em; line-height: .9; }
+section { padding-block: var(--section); }
+.sec-head { display: grid; gap: var(--s5); max-width: 780px; margin-bottom: var(--s8); }
+.sec-head > p { max-width: 48ch; color: var(--muted); }
 
-/* buttons: two styles, one height */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); height: var(--btn-h); padding: 0 var(--sp-5); border-radius: var(--r-btn); border: var(--bw) solid var(--text); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s; }
-.btn:active { transform: scale(.97); }
-.btn-solid { background: var(--accent); border-color: var(--accent); }
+/* buttons (base, the sadu-buttons block below refines them) */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 48px; padding: 0 22px; border: 1px solid var(--line-2); color: var(--ink); background: transparent; font: inherit; font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; }
+.btn-solid { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
 @media (hover: hover) {
-  .btn:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .btn:hover { border-color: rgba(214, 226, 255, .34); background-color: rgba(214, 226, 255, .1); }
+  .btn-solid:hover { background-color: #ff4452; border-color: #ff4452; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 14px 40px -12px rgba(255, 43, 58, .8); }
 }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
 
 /* header */
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-block: var(--sp-4); }
-.nav { display: flex; align-items: center; gap: var(--sp-5); font-size: var(--fs-small); font-weight: 500; }
-.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
-.nav a:hover { color: var(--text); }
-.lang { padding: 0 var(--sp-4); }
+.top { position: sticky; top: 0; z-index: 30; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+.top.is-stuck { background: rgba(10, 11, 13, .74); border-color: var(--line); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); height: 68px; }
+.logo { display: inline-flex; align-items: baseline; gap: var(--s3); }
+.logo b { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: .02em; direction: ltr; }
+.logo b i { font-style: normal; color: var(--red); }
+.logo span { font-size: var(--fs-tiny); color: var(--muted); }
+.nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--fs-small); }
+.nav > a:not(.btn) { color: var(--muted); transition: color .2s; }
+.nav > a:not(.btn):hover { color: var(--ink); }
 
-/* sections */
-section { padding-block: var(--section); }
-.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); margin-bottom: var(--sp-7); }
-.head .label { margin-bottom: var(--sp-3); }
-.head > p { margin: 0; max-width: 32ch; color: var(--muted); }
-h2 { margin: 0; font-size: var(--fs-h); font-weight: 800; line-height: var(--lh-tight); text-wrap: balance; max-width: 16ch; }
-html[lang="en"] h2 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+/* hero */
+.hero { padding-top: clamp(40px, 6vw, 88px); padding-bottom: var(--s8); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6) var(--s8); align-items: end; }
+.hero h1 { margin-top: var(--s5); max-width: 12ch; font-size: var(--fs-h1); font-weight: 600; line-height: 1.02; }
+html[lang="en"] .hero h1 { max-width: 13ch; line-height: .98; }
+.hero-sub { margin-top: var(--s5); max-width: 46ch; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.score { display: grid; gap: var(--s2); justify-items: start; padding: var(--s5) var(--s6); border: 1px solid var(--line-2); border-radius: var(--r-l); background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .01)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 40px 80px -40px rgba(0, 0, 0, .9); transition: border-color .3s; }
+.score:hover { border-color: var(--red-line); }
+.score .big { font-family: var(--display); font-weight: 800; font-size: clamp(88px, 10vw, 148px); line-height: .8; letter-spacing: .01em; direction: ltr; }
+.stars { display: inline-flex; gap: 3px; color: var(--red); direction: ltr; }
+.stars svg { width: 16px; height: 16px; }
+.score small { font-size: var(--fs-small); color: var(--muted); }
+.score small u { text-decoration: none; color: var(--ink); }
 
-/* hero: the number */
-.hero h1 { margin: 0 0 var(--sp-4); font-size: var(--fs-sub); font-weight: 800; line-height: var(--lh-tight); }
-html[lang="en"] .hero h1 { font-family: 'Fraunces', serif; font-weight: 600; }
-.score { display: flex; flex-wrap: wrap; align-items: last baseline; gap: var(--sp-5) var(--sp-7); }
-.big { margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-display); line-height: .82; letter-spacing: -.04em; color: var(--accent); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-.rating { display: flex; flex-direction: column; gap: var(--sp-2); text-decoration: none; }
-.stars { display: inline-flex; gap: var(--sp-1); color: var(--accent); direction: ltr; }
-.stars svg { width: 20px; height: 20px; }
-.rating strong { font-size: var(--fs-sub); font-weight: 700; line-height: var(--lh-tight); }
-html[lang="en"] .rating strong { font-family: 'Fraunces', serif; font-weight: 600; }
-.rating small { font-size: var(--fs-small); color: var(--muted); transition: color .2s; }
-.rating:hover small { color: var(--accent); }
-.tagline { margin: var(--sp-6) 0 0; max-width: 32ch; color: var(--muted); }
-.cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
-.hero-photo { margin: var(--sp-8) 0 0; aspect-ratio: 21 / 9; border-radius: var(--r-img); overflow: hidden; background: var(--surface); }
-.hero-photo img { transform-origin: 50% 60%; }
+.hero-stage { position: relative; margin-top: clamp(40px, 5vw, 72px); perspective: 1800px; }
+.hero-glow { position: absolute; inset-inline: 10%; top: 10%; height: 70%; background: radial-gradient(closest-side, rgba(255, 43, 58, .22), transparent); filter: blur(40px); pointer-events: none; }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.frame { --mx: 50%; --my: 50%; position: relative; overflow: hidden; border-radius: var(--r-l); background: var(--panel); border: 1px solid var(--line-2); box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .95), 0 24px 50px -30px rgba(0, 0, 0, .8); isolation: isolate; }
+.frame::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; z-index: 4; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); }
+.hero-frame { aspect-ratio: 21 / 9; }
+.px { position: absolute; inset: -10% 0; }
+.hero-frame img { object-position: 50% 62%; transform-origin: 50% 60%; }
+/* glossy light: a sweeping band and a specular highlight under the pointer */
+.sweep { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+.sweep i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; transform: translateX(-180%); background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .02) 30%, rgba(235, 242, 255, .26) 48%, rgba(255, 255, 255, .06) 56%, transparent 72%); }
+.glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s; mix-blend-mode: screen; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(230, 238, 255, .16), transparent 60%); }
+.frame:hover .glare { opacity: 1; }
+.hud { position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: clamp(14px, 2vw, 26px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; font-family: var(--display); font-size: 17px; letter-spacing: .08em; color: rgba(238, 242, 247, .82); direction: ltr; }
+.hud > * { display: flex; align-items: center; gap: 10px; }
+.hud .tr { justify-content: flex-end; }
+.hud .bl { grid-row: 3; }
+.hud .br { grid-row: 3; justify-content: flex-end; }
+.hud .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.corner { position: absolute; width: 18px; height: 18px; border-color: rgba(238, 242, 247, .5); border-style: solid; border-width: 0; z-index: 3; }
+.corner.a { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+.corner.b { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+.corner.c { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+.corner.d { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
+.ruler { display: flex; align-items: flex-end; gap: 0; height: 14px; width: min(320px, 46vw); }
+.ruler i { flex: 1; height: 6px; border-inline-start: 1px solid rgba(238, 242, 247, .5); }
+.ruler i:nth-child(5n + 1) { height: 14px; }
 
-/* spec sheet */
-.spec { margin: 0; padding: 0; list-style: none; border-bottom: var(--bw) solid var(--line); }
-.spec li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--sp-2) var(--sp-6); padding-block: var(--sp-5); }
-.rule { position: absolute; inset-inline: 0; top: 0; height: var(--bw); background: var(--line); transform-origin: 0 0; }
-html[dir="rtl"] .rule { transform-origin: 100% 0; }
-.spec .label { display: flex; gap: var(--sp-2); padding-top: var(--sp-1); }
-.spec .n { color: var(--accent); direction: ltr; unicode-bidi: isolate; }
-.spec-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2) var(--sp-6); }
-.spec h3 { margin: 0; font-size: var(--fs-sub); font-weight: 700; line-height: var(--lh-tight); transition: color .2s; }
-html[lang="en"] .spec h3 { font-family: 'Fraunces', serif; font-weight: 600; }
-.spec p { margin: 0; color: var(--muted); }
-@media (hover: hover) { .spec li:hover h3 { color: var(--accent); } }
+/* marquee */
+.marquee-band { padding-block: var(--s7); border-block: 1px solid var(--line); background: rgba(10, 11, 13, .6); }
+.marquee { display: flex; overflow: hidden; direction: ltr; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee ul { display: flex; flex: none; align-items: center; gap: var(--s8); padding-right: var(--s8); animation: slide 46s linear infinite; }
+.marquee li { display: flex; align-items: center; gap: var(--s8); font-size: clamp(30px, 4.4vw, 60px); font-weight: 600; white-space: nowrap; line-height: 1.2; }
+.marquee li:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(214, 226, 255, .4); }
+.marquee li::after { content: ''; width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: var(--red); flex: none; }
+html[lang="en"] .marquee li { letter-spacing: -.03em; }
+@keyframes slide { to { transform: translateX(-100%); } }
 
-/* two photos, one baseline */
-.pair { display: grid; grid-template-columns: 7fr 5fr; gap: var(--sp-5); align-items: end; }
-.pair figure { position: relative; margin: 0; border-radius: var(--r-img); overflow: hidden; background: var(--surface); }
-.pair .tall { aspect-ratio: 4 / 5; }
-.pair .short { aspect-ratio: 1 / 1; }
-.px { position: absolute; inset: -8% 0; }
+/* gloss test: before / after wipe */
+.ba-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s8); align-items: end; }
+.ba-grid .sec-head { margin-bottom: 0; }
+.ba-note { display: grid; gap: var(--s3); margin-top: var(--s4); font-size: var(--fs-small); color: var(--muted); }
+.ba-note span { display: flex; align-items: center; gap: var(--s3); }
+.ba-note i { width: 22px; height: 1px; background: var(--ink); }
+.ba { --p: 50%; aspect-ratio: 16 / 10; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ba img { position: absolute; inset: 0; object-position: 40% 50%; pointer-events: none; }
+.ba .gloss-img { filter: contrast(1.1) saturate(1.12) brightness(1.04); }
+.ba .dull { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 0 0 var(--p)); }
+.ba .dull img { filter: saturate(.35) brightness(.55) contrast(.8) blur(1px); transform: scale(1.01); }
+.ba .dull::after { content: ''; position: absolute; inset: 0; background:
+  repeating-radial-gradient(circle at 62% 38%, rgba(255, 255, 255, .045) 0 1px, transparent 1px 7px),
+  linear-gradient(180deg, rgba(150, 140, 120, .08), rgba(40, 40, 40, .12)); mix-blend-mode: screen; }
+.ba .split { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--p); width: 0; }
+.ba .split::before { content: ''; position: absolute; top: 0; bottom: 0; left: -.5px; width: 1px; background: var(--ink); box-shadow: 0 0 18px rgba(255, 255, 255, .55); }
+.knob { position: absolute; top: 50%; left: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); background: rgba(10, 11, 13, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); cursor: grab; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.knob svg { width: 24px; height: 24px; }
+.ba-tag { position: absolute; z-index: 3; bottom: clamp(12px, 2vw, 22px); padding: 6px 12px; border-radius: 8px; background: rgba(10, 11, 13, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line-2); font-size: var(--fs-tiny); }
+.ba-tag.l { left: clamp(12px, 2vw, 22px); }
+.ba-tag.r { right: clamp(12px, 2vw, 22px); color: var(--muted); }
 
-/* contact */
-.phone { display: inline-block; margin-top: var(--sp-3); font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-h); line-height: 1.05; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: var(--bw); text-underline-offset: .14em; text-decoration-color: var(--accent); white-space: nowrap; transition: color .2s; }
-.phone:hover { color: var(--accent); }
-.contact-note { margin: var(--sp-4) 0 0; max-width: 40ch; color: var(--muted); }
-.contact .cta { margin-top: var(--sp-6); }
+/* services bento */
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); }
+.card { --mx: 50%; --my: 50%; position: relative; display: flex; flex-direction: column; min-height: 360px; padding: var(--s6); background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; isolation: isolate; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 40px 80px -50px rgba(0, 0, 0, .9); }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(440px circle at var(--mx) var(--my), rgba(214, 226, 255, .08), transparent 60%); opacity: 0; transition: opacity .4s; }
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 70, 85, .75), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.card:hover::before, .card:hover::after { opacity: 1; }
+.c4 { grid-column: span 4; } .c2 { grid-column: span 2; } .c3 { grid-column: span 3; }
+.card .n { font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: .08em; color: var(--dim); direction: ltr; }
+.card .kind { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); font-size: var(--fs-tiny); color: var(--muted); }
+html[lang="en"] .card .kind { text-transform: uppercase; letter-spacing: .12em; }
+.card h3 { margin-top: var(--s5); font-size: var(--fs-h3); font-weight: 600; line-height: 1.25; }
+.card h3 + p { margin-top: var(--s2); max-width: 34ch; color: var(--muted); font-size: 15px; }
+.viz { margin-top: auto; padding-top: var(--s6); }
+.card.photo { padding: 0; min-height: 440px; }
+.card.photo .px { inset: -8% 0; }
+.card.photo img { object-position: 30% 50%; }
+.card.photo .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(10, 11, 13, .96) 8%, rgba(10, 11, 13, .2) 60%, rgba(10, 11, 13, .1)); }
+.card.photo .body { position: relative; z-index: 3; margin-top: auto; padding: var(--s6); }
+.card.photo .kind { position: relative; z-index: 3; padding: var(--s6) var(--s6) 0; }
+/* card diagrams */
+.layers { display: grid; gap: 6px; }
+.layers i { display: block; height: 18px; border-radius: 6px; background: var(--panel-3); border: 1px solid var(--line); }
+.layers i:first-child { position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(235, 242, 255, .2), rgba(235, 242, 255, .05)); border-color: rgba(235, 242, 255, .35); transform-origin: right; }
+html[dir="ltr"] .layers i:first-child { transform-origin: left; }
+.layers i:first-child::after { content: ''; position: absolute; inset: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); animation: glint 3.6s ease-in-out infinite; }
+@keyframes glint { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(380%); } }
+.layers span { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin-bottom: 2px; }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(214, 226, 255, .14); animation: scan 3.2s ease-in-out infinite; animation-delay: var(--d); }
+@keyframes scan { 0%, 70%, 100% { background: rgba(214, 226, 255, .14); } 15% { background: rgba(238, 242, 247, .85); } }
+.panels { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; height: 64px; }
+.panels i { border-radius: 4px; background: var(--panel-3); border: 1px solid var(--line); animation: panel 4s steps(1) infinite; animation-delay: var(--d); }
+@keyframes panel { 0% { background: rgba(238, 242, 247, .7); } 12.5%, 100% { background: var(--panel-3); } }
+.review .big { font-family: var(--display); font-weight: 800; font-size: 96px; line-height: .8; direction: ltr; }
+.review .stars { margin-top: var(--s3); }
 
-/* footer */
-footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); font-size: var(--fs-small); color: var(--muted); }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-5); }
-.foot strong { color: var(--text); }
+/* night: pinned hours */
+.night-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: center; }
+.night-photo { aspect-ratio: 4 / 5; height: min(78vh, 720px); width: auto; max-width: 100%; justify-self: center; }
+.night-photo img { object-position: 50% 60%; }
+.night h2 { font-size: clamp(34px, 4.2vw, 60px); }
+.clock { display: flex; align-items: baseline; gap: var(--s4); margin-block: var(--s4) var(--s5); }
+.clock b { font-family: var(--display); font-weight: 800; font-size: clamp(72px, min(9vw, 13vh), 150px); line-height: .8; letter-spacing: .02em; direction: ltr; font-variant-numeric: tabular-nums; }
+.clock span { color: var(--muted); font-size: var(--fs-small); }
+.steps { position: relative; display: grid; gap: var(--s4); padding-inline-start: var(--s6); }
+.rail { position: absolute; inset-inline-start: 0; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+.rail i { position: absolute; inset: 0; background: var(--red); transform: scaleY(0); transform-origin: top; }
+.step { transition: opacity .4s; }
+.night.is-pinned .step:not(.on) { opacity: .32; }
+.step .mono { font-size: 17px; color: var(--red); }
+.step h3 { margin-top: 2px; font-size: 24px; font-weight: 600; line-height: 1.25; }
+.step p { margin-top: var(--s1); color: var(--muted); font-size: 15px; max-width: 40ch; }
+.step .btn { margin-top: var(--s3); }
+
+/* number band */
+.band { padding-block: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.stat { padding: var(--s8) var(--s5); border-inline-start: 1px solid var(--line); }
+.stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 7vw, 108px); line-height: .85; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.stat b small { font-size: .45em; color: var(--red); margin-inline-start: 4px; }
+.stat > span { display: block; margin-top: var(--s3); color: var(--muted); font-size: 15px; max-width: 22ch; }
+
+/* closing */
+.closing { text-align: center; padding-bottom: var(--s10); }
+.closing h2 { font-size: clamp(56px, 11vw, 176px); line-height: 1; max-width: none; }
+.closing p { margin: var(--s5) auto 0; color: var(--muted); max-width: 40ch; }
+.phone { display: inline-block; margin-top: var(--s6); font-family: var(--display); font-weight: 800; font-size: clamp(54px, 9vw, 132px); line-height: 1; letter-spacing: .03em; direction: ltr; white-space: nowrap;
+  background: linear-gradient(100deg, var(--ink) 0 40%, #ffffff 46%, var(--red) 50%, #ffffff 54%, var(--ink) 60% 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
+@keyframes sheen { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0% 0; } }
+.closing .cta { justify-content: center; }
+
+footer { border-top: 1px solid var(--line); padding-block: var(--s6); font-size: var(--fs-small); color: var(--dim); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3) var(--s5); }
+footer strong { color: var(--ink); font-family: var(--display); font-size: 18px; letter-spacing: .04em; }
 
 /* phone action bar */
 .action-bar { display: none; }
 
+@media (max-width: 980px) {
+  .c4, .c2, .c3 { grid-column: span 6; }
+  .card { min-height: 0; padding: var(--s5); }
+  .card.photo { min-height: 420px; }
+  .card.photo .body, .card.photo .kind { padding-inline: var(--s5); }
+  .ba-grid { grid-template-columns: 1fr; gap: var(--s6); }
+}
+@media (max-width: 899px) {
+  .night-grid { grid-template-columns: 1fr; gap: var(--s7); }
+  .night-photo { aspect-ratio: 4 / 4.4; height: auto; width: 100%; }
+}
+@media (max-width: 820px) {
+  .nav > a:not(.btn) { display: none; }
+  .hero-top { grid-template-columns: 1fr; }
+  .score { grid-template-columns: auto 1fr; align-items: center; gap: var(--s2) var(--s5); padding: var(--s4) var(--s5); width: 100%; }
+  .score .big { grid-row: span 3; font-size: 92px; }
+  .hero-frame { aspect-ratio: 4 / 5; }
+  .hero-frame img { object-position: 58% 60%; }
+  .hud { font-size: 14px; }
+  .ruler, .hud .tr { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { padding: var(--s6) var(--s4); }
+  .stat:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
+  .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .ba { aspect-ratio: 4 / 4.2; }
+  .ba img { object-position: 30% 50%; }
+}
 @media (max-width: 760px) {
-  .nav a { display: none; }
-  .score { gap: var(--sp-5); }
+  .top .wrap { height: 60px; }
+  .logo span { display: none; }
   .cta .btn { flex: 1 1 auto; }
-  .hero-photo { margin-top: var(--sp-7); aspect-ratio: 4 / 3; }
-  .spec li { grid-template-columns: minmax(0, 1fr); }
-  .spec-body { grid-template-columns: minmax(0, 1fr); }
-  .pair { gap: var(--sp-3); }
-  body { padding-bottom: calc(var(--btn-h) + var(--sp-4) + env(safe-area-inset-bottom)); }
-  .action-bar { position: fixed; z-index: 20; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--bw) solid var(--line); }
-  .action-bar .btn { padding: 0 var(--sp-2); gap: var(--sp-1); }
+  body { padding-bottom: calc(48px + var(--s4) + env(safe-area-inset-bottom)); }
+  .action-bar { position: fixed; z-index: 40; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); padding: var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom)); background: rgba(16, 18, 21, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .action-bar .btn { padding: 0 var(--s2); gap: var(--s1); }
+  .phone { font-size: clamp(46px, 14vw, 64px); }
 }
 @media (max-width: 380px) {
-  .action-bar .btn { font-size: var(--fs-tiny); }
+  .action-bar .btn { font-size: 13px; }
   .action-bar .icon { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
+  .marquee ul, .layers i:first-child::after, .dots i, .panels i, .phone { animation: none; }
+  .phone { background-position: 50% 0; }
 }
 /* sadu-buttons:start */
 /* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
@@ -178,12 +299,14 @@ footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); fo
 </style>
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 
 <svg class="sr-sprite" aria-hidden="true" focusable="false">
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.8a9.2 9.2 0 0 0-7.95 13.83L2.8 21.2l4.69-1.22A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" d="M9.1 7.3c.2 0 .4 0 .55.36l.75 1.8c.07.17.05.36-.05.5l-.55.7c-.1.13-.1.3-.02.44.72 1.22 1.7 2.14 2.98 2.78.15.07.32.04.43-.08l.68-.8c.13-.15.34-.2.52-.12l1.75.82c.2.1.3.3.28.5-.08.98-.86 1.78-1.86 1.86-.9.07-2.36-.28-4.12-1.7-1.6-1.3-2.5-2.9-2.75-3.9-.27-1.06.13-2.05.82-2.62.17-.14.37-.24.6-.24z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
 </svg>
 
 <div class="preview-bar">
@@ -191,13 +314,14 @@ footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); fo
   <span class="en">Preview concept by Sadu Studio. Not the detailing studio's official website. Photos are illustrative.</span>
 </div>
 
-<header class="top">
+<header class="top" id="top-bar">
   <div class="wrap">
-    <p class="label" data-h><span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></p>
+    <a class="logo" href="#top" aria-label="IB9"><b>IB<i>9</i></b><span><span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></span></a>
     <nav class="nav" aria-label="Main">
       <a href="#services"><span class="ar">الخدمات</span><span class="en">Services</span></a>
+      <a href="#hours"><span class="ar">الدوام</span><span class="en">Hours</span></a>
       <a href="#visit"><span class="ar">تواصل</span><span class="en">Contact</span></a>
-      <button class="btn lang" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+      <button class="btn btn-sm magnetic" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
   </div>
 </header>
@@ -205,93 +329,175 @@ footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); fo
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <h1 data-h>IB9</h1>
-      <div class="score">
-        <p class="big"><span data-count="4.9" data-decimals="1">4.9</span></p>
-        <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow" data-hero><b>IB9</b><span class="ar">تلميع وعناية بالسيارة · الرياض</span><span class="en">Car polishing &amp; care · Riyadh</span></p>
+          <h1 data-split><span class="ar">رجّع لسيارتك <em>لمعة</em> المعرض</span><span class="en">Bring back the <em>showroom</em> shine.</span></h1>
+          <p class="hero-sub" data-hero><span class="ar">لمعة تشوفها، وعناية بأدق التفاصيل: تلميع، أفلام حماية الطلاء، تنظيف داخلي وغسيل تفصيلي.</span><span class="en">A shine you can see, care in every detail: polishing, paint protection film, interior detailing and a detailed wash.</span></p>
+          <div class="cta" data-hero>
+            <a class="btn btn-solid magnetic" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا واتساب</span><span class="en">WhatsApp us</span></a>
+            <a class="btn magnetic" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصل الآن</span><span class="en">Call now</span></a>
+          </div>
+        </div>
+        <a class="score" data-hero href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+          <span class="big" data-count="4.9" data-dec="1">4.9</span>
           <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-          <strong data-hero><span class="ar">من <span class="num" data-count="311">311</span> تقييمًا على قوقل</span><span class="en">from <span class="num" data-count="311">311</span> Google reviews</span></strong>
-          <small data-hero><span class="ar">التقييم على خرائط قوقل ←</span><span class="en">Rating on Google Maps →</span></small>
+          <small><span class="ar">من <u class="num">311</u> تقييمًا على قوقل ←</span><span class="en">from <u class="num">311</u> Google reviews →</span></small>
         </a>
       </div>
-      <p class="tagline" data-hero><span class="ar">لمعة تراها، وعناية بأدق التفاصيل.</span><span class="en">A shine you can see, care in every detail.</span></p>
-      <div class="cta" data-hero>
-        <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا واتساب</span><span class="en">WhatsApp us</span></a>
-        <a class="btn" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصل الآن</span><span class="en">Call now</span></a>
+
+      <div class="hero-stage">
+        <div class="hero-glow" data-glow></div>
+        <div class="tilt" id="tilt">
+          <figure class="frame hero-frame" id="heroFrame" data-gloss>
+            <div class="px" data-parallax="7"><img src="https://images.unsplash.com/photo-1552176625-e47ff529b595?w=2400&q=78&auto=format&fit=crop" alt="" fetchpriority="high"></div>
+            <div class="sweep" aria-hidden="true"><i id="heroSweep"></i></div>
+            <div class="glare" aria-hidden="true"></div>
+            <span class="corner a" aria-hidden="true"></span><span class="corner b" aria-hidden="true"></span><span class="corner c" aria-hidden="true"></span><span class="corner d" aria-hidden="true"></span>
+            <div class="hud" aria-hidden="true">
+              <span><i class="dot"></i>IB9 / RIYADH</span>
+              <span class="tr">POLISH · PPF · INTERIOR · WASH</span>
+              <span class="bl"><span class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+              <span class="br">4.9 ★ · 311</span>
+            </div>
+          </figure>
+        </div>
       </div>
-      <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1552176625-e47ff529b595?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></figure>
+    </div>
+  </section>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee">
+      <ul><li><span class="ar">تلميع</span><span class="en">Polishing</span></li><li><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></li><li><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></li><li><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></li></ul>
+      <ul><li><span class="ar">تلميع</span><span class="en">Polishing</span></li><li><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></li><li><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></li><li><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></li></ul>
+    </div>
+  </div>
+
+  <section id="gloss">
+    <div class="wrap ba-grid">
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal><b>00</b><span class="ar">اختبار اللمعة</span><span class="en">The gloss test</span></p>
+        <h2 data-split><span class="ar">الفرق <em>يبان</em> في الانعكاس</span><span class="en">You see it in the <em>reflection.</em></span></h2>
+        <p data-reveal><span class="ar">مرّر المؤشر أو اسحب على الصورة. توضيح بصري للفرق بين طلاء مطفي وطلاء ملمّع.</span><span class="en">Move the pointer or drag across the photo. A visual illustration of dull paint next to polished paint.</span></p>
+        <div class="ba-note" data-reveal>
+          <span><i></i><span class="ar">إعادة اللمعة العميقة إلى طلاء السيارة.</span><span class="en">Deep gloss brought back to the paintwork.</span></span>
+        </div>
+      </div>
+      <figure class="frame ba" id="ba" data-gloss data-reveal>
+        <img class="gloss-img" loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=76&auto=format&fit=crop" alt="">
+        <div class="dull" aria-hidden="true"><img loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=76&auto=format&fit=crop" alt=""></div>
+        <div class="sweep" aria-hidden="true"><i data-scroll-sweep></i></div>
+        <div class="glare" aria-hidden="true"></div>
+        <span class="ba-tag l"><span class="ar">ملمّع</span><span class="en">Polished</span></span>
+        <span class="ba-tag r"><span class="ar">مطفي (توضيح)</span><span class="en">Dull (illustration)</span></span>
+        <div class="split"><span class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Gloss comparison"><svg aria-hidden="true"><use href="#i-drag"/></svg></span></div>
+      </figure>
     </div>
   </section>
 
   <section id="services">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="label accent" data-reveal><span class="ar">الخدمات</span><span class="en">Services</span></p>
-          <h2 data-reveal><span class="ar">التفاصيل تفرق</span><span class="en">Details matter</span></h2>
-        </div>
+      <div class="sec-head">
+        <p class="eyebrow" data-reveal><b>01–05</b><span class="ar">الخدمات</span><span class="en">Services</span></p>
+        <h2 data-split><span class="ar">التفاصيل <em>تفرق</em></span><span class="en">Details <em>matter.</em></span></h2>
         <p data-reveal><span class="ar">تلميع وحماية وعناية، بإتقان.</span><span class="en">Polish, protection and care, done right.</span></p>
       </div>
-      <ul class="spec">
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">01</span><span class="ar">الخارج</span><span class="en">Exterior</span></p>
-          <div class="spec-body"><h3><span class="ar">تلميع</span><span class="en">Polishing</span></h3><p><span class="ar">إعادة اللمعة العميقة إلى طلاء السيارة.</span><span class="en">Deep gloss brought back to the paintwork.</span></p></div>
-        </li>
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">02</span><span class="ar">الحماية</span><span class="en">Protection</span></p>
-          <div class="spec-body"><h3><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></h3><p><span class="ar">طبقة شفافة تحمي الطلاء في الاستخدام اليومي.</span><span class="en">A clear film that guards the paint day to day.</span></p></div>
-        </li>
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">03</span><span class="ar">الداخل</span><span class="en">Interior</span></p>
-          <div class="spec-body"><h3><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></h3><p><span class="ar">المقاعد والأرضيات وكل زاوية من الداخل.</span><span class="en">Seats, carpets and every corner inside.</span></p></div>
-        </li>
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">04</span><span class="ar">الغسيل</span><span class="en">Wash</span></p>
-          <div class="spec-body"><h3><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></h3><p><span class="ar">غسيل متخصص، قطعة قطعة.</span><span class="en">A specialised wash, panel by panel.</span></p></div>
-        </li>
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">05</span><span class="ar">التعامل</span><span class="en">Service</span></p>
-          <div class="spec-body"><h3><span class="ar">عمل نظيف، تعامل ودود</span><span class="en">Clean work, friendly service</span></h3><p><span class="ar">ما يذكره عملاؤنا في تقييماتهم.</span><span class="en">What customers mention in their reviews.</span></p></div>
-        </li>
-        <li><span class="rule" aria-hidden="true"></span>
-          <p class="label"><span class="n">06</span><span class="ar">الدوام</span><span class="en">Hours</span></p>
-          <div class="spec-body"><h3><span class="ar">يوميًا، من ٣ العصر</span><span class="en">Daily, from 3 PM</span></h3><p><span class="ar">للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Call ahead to check closing time.</span></p></div>
-        </li>
-      </ul>
+      <div class="bento">
+        <article class="card photo c4" data-card data-gloss>
+          <div class="px" data-parallax="5"><img loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1600&q=74&auto=format&fit=crop" alt=""></div>
+          <div class="shade"></div>
+          <div class="sweep" aria-hidden="true"><i data-scroll-sweep></i></div>
+          <p class="kind"><span class="ar">الخارج</span><span class="en">Exterior</span><span class="n">01</span></p>
+          <div class="body">
+            <h3><span class="ar">تلميع</span><span class="en">Polishing</span></h3>
+            <p><span class="ar">إعادة اللمعة العميقة إلى طلاء السيارة.</span><span class="en">Deep gloss brought back to the paintwork.</span></p>
+          </div>
+        </article>
+        <article class="card c2" data-card>
+          <p class="kind"><span class="ar">الحماية</span><span class="en">Protection</span><span class="n">02</span></p>
+          <h3><span class="ar">أفلام حماية الطلاء</span><span class="en">Paint protection film</span></h3>
+          <p><span class="ar">طبقة شفافة تحمي الطلاء في الاستخدام اليومي.</span><span class="en">A clear film that guards the paint day to day.</span></p>
+          <div class="viz layers" aria-hidden="true">
+            <span><b class="ar">فيلم</b><b class="en">Film</b></span><i data-grow></i>
+            <span><b class="ar">طلاء</b><b class="en">Paint</b></span><i></i>
+          </div>
+        </article>
+        <article class="card c2" data-card>
+          <p class="kind"><span class="ar">الداخل</span><span class="en">Interior</span><span class="n">03</span></p>
+          <h3><span class="ar">تنظيف داخلي</span><span class="en">Interior detailing</span></h3>
+          <p><span class="ar">المقاعد والأرضيات وكل زاوية من الداخل.</span><span class="en">Seats, carpets and every corner inside.</span></p>
+          <div class="viz dots" id="dots" aria-hidden="true"></div>
+        </article>
+        <article class="card c2" data-card>
+          <p class="kind"><span class="ar">الغسيل</span><span class="en">Wash</span><span class="n">04</span></p>
+          <h3><span class="ar">غسيل تفصيلي</span><span class="en">Detailed wash</span></h3>
+          <p><span class="ar">غسيل متخصص، قطعة قطعة.</span><span class="en">A specialised wash, panel by panel.</span></p>
+          <div class="viz panels" id="panels" aria-hidden="true"></div>
+        </article>
+        <article class="card review c2" data-card>
+          <p class="kind"><span class="ar">التعامل</span><span class="en">Service</span><span class="n">05</span></p>
+          <h3><span class="ar">عمل نظيف، تعامل ودود</span><span class="en">Clean work, friendly service</span></h3>
+          <p><span class="ar">ما يذكره عملاؤنا في تقييماتهم.</span><span class="en">What customers mention in their reviews.</span></p>
+          <div class="viz">
+            <span class="big">4.9</span>
+            <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section id="studio">
+  <section class="night" id="hours">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="label accent" data-reveal><span class="ar">من نحن</span><span class="en">About</span></p>
-          <h2 data-reveal><span class="ar">لمعة ترى فيها نفسك</span><span class="en">A finish you can see yourself in</span></h2>
+      <div class="night-pin">
+        <div class="night-grid">
+          <figure class="frame night-photo" data-gloss>
+            <img loading="lazy" src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=1400&q=74&auto=format&fit=crop" alt="" id="nightImg">
+            <div class="sweep" aria-hidden="true"><i id="nightSweep"></i></div>
+            <div class="glare" aria-hidden="true"></div>
+          </figure>
+          <div>
+            <p class="eyebrow" data-reveal><b>06</b><span class="ar">الدوام</span><span class="en">Hours</span></p>
+            <h2 data-split><span class="ar">الأنوار تشتغل <em>٣ العصر</em></span><span class="en">Lights on at <em>3 PM.</em></span></h2>
+            <div class="clock" data-reveal><b id="clock">15:00</b><span><span class="ar">يوميًا</span><span class="en">Daily</span></span></div>
+            <div class="steps">
+              <div class="rail"><i></i></div>
+              <div class="step on"><p class="mono">01</p><h3><span class="ar">يوميًا، من ٣ العصر</span><span class="en">Daily, from 3 PM</span></h3><p><span class="ar">كل أيام الأسبوع.</span><span class="en">Every day of the week.</span></p></div>
+              <div class="step"><p class="mono">02</p><h3><span class="ar">اتصل قبل الحضور</span><span class="en">Call ahead</span></h3><p><span class="ar">للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Call ahead to check closing time.</span></p><a class="btn btn-sm magnetic" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ltr">050 007 9993</span></a></div>
+              <div class="step"><p class="mono">03</p><h3><span class="ar">في الرياض</span><span class="en">In Riyadh</span></h3><p><span class="ar">افتح الموقع على خرائط قوقل.</span><span class="en">Open the location on Google Maps.</span></p><a class="btn btn-sm magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="pair">
-        <figure class="tall" data-pair><div class="px" data-parallax="6"><img loading="lazy" src="https://images.unsplash.com/photo-1567808291548-fc3ee04dbcf0?w=1400&q=72&auto=format&fit=crop" alt=""></div></figure>
-        <figure class="short" data-pair><div class="px" data-parallax="3"><img loading="lazy" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1000&q=72&auto=format&fit=crop" alt=""></div></figure>
-      </div>
     </div>
   </section>
 
-  <section class="contact" id="visit">
+  <section class="band">
+    <div class="wrap"><div class="stats">
+      <div class="stat" data-reveal><b><span data-count="4.9" data-dec="1">4.9</span><small>★</small></b><span><span class="ar">تقييم على قوقل</span><span class="en">rating on Google</span></span></div>
+      <div class="stat" data-reveal><b><span data-count="311">311</span></b><span><span class="ar">تقييمًا من العملاء</span><span class="en">customer reviews</span></span></div>
+      <div class="stat" data-reveal><b><span data-count="4">4</span></b><span><span class="ar">خدمات: تلميع، حماية، داخلي، غسيل</span><span class="en">services: polish, film, interior, wash</span></span></div>
+      <div class="stat" data-reveal><b><span class="ar">٣</span><span class="en">3</span><small><span class="ar">العصر</span><span class="en">PM</span></small></b><span><span class="ar">بداية الدوام، يوميًا</span><span class="en">opening time, every day</span></span></div>
+    </div></div>
+  </section>
+
+  <section class="closing" id="visit">
     <div class="wrap">
-      <p class="label accent" data-reveal><span class="ar">اتصل بنا</span><span class="en">Call us</span></p>
-      <a class="phone" href="tel:+966500079993" data-reveal><span class="ltr">050 007 9993</span></a>
-      <p class="contact-note" data-reveal><span class="ar">الرياض · يوميًا من ٣ العصر. للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Riyadh · Daily from 3 PM. Call ahead to check closing time.</span></p>
+      <p class="eyebrow" data-reveal><b>IB9</b><span class="ar">اتصل بنا</span><span class="en">Call us</span></p>
+      <h2 data-split><span class="ar">خلّها <em>تلمع.</em></span><span class="en">Let it <em>shine.</em></span></h2>
+      <p data-reveal><span class="ar">الرياض · يوميًا من ٣ العصر. للتأكد من وقت الإغلاق، اتصل بنا قبل الحضور.</span><span class="en">Riyadh · Daily from 3 PM. Call ahead to check closing time.</span></p>
+      <a class="phone" href="tel:+966500079993" data-reveal>050 007 9993</a>
       <div class="cta" data-reveal>
-        <a class="btn btn-solid" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-        <a class="btn" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+        <a class="btn btn-solid magnetic" href="https://wa.me/966500079993" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+        <a class="btn magnetic" href="tel:+966500079993"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+        <a class="btn magnetic" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="wrap">
     <span><strong>IB9</strong> · <span class="ar">للتلميع والعناية بالسيارة · الرياض</span><span class="en">Car Polishing &amp; Care · Riyadh</span></span>
     <span><span class="ar">نموذج تجريبي من «سدو ستوديو». الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio. Illustrative photos from Unsplash.</span></span>
   </div>
@@ -303,60 +509,184 @@ footer { padding-block: var(--sp-7); border-top: var(--bw) solid var(--line); fo
   <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=IB9+%D8%AA%D9%84%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+
+  /* ---------- language ---------- */
   function setLang(lang) {
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = lang === 'ar' ? 'IB9 للتلميع والعناية بالسيارة | نموذج تجريبي' : 'IB9 Car Polishing & Care | Preview';
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
-  const query = new URLSearchParams(location.search);
-  if (query.get('lang') === 'en') setLang('en');
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.gsap && window.ScrollTrigger && !calm) {
-    gsap.registerPlugin(ScrollTrigger);
+  /* ---------- static generated bits (needed with or without motion) ---------- */
+  const dots = $('#dots'); for (let r = 0; r < 4; r++) for (let c = 0; c < 10; c++) { const i = document.createElement('i'); i.style.setProperty('--d', (c * .12 + r * .05).toFixed(2) + 's'); dots.append(i); }
+  const panels = $('#panels'); for (let c = 0; c < 8; c++) { const i = document.createElement('i'); i.style.setProperty('--d', (c * .5).toFixed(2) + 's'); panels.append(i); }
 
-    // One master timeline for the first screen (freeze it with ?t=seconds)
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('[data-h]', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.1, clearProps: 'transform' }, 0.1)
-      .from('.big', { yPercent: 16, autoAlpha: 0, duration: 1.2, ease: 'power4.out' }, 0.2)
-      .from('.rating .stars svg', { scale: 0, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(2)' }, 0.9)
-      .from('[data-hero]', { y: 20, autoAlpha: 0, duration: 0.7, stagger: 0.1, clearProps: 'transform' }, 1.0)
-      .fromTo('.hero-photo', { y: 48, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, clearProps: 'transform' }, 1.2)
-      .fromTo('.hero-photo img', { scale: 1.15 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 1.2)
-      .from('.action-bar', { yPercent: 120, duration: 0.8 }, 1.4);
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0);
-      const n = { v: 0 };
-      tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
-        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-      } }, 0.2);
-    });
-    const t = query.get('t');
-    if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
+  if (!window.gsap || !window.ScrollTrigger) { window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
 
-    // Scroll reveals (transforms cleared afterwards so hover/press states work)
-    gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.from(el, { y: 32, autoAlpha: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 88%' } });
-    });
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;            // no entrance motion, no loops
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clamp = gsap.utils.clamp;
+  const fmt = (n, dec = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-    // Spec sheet: hairlines draw across, then each row settles in
-    gsap.from('.spec .rule', { scaleX: 0, duration: 1, ease: 'power3.inOut', stagger: 0.08, scrollTrigger: { trigger: '.spec', start: 'top 85%' } });
-    gsap.from('.spec .label, .spec-body', { y: 16, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.05, clearProps: 'transform', scrollTrigger: { trigger: '.spec', start: 'top 85%' } });
-
-    // Photo pair: rise in together, then drift at different speeds inside their frames
-    gsap.from('[data-pair]', { y: 48, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.15, clearProps: 'transform', scrollTrigger: { trigger: '.pair', start: 'top 85%' } });
-    document.querySelectorAll('[data-parallax]').forEach((el) => {
-      const v = +el.dataset.parallax;
-      gsap.fromTo(el, { yPercent: -v }, { yPercent: v, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+  /* ---------- smooth scroll ---------- */
+  if (window.Lenis && !still) {
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); } }));
   }
+
+  /* ---------- background: showroom ceiling strips that answer the pointer ---------- */
+  (() => {
+    const c = $('#field'), x = c.getContext('2d'); let w, h, dpr, cols, rows; const gx = 38, gy = 26; const m = { x: -999, y: -999 };
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(w / gx) + 2; rows = Math.ceil(h / gy) + 2; };
+    const draw = t => {
+      x.clearRect(0, 0, w, h);
+      const off = (scrollY * .18) % gy;
+      const bx = (((t * .05) % 1.6) - .3) * w;            // slow scanning light
+      for (let j = 0; j < rows; j++) {
+        const py = j * gy - off;
+        for (let i = 0; i < cols; i++) {
+          const px = i * gx + (j % 2 ? gx / 2 : 0) - gx;
+          const scan = Math.exp(-Math.pow((px - bx) / 140, 2)) * (.5 + .5 * Math.sin(j * .6 + t * .8));
+          const d = Math.hypot(px - m.x, py - m.y), near = Math.max(0, 1 - d / 210);
+          const a = .045 + scan * .16 + near * .5;
+          const len = 5 + scan * 8 + near * 16;
+          x.fillStyle = near > .72 ? `rgba(255,60,74,${Math.min(a, .85)})` : `rgba(222,232,250,${Math.min(a, .7)})`;
+          x.fillRect(px - len / 2, py, len, 1);
+        }
+      }
+    };
+    size(); addEventListener('resize', () => { size(); if (still) draw(1.3); });
+    if (fine) addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
+    if (still) draw(1.3); else gsap.ticker.add(t => { if (!document.hidden) draw(t); });
+  })();
+
+  /* ---------- split headings into masked words (never letters) ---------- */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, words: split(el) }));
+
+  /* ---------- hero entrance: one master timeline ---------- */
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  const heroCount = $('.score .big'), hc = { v: 0 };
+  tl.from('#top-bar', { y: -20, autoAlpha: 0, duration: .8 }, 0)
+    .from('.hero .eyebrow', { y: 14, autoAlpha: 0, duration: .7 }, .1)
+    .from(heads[0].words, { yPercent: 120, duration: 1.1, stagger: .06 }, .18)
+    .from('.hero-sub, .hero .cta', { y: 20, autoAlpha: 0, duration: .9, stagger: .09 }, .7)
+    .from('.score', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out' }, .55)
+    .to(hc, { v: 4.9, duration: 1.6, ease: 'power3.out', onUpdate: () => heroCount.textContent = fmt(hc.v, 1) }, .6)
+    .from('.score .stars svg', { scale: 0, autoAlpha: 0, duration: .5, stagger: .07, ease: 'back.out(2)' }, 1)
+    .fromTo('#heroFrame', { clipPath: 'inset(16% 8% 16% 8% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.7, ease: 'expo.out' }, .75)
+    .from('#heroFrame img', { scale: 1.3, duration: 2.6, ease: 'power3.out' }, .75)
+    .from('[data-glow]', { autoAlpha: 0, scale: .6, duration: 2, ease: 'power2.out' }, 1)
+    .from('#heroFrame .corner, #heroFrame .hud > *', { autoAlpha: 0, duration: .6, stagger: .05 }, 1.6)
+    .from('#heroFrame .ruler i', { scaleY: 0, transformOrigin: 'bottom', duration: .4, stagger: .02 }, 1.8)
+    .fromTo('#heroSweep', { xPercent: -180 }, { xPercent: 300, duration: 1.6, ease: 'power2.inOut' }, 1.7)
+    .from('.action-bar', { yPercent: 120, duration: .8 }, 1.2);
+  if (frozen) tl.seek(parseFloat(params.get('t')) || 0);
+  else if (reduce) tl.progress(1);
+  else document.fonts.ready.then(() => tl.play());
+
+  // hero sweep keeps passing slowly after the entrance (alive with no input)
+  if (!still) gsap.fromTo('#heroSweep', { xPercent: -180 }, { xPercent: 300, duration: 2.2, ease: 'power2.inOut', repeat: -1, repeatDelay: 4.5, delay: 6 });
+
+  /* ---------- parallax inside photo frames ---------- */
+  if (!still) $$('[data-parallax]').forEach(el => { const v = +el.dataset.parallax; gsap.fromTo(el, { yPercent: -v }, { yPercent: v, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+  if (!still) gsap.to('[data-glow]', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* ---------- light sweep travels across photos as you scroll ---------- */
+  if (!still) $$('[data-scroll-sweep]').forEach(el => gsap.fromTo(el, { xPercent: -180 }, { xPercent: 300, ease: 'none', scrollTrigger: { trigger: el.closest('figure, article'), start: 'top 85%', end: 'bottom 15%', scrub: .6 } }));
+
+  /* ---------- header ---------- */
+  ScrollTrigger.create({ start: 20, end: 'max', onUpdate: s => $('#top-bar').classList.toggle('is-stuck', s.scroll() > 20) });
+
+  /* ---------- count up ---------- */
+  const count = el => { const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, o = { v: 0 }; gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v, dec) }); };
+
+  /* ---------- scroll reveals ---------- */
+  if (!still) {
+    heads.slice(1).forEach(({ el, words }) => gsap.from(words, { yPercent: 120, duration: 1, stagger: .05, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+    gsap.set('[data-reveal]', { y: 26, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .08, ease: 'power3.out', onStart: () => els.forEach(e => $$('[data-count]', e).forEach(count)) }) });
+    gsap.set('[data-card]', { y: 50, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-card]', { start: 'top 90%', once: true, onEnter: els => els.forEach((el, i) => {
+      gsap.to(el, { y: 0, autoAlpha: 1, duration: 1.1, delay: i * .09, ease: 'power3.out' });
+      const grow = $$('[data-grow]', el); if (grow.length) gsap.from(grow, { scaleX: 0, duration: 1.2, delay: .3 + i * .09, ease: 'power3.inOut' });
+    }) });
+  }
+
+  /* ---------- gloss test: wipe driven by scroll, pointer, touch or keys ---------- */
+  (() => {
+    const ba = $('#ba'), knob = $('#knob'); let user = false, drag = false;
+    const proxy = { v: 50 };
+    const setP = v => { proxy.v = clamp(0, 100, v); ba.style.setProperty('--p', proxy.v.toFixed(2) + '%'); knob.setAttribute('aria-valuenow', Math.round(proxy.v)); };
+    const ease = gsap.quickTo(proxy, 'v', { duration: reduce ? 0 : .55, ease: 'power3', onUpdate: () => setP(proxy.v) });
+    const pct = e => { const r = ba.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+    setP(50);
+    if (!still) ScrollTrigger.create({ trigger: ba, start: 'top 85%', end: 'bottom 25%', scrub: true, onUpdate: s => { if (!user) setP(86 - 72 * s.progress); } });
+    if (fine) ba.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; user = true; ease(pct(e)); });
+    ba.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; drag = true; user = true; setP(pct(e)); });
+    ba.addEventListener('pointermove', e => { if (drag && e.pointerType !== 'mouse') setP(pct(e)); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => ba.addEventListener(t, () => { drag = false; }));
+    knob.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowLeft' || k === 'ArrowDown') { user = true; setP(proxy.v - 5); e.preventDefault(); } if (k === 'ArrowRight' || k === 'ArrowUp') { user = true; setP(proxy.v + 5); e.preventDefault(); } });
+  })();
+
+  /* ---------- hours: pinned, scrubbed (lights come on at 3) ---------- */
+  const clock = $('#clock'), hhmm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(Math.floor(m % 60)).padStart(2, '0');
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    if (still) return;
+    const night = $('.night'), steps = $$('.night .step'), img = $('#nightImg'), ck = { m: 12 * 60 };
+    night.classList.add('is-pinned');
+    const setStep = n => steps.forEach((s, i) => s.classList.toggle('on', i === n));
+    gsap.set(img, { filter: 'brightness(0.3) contrast(1.25)' });
+    clock.textContent = '12:00';
+    const t = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.night-pin', start: () => $('.night-pin').offsetHeight > innerHeight - 80 ? 'top 70px' : 'center center', end: '+=1500', pin: true, scrub: .6, onUpdate: s => setStep(s.progress < .45 ? 0 : s.progress < .78 ? 1 : 2) } });
+    t.to('.rail i', { scaleY: 1, duration: 3 }, 0)
+     .to(ck, { m: 15 * 60, duration: 1.1, onUpdate: () => clock.textContent = hhmm(ck.m) }, 0)
+     .to(img, { filter: 'brightness(0.6) contrast(1.15)', duration: .07 }, 1.1)
+     .to(img, { filter: 'brightness(0.32) contrast(1.25)', duration: .06 }, 1.17)
+     .to(img, { filter: 'brightness(1) contrast(1.06)', duration: .25 }, 1.23)
+     .fromTo('#nightSweep', { xPercent: -180 }, { xPercent: 300, duration: 1 }, 1.4);
+    return () => { night.classList.remove('is-pinned'); setStep(0); clock.textContent = '15:00'; };
+  });
+  mm.add('(max-width: 899px)', () => {
+    if (still) return;
+    gsap.fromTo('#nightSweep', { xPercent: -180 }, { xPercent: 300, ease: 'none', scrollTrigger: { trigger: '.night-photo', start: 'top 85%', end: 'bottom 15%', scrub: .6 } });
+    gsap.fromTo('#nightImg', { filter: 'brightness(0.25) contrast(1.25)' }, { filter: 'brightness(1) contrast(1.06)', ease: 'none', scrollTrigger: { trigger: '.night-photo', start: 'top 85%', end: 'center 50%', scrub: true } });
+  });
+
+  /* ---------- cursor: specular glare, card spotlight, hero tilt, magnetic buttons ---------- */
+  if (fine) {
+    $$('[data-gloss], .card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+    if (!reduce) {
+      const ry = gsap.quickTo('#tilt', 'rotateY', { duration: .9, ease: 'power3' }), rx = gsap.quickTo('#tilt', 'rotateX', { duration: .9, ease: 'power3' });
+      addEventListener('pointermove', e => { ry((e.clientX / innerWidth - .5) * 5); rx((.5 - e.clientY / innerHeight) * 3); }, { passive: true });
+      $$('.magnetic').forEach(b => { const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .22); my((e.clientY - r.top - r.height / 2) * .3); }); b.addEventListener('pointerleave', () => { mx(0); my(0); }); });
+    }
+  }
+
+  addEventListener('load', () => ScrollTrigger.refresh());
   window.__ready = true;
+})();
 </script>
 </body>
 </html>

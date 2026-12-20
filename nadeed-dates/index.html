@@ -5,189 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>نضيد الجزيرة للتمور | Nadeed Al-Jazeera Dates (preview)</title>
+<script>
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search);
+    if (q.get('lang') === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
+    r.classList.add('pre');
+    setTimeout(function () { r.classList.remove('pre'); }, 2500);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/*
+  BRIEF — Nadeed Al-Jazeera Dates, Riyadh (concept preview)
+  Sells: Sukkari, stuffed dates, date varieties, a fresh selection; maamoul, ghee and dried curd alongside.
+  Facts: 4.7 on Google from 789 reviews · open until 11 PM · 050 519 5837 · Riyadh.
+  Feel: a premium gift house with Najdi heritage. Quiet, warm, generous.
+  Scheme: warm ivory base #f5efe3, date-brown ink #2b1a10, ONE accent: deep palm green #1d4a37 (used rarely).
+  Type: Readex Pro for everything; Reem Kufi (geometric kufi, Arabic + Latin) for one or two words per headline and the numbers.
+  Alive without input: breathing Najdi diamond lattice behind the hero (lights up green under the cursor),
+  slow product ribbon marquee, turning rosette seal around the rating, a gift tag that sways on its string.
+  Scroll: Najdi band draws itself in; crenellated (shurfat) photo reveal; slow rich parallax on every big photo;
+  pinned gift box: ribbon slips off, the lids slide apart, the four dates rise out of the tray.
+  Cursor: magnetic buttons, lit spotlight on the box cells / menu card / tag, lattice reacts, seal tilts.
+*/
 :root {
-  /* colour: background, raised surface, text, muted text, hairline, one accent */
-  --bg: #f7f0e3;
-  --surface: #efe4cf;
-  --text: #2b1d10;      /* 14:1 on --bg */
-  --muted: #5c4a36;     /* 7.4:1 on --bg */
-  --line: rgba(43, 29, 16, .18);
-  --accent: #c9a24a;    /* palm gold */
-
-  /* spacing scale */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-
-  /* rhythm */
-  --section: var(--s8);
-  --gutter: var(--s5);
-  --head-gap: var(--s7);
-  --max: 1184px;
-
-  /* type scale (six sizes) */
-  --t-display: clamp(48px, 9.5vw, 128px);
-  --t-heading: clamp(32px, 4.6vw, 56px);
-  --t-sub: clamp(20px, 2vw, 26px);
-  --t-body: 18px;
-  --t-small: 15px;
-  --t-tiny: 13px;
-  --lh-tight: 1.1;
-  --lh-head: 1.25;
-  --lh-body: 1.65;
-
-  /* shape */
-  --r-img: 4px;
-  --r-btn: 2px;
-  --bw: 1px;
-  --btn-h: 48px;
-
-  --ease: cubic-bezier(.16, 1, .3, 1);
-  --dock-h: 0px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --section: var(--s9); --gutter: 20px; --max: 1240px;
+  --fs-hero: clamp(46px, 9vw, 136px);
+  --fs-h: clamp(34px, 5vw, 74px);
+  --fs-sub: clamp(18px, 1.55vw, 22px);
+  --fs-body: clamp(16px, 1.1vw, 18px);
+  --fs-small: 14px; --fs-label: 13px;
+  --bg: #f5efe3; --paper: #fbf8f1; --sand: #ebe1cd;
+  --ink: #2b1a10; --muted: rgba(43, 26, 16, .66); --line: rgba(43, 26, 16, .13);
+  --accent: #1d4a37; --accent-lite: #a9c9b3; /* lite = same palm green, only on the dark wall */
+  --lid: #3a2517;
+  --r: 22px; --r-btn: 999px; --btn-h: 50px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 2px 6px rgba(60, 35, 15, .05), 0 40px 80px -40px rgba(60, 35, 15, .38);
+  --ease: cubic-bezier(.16, 1, .3, 1); --dock-h: 0px;
+  --display: 'Reem Kufi', 'Readex Pro', sans-serif;
+  --shurfa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cpath d='M0 18L18 0L36 18z'/%3E%3C/svg%3E");
 }
-@media (min-width: 900px) { :root { --section: var(--s9); --gutter: var(--s7); } }
+@media (min-width: 768px) { :root { --section: var(--s10); --gutter: 48px; } }
+.pre body { visibility: hidden; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; font-size: var(--t-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--dock-h); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Readex Pro', system-ui, sans-serif; font-size: var(--fs-body); font-weight: 400; line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: var(--dock-h); }
+body::before { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
 a { color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+em { font-family: var(--display); font-style: normal; font-weight: 600; }
 svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.label { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 var(--s5); font-size: var(--fs-label); font-weight: 500; color: var(--muted); }
+.label::before { content: ''; width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid var(--accent); }
+html[lang="en"] .label { letter-spacing: .16em; text-transform: uppercase; }
+.h2 { font-size: var(--fs-h); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+html[lang="en"] .h2, html[lang="en"] .h1 { letter-spacing: -.03em; }
+.h2 em { color: var(--accent); }
 
-.display, h1, h2, h3 { margin: 0; font-weight: 800; line-height: var(--lh-head); text-wrap: balance; }
-html[lang="en"] :is(.display, h1, h2, h3) { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -.015em; }
-h2 { font-size: var(--t-heading); }
-h3 { font-size: var(--t-sub); }
+/* masked words: split by words only, Arabic letters stay joined */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .06em .22em; margin: -.16em -.06em -.22em; }
+.wi { display: inline-block; will-change: transform; }
 
-.label { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-tiny); font-weight: 700; line-height: var(--lh-head); color: var(--muted); }
-html[lang="en"] .label { letter-spacing: .14em; text-transform: uppercase; }
-.label.ruled::before { content: ''; width: var(--s6); height: var(--bw); background: var(--accent); flex: none; }
+.preview-bar { position: relative; z-index: 5; background: var(--ink); color: rgba(251, 248, 241, .86); font-size: var(--fs-label); line-height: 1.5; text-align: center; padding: var(--s2) var(--s4); }
 
-/* buttons: two styles only */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--btn-h); padding: 0 var(--s5); border-radius: var(--r-btn); border: var(--bw) solid var(--text); font: inherit; font-size: var(--t-small); font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .25s var(--ease), background .2s, color .2s, border-color .2s; }
-.btn:active { transform: scale(.97); }
-.btn-fill { background: var(--accent); border-color: var(--accent); color: var(--text); }
-.btn-fill:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
-.btn-line { background: transparent; color: var(--text); }
-.btn-line:hover { background: var(--text); color: var(--bg); }
-
-.preview-bar { background: var(--accent); color: var(--text); font-size: var(--t-tiny); font-weight: 500; line-height: 1.45; text-align: center; padding: var(--s2) var(--s4); }
-
-/* header: an issue line above the masthead */
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: var(--s4); }
-.issue { font-size: var(--t-small); font-weight: 500; color: var(--muted); }
-.nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--t-small); font-weight: 500; }
-.nav a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; border-bottom: var(--bw) solid transparent; transition: border-color .2s; }
-.nav a:hover { border-color: var(--accent); }
-@media (max-width: 760px) { .nav a { display: none; } }
-
-/* hero: magazine cover */
-.cover { padding-bottom: var(--section); }
-.mast-rule { height: var(--bw); background: var(--text); transform-origin: right; }
-html[dir="ltr"] .mast-rule { transform-origin: left; }
-.mast { padding-top: var(--s5); }
-h1 { font-size: var(--t-display); line-height: var(--lh-tight); }
-html[lang="ar"] h1 { line-height: 1.2; }
-html[lang="en"] h1 { letter-spacing: -.03em; }
-.mask { display: block; overflow: hidden; padding-block: .06em; }
-.mask > span { display: block; }
-.deck { display: grid; gap: var(--s5); align-items: end; margin-top: var(--s5); padding-top: var(--s5); border-top: var(--bw) solid var(--line); }
-@media (min-width: 900px) { .deck { grid-template-columns: 1fr auto; gap: var(--s7); } }
-.standfirst { max-width: 34ch; font-size: var(--t-sub); line-height: 1.5; }
-.rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); justify-self: start; min-height: var(--btn-h); padding: var(--s2) var(--s4); border: var(--bw) solid var(--line); border-radius: var(--r-btn); font-size: var(--t-small); line-height: 1.3; text-decoration: none; transition: border-color .2s; }
-.rating:hover { border-color: var(--accent); }
-.rating b { font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--t-sub); direction: ltr; unicode-bidi: isolate; }
-.rating .stars { width: 86px; height: 16px; flex: none; }
-html[dir="rtl"] .rating .stars { transform: scaleX(-1); }
-.rating .meta { color: var(--muted); }
-.rating .meta .n { direction: ltr; unicode-bidi: isolate; }
-.cover-fig { margin: var(--s7) 0 0; }
-.frame { overflow: hidden; border-radius: var(--r-img); background: var(--surface); }
-.cover-fig .frame { aspect-ratio: 4 / 3; }
-@media (min-width: 900px) { .cover-fig .frame { aspect-ratio: 2 / 1; } }
-figcaption { margin-top: var(--s3); font-size: var(--t-tiny); line-height: 1.5; color: var(--muted); }
-.cover-fig figcaption { display: flex; justify-content: space-between; gap: var(--s4); padding-top: var(--s3); border-top: var(--bw) solid var(--line); }
-
-/* sections */
-section { padding-block: var(--section); border-top: var(--bw) solid var(--line); }
-.sec-head { margin-bottom: var(--head-gap); display: grid; gap: var(--s4); }
-
-/* editorial two-column spreads */
-.ed { display: grid; gap: var(--s6); }
-.ed-text { display: grid; gap: var(--s5); align-content: start; }
-.ed-text p { color: var(--muted); max-width: 36ch; }
-.ed-fig, .ed-fig figure { margin: 0; }
-.ed-fig .frame { aspect-ratio: 4 / 3; }
-.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-top: var(--s4); }
-.thumbs figure { margin: 0; }
-.thumbs .frame { aspect-ratio: 1 / 1; }
-.thumbs figcaption { margin-top: var(--s2); }
-@media (min-width: 900px) {
-  .ed { grid-template-columns: repeat(12, 1fr); gap: var(--s7); align-items: end; }
-  .ed-text { grid-column: span 4; padding-bottom: var(--s5); }
-  .ed-fig { grid-column: span 8; }
-  .ed.rev .ed-text { order: 2; }
-  .ed.rev .ed-fig { order: 1; }
-}
-
-/* text-only shelf grid with gold rules */
-.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s6) var(--s5); }
-@media (min-width: 900px) { .shelf { grid-template-columns: repeat(4, 1fr); gap: var(--s7) var(--s6); } }
-.item { display: grid; gap: var(--s2); }
-.item .rule { display: block; height: var(--bw); background: var(--accent); margin-bottom: var(--s3); transform-origin: right; }
-html[dir="ltr"] .item .rule { transform-origin: left; }
-.item h3 { line-height: var(--lh-head); }
-
-/* colophon */
-.colo { display: grid; gap: var(--head-gap); }
-@media (min-width: 900px) { .colo { grid-template-columns: repeat(12, 1fr); gap: var(--s7); } .colo .sec-head { grid-column: span 4; margin: 0; align-content: start; } .colo-body { grid-column: span 8; } }
-.colo .sec-head p { color: var(--muted); max-width: 30ch; }
-.facts { margin: 0; display: grid; }
-.fact { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: var(--bw) solid var(--line); }
-.fact:last-child { border-bottom: var(--bw) solid var(--line); }
-@media (min-width: 600px) { .fact { grid-template-columns: 1fr 2fr; gap: var(--s5); align-items: baseline; } }
-.fact dt { font-size: var(--t-tiny); font-weight: 700; color: var(--muted); }
-html[lang="en"] .fact dt { letter-spacing: .14em; text-transform: uppercase; }
-.fact dd { margin: 0; font-size: var(--t-sub); font-weight: 700; line-height: var(--lh-head); }
-html[lang="en"] .fact dd { font-family: 'Fraunces', serif; font-weight: 600; }
-.fact dd a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.fact dd a:hover { text-decoration-color: var(--text); }
-.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
-@media (max-width: 520px) { .actions .btn { flex: 1 1 100%; } }
-
-/* footer */
-footer { padding-block: var(--s7); border-top: var(--bw) solid var(--text); font-size: var(--t-small); color: var(--muted); }
-footer .wrap { display: grid; gap: var(--s4); }
-.foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); }
-.foot-brand { font-size: var(--t-sub); font-weight: 800; color: var(--text); }
-html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
-.foot-links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
-.foot-links a:hover { color: var(--text); }
-.foot-note { padding-top: var(--s4); border-top: var(--bw) solid var(--line); font-size: var(--t-tiny); }
-
-/* phone action dock, light */
-.dock { display: none; }
-@media (max-width: 760px) {
-  :root { --dock-h: calc(var(--btn-h) + 2 * var(--s3) + env(safe-area-inset-bottom)); }
-  .dock { position: fixed; z-index: 6; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--bw) solid var(--line); }
-  .dock .btn { padding: 0 var(--s1); }
-  .dock svg.i { width: 18px; height: 18px; }
-}
-@media (max-width: 370px) { .dock .btn { flex-direction: column; gap: 0; font-size: var(--t-tiny); } }
-
-:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
-}
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--btn-h); padding: 0 var(--s5); border-radius: var(--r-btn); border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: #f7f2e6; }
+.btn-fill:hover { background: var(--ink); border-color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
 /* sadu-buttons:start */
 /* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
 .btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
@@ -203,6 +98,236 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
 /* sadu-buttons:end */
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; transition: background .3s, box-shadow .3s; }
+.top.stuck { background: rgba(245, 239, 227, .84); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1; }
+.brand svg { width: 22px; height: 22px; color: var(--accent); }
+.nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--fs-small); }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.nav .btn { min-height: 40px; padding: 0 var(--s4); }
+@media (max-width: 860px) { .nav a { display: none; } }
+
+/* hero */
+.hero { position: relative; isolation: isolate; padding-top: var(--s7); overflow: hidden; }
+#lattice { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(#000 40%, transparent 78%); mask-image: linear-gradient(#000 40%, transparent 78%); }
+.hero-in { text-align: center; display: grid; justify-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: var(--s5); font-size: var(--fs-small); color: var(--muted); }
+html[lang="en"] .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: var(--fs-label); }
+.h1 { font-size: var(--fs-hero); line-height: 1.1; font-weight: 600; text-wrap: balance; max-width: 13ch; }
+html[lang="ar"] .h1 { line-height: 1.22; }
+.h1 em { color: var(--accent); font-weight: 700; }
+.najdi { display: block; width: min(100%, 760px); height: 34px; margin-top: var(--s5); overflow: visible; }
+.najdi .ln { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+.najdi .zz { stroke: var(--accent); stroke-width: 1.4; }
+.najdi .dm { fill: var(--accent); }
+.hero-sub { margin-top: var(--s5); max-width: 44ch; font-size: var(--fs-sub); line-height: 1.7; color: var(--muted); }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s6); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s3); margin-top: var(--s5); }
+.chip { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 8px 18px; border-radius: var(--r-btn); background: rgba(251, 248, 241, .75); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: var(--fs-small); line-height: 1.3; text-decoration: none; transition: border-color .2s; }
+a.chip:hover { border-color: rgba(43, 26, 16, .32); }
+.chip b { font-family: var(--display); font-size: 19px; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+.chip .stars { width: 80px; height: 16px; flex: none; }
+html[dir="rtl"] .chip .stars { transform: scaleX(-1); }
+.chip .meta { color: var(--muted); }
+.chip .n { direction: ltr; unicode-bidi: isolate; }
+.chip .dot { width: 7px; height: 7px; transform: rotate(45deg); background: var(--accent); }
+@media (max-width: 520px) { .hero-cta { width: 100%; } .hero-cta .btn { flex: 1 1 0; padding: 0 var(--s3); } }
+
+.hero-fig { position: relative; margin: var(--s8) auto 0; }
+.hero-fig .glow { position: absolute; inset: 8% 4% -4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(29, 74, 55, .22), transparent); filter: blur(40px); }
+.shurfa { position: relative; height: clamp(360px, 68svh, 760px); overflow: hidden; border-radius: 0 0 var(--r) var(--r); background: var(--sand);
+  -webkit-mask: var(--shurfa) 0 0 / 36px 18px repeat-x, linear-gradient(#000 0 0) 0 17px / 100% calc(100% - 17px) no-repeat;
+          mask: var(--shurfa) 0 0 / 36px 18px repeat-x, linear-gradient(#000 0 0) 0 17px / 100% calc(100% - 17px) no-repeat;
+  box-shadow: 0 60px 120px -60px rgba(60, 35, 15, .6); }
+.par { position: absolute; inset: -10% 0; }
+.hero-fig figcaption { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s3); font-size: var(--fs-label); color: var(--muted); }
+
+/* ribbon marquee */
+.ribbon { margin-top: var(--s8); background: var(--ink); color: var(--bg); overflow: hidden; direction: ltr; padding-block: 18px; border-block: 1px solid rgba(245, 239, 227, .1); }
+.ribbon-track { display: flex; width: max-content; align-items: center; will-change: transform; }
+.ribbon span.it { font-family: var(--display); font-size: clamp(24px, 3vw, 40px); font-weight: 600; white-space: nowrap; padding-inline: 28px; }
+.ribbon i { width: 10px; height: 10px; transform: rotate(45deg); background: var(--accent-lite); opacity: .8; flex: none; }
+
+/* gift box (pinned) */
+.giftbox { padding-block: var(--section) 0; }
+.gb-stage { display: grid; align-content: center; gap: var(--s6); }
+.gb-head { display: grid; gap: var(--s3); }
+@media (min-width: 900px) { .gb-head { grid-template-columns: 1fr auto; align-items: end; } }
+.gb-hint { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); }
+.gb-hint .ln { width: 1px; height: 26px; background: linear-gradient(var(--accent), transparent); }
+.box { position: relative; padding: 12px; border-radius: 26px; overflow: hidden; background: var(--sand); border: 1px solid var(--line); box-shadow: inset 0 2px 10px rgba(60, 35, 15, .12), 0 70px 120px -60px rgba(60, 35, 15, .65); isolation: isolate; }
+.tray { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cell { --mx: 50%; --my: 0%; position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--paper); box-shadow: inset 0 1px 0 #fff, 0 22px 40px -26px rgba(60, 35, 15, .5); isolation: isolate; transition: transform .6s var(--ease); }
+.cell .ph { aspect-ratio: 4 / 5; overflow: hidden; background: var(--sand); }
+.cell figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 12px 12px; font-size: var(--fs-small); line-height: 1.35; }
+.cell figcaption b { font-weight: 600; }
+.cell .num { font-family: var(--display); color: var(--accent); direction: ltr; font-size: 13px; }
+.cell::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 250, 235, .35), transparent 60%); opacity: 0; transition: opacity .4s; mix-blend-mode: soft-light; }
+.cell:hover::after { opacity: 1; }
+.cell .ph img { transition: filter .5s; }
+@media (hover: hover) { .cell:hover .ph img { filter: saturate(1.12) brightness(1.04); } }
+.lid { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; background-color: var(--lid);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23f5efe3' stroke-opacity='.16'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3C/g%3E%3Cpath d='M28 25L31 28L28 31L25 28Z' fill='%23f5efe3' fill-opacity='.3'/%3E%3C/svg%3E");
+  box-shadow: inset 0 1px 0 rgba(255, 240, 220, .22), inset 0 0 80px rgba(0, 0, 0, .35); }
+.lid-l { left: 0; border-right: 1px solid rgba(245, 239, 227, .14); }
+.lid-r { right: 0; border-left: 1px solid rgba(0, 0, 0, .3); }
+.gb-rib-v { position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 30px; margin-left: -15px; background: var(--accent); box-shadow: inset 1px 0 0 rgba(255, 255, 255, .22), inset -1px 0 0 rgba(0, 0, 0, .25), 0 0 24px rgba(0, 0, 0, .35); }
+.gb-rib-h { position: absolute; z-index: 4; left: 0; right: 0; top: 50%; height: 30px; margin-top: -15px; background: var(--accent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 0 24px rgba(0, 0, 0, .35); }
+.gb-knot { position: absolute; z-index: 5; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; text-align: center; box-shadow: var(--shadow), 0 0 0 6px rgba(251, 248, 241, .25); }
+.gb-knot b { font-family: var(--display); font-size: 22px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.gb-knot small { display: block; font-size: 11px; color: var(--muted); }
+.box.open .lid, .box.open .gb-rib-v, .box.open .gb-rib-h, .box.open .gb-knot { display: none; }
+@media (min-width: 900px) {
+  .giftbox { padding-block: var(--s8) 0; }
+  .gb-stage { min-height: 100svh; padding-block: var(--s8) var(--s7); }
+  .box { padding: 16px; }
+  .tray { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .cell .ph { aspect-ratio: auto; height: clamp(240px, 44svh, 470px); }
+  .cell figcaption { padding: 14px 16px 16px; font-size: var(--fs-body); }
+  .gb-knot { width: 140px; height: 140px; margin: -70px 0 0 -70px; }
+  .gb-knot b { font-size: 28px; }
+  .gb-rib-v { width: 40px; margin-left: -20px; } .gb-rib-h { height: 40px; margin-top: -20px; }
+}
+
+/* hospitality: photo with an overlapping card */
+.host { padding-block: var(--section); }
+.host-grid { display: grid; }
+.host-fig { position: relative; margin: 0; height: clamp(380px, 72svh, 780px); border-radius: var(--r); overflow: hidden; background: var(--sand); box-shadow: 0 60px 120px -60px rgba(60, 35, 15, .55); }
+.host-fig .par { inset: -14% 0; }
+.host-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; overflow: hidden; margin: -80px 14px 0; padding: var(--s6); border-radius: var(--r); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.host-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(29, 74, 55, .09), transparent 62%); opacity: 0; transition: opacity .4s; }
+.host-card:hover::before { opacity: 1; }
+.host-card::after { content: ''; position: absolute; inset-inline: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent); }
+.host-card .h2 { font-size: clamp(34px, 4.2vw, 64px); }
+.host-card p.body { color: var(--muted); max-width: 36ch; margin-top: var(--s4); }
+.host-card .marks { display: flex; gap: 8px; margin-top: var(--s5); }
+.host-card .marks i { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--ink); opacity: .5; }
+.host-card .marks i:nth-child(2) { background: var(--accent); border-color: var(--accent); opacity: 1; }
+@media (min-width: 900px) {
+  .host-grid { grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .host-fig { grid-column: 1 / span 9; grid-row: 1; }
+  .host-card { grid-column: 8 / span 5; grid-row: 1; margin: 0 0 -60px; padding: var(--s7); }
+}
+
+/* shelves: menu card + tall photo */
+.shelves { padding-block: var(--s9) var(--section); }
+.sh-grid { display: grid; gap: var(--s6); }
+.sh-photo { position: relative; height: clamp(320px, 60svh, 720px); border-radius: 999px 999px var(--r) var(--r); overflow: hidden; background: var(--sand); box-shadow: 0 50px 100px -50px rgba(60, 35, 15, .55), 0 0 0 1px rgba(43, 26, 16, .06); }
+.sh-photo .par { inset: -14% 0; }
+.sh-photo .cap { position: absolute; inset-inline: 0; bottom: 0; padding: var(--s5); color: #fbf8f1; font-size: var(--fs-small); background: linear-gradient(transparent, rgba(30, 16, 8, .5)); }
+.menu { --mx: 50%; --my: 0%; position: relative; isolation: isolate; overflow: hidden; padding: var(--s6) var(--s5); border-radius: var(--r); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.menu::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(29, 74, 55, .08), transparent 62%); opacity: 0; transition: opacity .4s; }
+.menu:hover::before { opacity: 1; }
+.menu-cols { display: grid; gap: var(--s6); margin-top: var(--s7); }
+.menu h3 { display: flex; align-items: center; gap: 12px; font-size: var(--fs-label); font-weight: 500; color: var(--muted); padding-bottom: var(--s3); border-bottom: 1px solid var(--ink); }
+html[lang="en"] .menu h3 { letter-spacing: .16em; text-transform: uppercase; }
+.menu ol { list-style: none; margin: 0; padding: 0; }
+.menu li { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: clamp(19px, 1.75vw, 26px); font-weight: 500; line-height: 1.3; white-space: nowrap; transition: transform .5s var(--ease); }
+.menu li .lead { min-width: 12px; }
+.menu li .n { font-family: var(--display); font-size: 13px; color: var(--muted); direction: ltr; min-width: 2.2ch; }
+.menu li .lead { flex: 1; border-bottom: 1px dotted rgba(43, 26, 16, .3); transform: translateY(-6px); }
+.menu li .d { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--ink); transition: background .3s, border-color .3s, transform .5s var(--ease); align-self: center; margin-inline: 2px; }
+@media (hover: hover) { .menu li:hover { transform: translateX(calc(var(--dir, 1) * 8px)); } .menu li:hover .d { background: var(--accent); border-color: var(--accent); transform: rotate(225deg); } }
+html[dir="rtl"] { --dir: -1; }
+.menu-foot { margin-top: var(--s6); font-size: var(--fs-small); color: var(--muted); }
+.menu-foot a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+@media (min-width: 640px) { .menu-cols { grid-template-columns: 1fr 1fr; gap: var(--s7); } }
+@media (min-width: 900px) {
+  .sh-grid { grid-template-columns: 5fr 7fr; gap: var(--s8); align-items: center; }
+  .menu { padding: var(--s7); }
+}
+
+/* seal */
+.seal-sec { padding-block: var(--section); border-top: 1px solid var(--line); overflow: hidden; }
+.seal-grid { display: grid; gap: var(--s7); align-items: center; justify-items: center; }
+.seal { position: relative; width: min(84vw, 440px); aspect-ratio: 1; perspective: 900px; }
+.seal-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+.seal #rosette { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seal .tri { fill: var(--ink); }
+.seal .st { fill: none; stroke: var(--ink); stroke-width: 1; }
+.seal .st.g { stroke: var(--accent); stroke-width: 1.4; }
+.seal .face { fill: var(--paper); filter: drop-shadow(0 30px 40px rgba(60, 35, 15, .25)); }
+.seal .dd { fill: var(--accent); }
+.seal .spin { transform-box: view-box; transform-origin: 0 0; }
+.live .seal .spin { animation: spin 140s linear infinite; }
+.live .seal .spin.b { animation-duration: 200s; animation-direction: reverse; }
+.live .seal .spin.c { animation-duration: 70s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.seal-core { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; }
+.seal-core b { font-family: var(--display); font-size: clamp(64px, 11vw, 112px); font-weight: 700; line-height: 1; direction: ltr; }
+.seal-core .stars { width: 104px; height: 20px; }
+html[dir="rtl"] .seal-core .stars { transform: scaleX(-1); }
+.seal-core small { font-size: var(--fs-small); color: var(--muted); }
+.seal-text { text-align: center; display: grid; justify-items: center; }
+.seal-text p { margin-top: var(--s4); color: var(--muted); max-width: 34ch; }
+.seal-text .big { margin-top: var(--s5); font-family: var(--display); font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--ink); display: flex; align-items: baseline; gap: 12px; }
+.seal-text .big small { font-family: 'Readex Pro', sans-serif; font-size: var(--fs-small); color: var(--muted); }
+.seal-text a.more { margin-top: var(--s5); font-size: var(--fs-small); font-weight: 600; color: var(--accent); text-underline-offset: 5px; }
+@media (min-width: 900px) { .seal-grid { grid-template-columns: 1fr 1fr; gap: var(--s8); } .seal-text { text-align: start; justify-items: start; } }
+
+/* visit: hanging gift tag */
+.visit { padding-block: var(--section); border-top: 1px solid var(--line); }
+.visit-grid { display: grid; gap: var(--s7); }
+.visit-head p.body { color: var(--muted); margin-top: var(--s4); max-width: 34ch; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+@media (max-width: 520px) { .acts .btn { flex: 1 1 100%; } }
+.tag-wrap { display: grid; justify-items: center; }
+.tag-swing { position: relative; width: min(100%, 420px); transform-origin: 50% 0; padding-top: 70px; }
+.tag-swing .string { position: absolute; top: 0; left: 50%; width: 1px; height: 104px; background: linear-gradient(var(--ink), rgba(43, 26, 16, .55)); }
+.tag-swing .pin { position: absolute; top: -5px; left: 50%; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: var(--ink); }
+.tag-shadow { filter: drop-shadow(0 2px 3px rgba(60, 35, 15, .1)) drop-shadow(0 40px 40px rgba(60, 35, 15, .25)); }
+.tag-card { --mx: 50%; --my: 0%; position: relative; isolation: isolate; padding: 74px var(--s6) var(--s6); background: var(--paper); clip-path: polygon(22% 0, 78% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+.tag-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(29, 74, 55, .09), transparent 62%); }
+.tag-card .hole { position: absolute; top: 26px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 2px 3px rgba(60, 35, 15, .35), 0 0 0 4px rgba(29, 74, 55, .9); }
+.tag-card .edge { position: absolute; inset: 8px; pointer-events: none; border: 1px dashed rgba(43, 26, 16, .2); clip-path: polygon(22% 0, 78% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+.tag-card .tname { text-align: center; font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.2; }
+.facts { margin: var(--s5) 0 0; display: grid; }
+.fact { display: grid; gap: 2px; padding-block: 12px; border-top: 1px solid var(--line); }
+.fact dt { font-size: var(--fs-label); color: var(--muted); }
+html[lang="en"] .fact dt { letter-spacing: .14em; text-transform: uppercase; }
+.fact dd { margin: 0; font-size: var(--fs-sub); font-weight: 600; line-height: 1.35; }
+.fact dd a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.fact dd small { font-weight: 400; font-size: var(--fs-small); color: var(--muted); }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--s8); } }
+
+/* closing wall: crenellated top, dark */
+.wall { position: relative; margin-top: var(--s7); padding-block: calc(var(--section) + 18px) var(--s8); background: var(--ink); color: var(--bg); text-align: center;
+  -webkit-mask: var(--shurfa) 0 0 / 36px 18px repeat-x, linear-gradient(#000 0 0) 0 17px / 100% calc(100% - 17px) no-repeat;
+          mask: var(--shurfa) 0 0 / 36px 18px repeat-x, linear-gradient(#000 0 0) 0 17px / 100% calc(100% - 17px) no-repeat; }
+.wall .najdi { margin: 0 auto var(--s6); }
+.wall .najdi .ln { stroke: rgba(245, 239, 227, .5); }
+.wall .najdi .zz { stroke: var(--accent-lite); }
+.wall .najdi .dm { fill: var(--accent-lite); }
+.giant { font-size: clamp(42px, 8.4vw, 140px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; max-width: 14ch; margin-inline: auto; }
+.giant em { color: var(--accent-lite); }
+.wall .hero-cta { margin-top: var(--s7); }
+.wall .btn-line { color: var(--bg); border-color: rgba(245, 239, 227, .5); }
+.wall .btn-line:hover { background: var(--bg); color: var(--ink); }
+footer { background: var(--ink); color: rgba(245, 239, 227, .62); padding-block: var(--s6) var(--s7); font-size: var(--fs-small); }
+footer .wrap { display: grid; gap: var(--s5); }
+.foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); padding-top: var(--s5); border-top: 1px solid rgba(245, 239, 227, .14); }
+.foot-brand { font-family: var(--display); font-size: 24px; font-weight: 700; color: var(--bg); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+.foot-links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
+.foot-links a:hover { color: var(--bg); }
+.foot-note { padding-top: var(--s4); border-top: 1px solid rgba(245, 239, 227, .14); font-size: var(--fs-label); }
+
+/* phone action dock */
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(70px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 40; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--s2); padding: 10px var(--s3) calc(10px + env(safe-area-inset-bottom)); background: rgba(245, 239, 227, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .dock .btn { padding: 0 var(--s2); gap: var(--s1); }
+  .dock svg.i { width: 18px; height: 18px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -212,6 +337,7 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
     <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+    <symbol id="i-star8" viewBox="0 0 24 24"><path d="M5 5h14v14H5z M12 2.1l9.9 9.9-9.9 9.9L2.1 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5l2.5 2.5-2.5 2.5L9.5 12z" fill="currentColor"/></symbol>
     <path id="star" d="M12 1.8l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.3l-6.1 3.3 1.2-6.8-5-4.8 6.9-.9z"/>
     <clipPath id="star-fill"><rect x="0" y="0" width="112.8" height="24"/></clipPath>
   </defs>
@@ -222,12 +348,13 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   <span class="en">Preview concept by Sadu Studio. Not the shop's official website. Photos are illustrative.</span>
 </div>
 
-<header class="top">
+<header class="top" id="nav">
   <div class="wrap">
-    <span class="issue"><span class="ar">الرياض · مفتوح إلى ١١ مساءً</span><span class="en">Riyadh · Open until 11 PM</span></span>
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-star8"/></svg><span class="ar">نضيد الجزيرة</span><span class="en">Nadeed</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#about"><span class="ar">عن نضيد</span><span class="en">About</span></a>
       <a href="#dates"><span class="ar">التمور</span><span class="en">Dates</span></a>
+      <a href="#about"><span class="ar">الضيافة</span><span class="en">Hospitality</span></a>
+      <a href="#shelves"><span class="ar">الرفوف</span><span class="en">Shelves</span></a>
       <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
       <button class="btn btn-line" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
@@ -235,100 +362,177 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 </header>
 
 <main id="top">
-  <div class="cover">
-    <div class="wrap">
-      <div class="mast-rule" data-hero-rule></div>
-      <div class="mast">
-        <h1><span class="mask"><span data-hero-title><span class="ar">نضيد الجزيرة</span><span class="en">Nadeed Al-Jazeera</span></span></span></h1>
+  <section class="hero" id="hero" aria-label="Nadeed Al-Jazeera">
+    <canvas id="lattice" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span class="ar">نضيد الجزيرة للتمور · الرياض</span><span class="en">Nadeed Al-Jazeera Dates · Riyadh</span></p>
+      <h1 class="h1" data-split><span class="ar">تمر يليق <em>بضيفك</em></span><span class="en">Dates worthy of your <em>guests</em></span></h1>
+      <svg class="najdi" data-najdi aria-hidden="true"></svg>
+      <p class="hero-sub"><span class="ar">سكري ومحشي وتشكيلة طازجة، ومعها معمول وسمن وإقط. مرصوصة بعناية، من رفوفنا إلى ضيافتكم.</span><span class="en">Sukkari, stuffed dates and a fresh selection, with maamoul, ghee and dried curd alongside. Neatly laid, from our shelves to your table.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-fill magnetic" href="https://wa.me/966505195837" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+        <a class="btn btn-line magnetic" href="tel:+966505195837"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصل بنا</span><span class="en">Call us</span></a>
       </div>
-      <div class="deck">
-        <p class="standfirst" data-hero><span class="ar">تمور مرصوصة بعناية، من رفوفنا إلى ضيافتكم.</span><span class="en">Dates, neatly laid, from our shelves to your table.</span></p>
-        <a class="rating" data-hero href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+      <div class="chips">
+        <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
           <svg class="stars" viewBox="0 0 120 24" aria-hidden="true">
-            <g fill="rgba(43,29,16,.16)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
-            <g style="fill: var(--accent)" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+            <g fill="rgba(43,26,16,.16)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+            <g fill="#1d4a37" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
           </svg>
-          <b data-count="4.7" data-decimals="1">4.7</b>
-          <span class="meta"><span class="ar">من <span class="n" data-count="789">789</span> تقييم على قوقل</span><span class="en"><span class="n" data-count="789">789</span> Google reviews</span></span>
+          <b data-hcount="4.7" data-dec="1">4.7</b>
+          <span class="meta"><span class="ar">من <span class="n" data-hcount="789">789</span> تقييم على قوقل</span><span class="en"><span class="n" data-hcount="789">789</span> Google reviews</span></span>
         </a>
+        <span class="chip"><span class="dot"></span><span class="ar">مفتوح إلى ١١ مساءً</span><span class="en">Open until 11 PM</span></span>
       </div>
-      <figure class="cover-fig" data-hero-fig>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1679949499517-1ce03d17f20b?w=2000&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div>
-        <figcaption><span><span class="ar">من رفوف نضيد الجزيرة</span><span class="en">From the shelves of Nadeed Al-Jazeera</span></span><span><span class="ar">صورة توضيحية</span><span class="en">Illustrative photo</span></span></figcaption>
-      </figure>
     </div>
-  </div>
+    <figure class="wrap hero-fig">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="shurfa"><div class="par" id="heroPar"><img src="https://images.unsplash.com/photo-1679949499517-1ce03d17f20b?w=2200&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div></div>
+      <figcaption><span><span class="ar">من رفوف نضيد الجزيرة</span><span class="en">From the shelves of Nadeed Al-Jazeera</span></span><span><span class="ar">صورة توضيحية</span><span class="en">Illustrative photo</span></span></figcaption>
+    </figure>
 
-  <section id="about">
-    <div class="wrap ed">
-      <div class="ed-text">
-        <p class="label ruled" data-reveal><span class="ar">الضيافة</span><span class="en">Hospitality</span></p>
-        <h2 data-reveal><span class="ar">الكرم يبدأ بتمرة</span><span class="en">Generosity starts with a date</span></h2>
-        <p data-reveal><span class="ar">سكري، ومحشي، ومعمول: بداية ضيافة كريمة، مرصوصة بعناية.</span><span class="en">Sukkari, stuffed dates and maamoul: the start of a generous welcome, neatly laid.</span></p>
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track" id="ribbon">
+        <span class="it"><span class="ar">تمر سكري</span><span class="en">Sukkari</span></span><i></i>
+        <span class="it"><span class="ar">تمر محشي</span><span class="en">Stuffed dates</span></span><i></i>
+        <span class="it"><span class="ar">أصناف التمور</span><span class="en">Date varieties</span></span><i></i>
+        <span class="it"><span class="ar">تشكيلة طازجة</span><span class="en">Fresh selection</span></span><i></i>
+        <span class="it"><span class="ar">معمول</span><span class="en">Maamoul</span></span><i></i>
+        <span class="it"><span class="ar">سمن</span><span class="en">Ghee</span></span><i></i>
+        <span class="it"><span class="ar">إقط</span><span class="en">Dried curd</span></span><i></i>
       </div>
-      <figure class="ed-fig" data-reveal>
-        <div class="frame" data-parallax><img loading="lazy" src="https://images.unsplash.com/photo-1642073537056-20608544f111?w=1600&q=72&auto=format&fit=crop" alt=""></div>
-        <figcaption><span class="ar">الضيافة · صورة توضيحية</span><span class="en">Hospitality · Illustrative photo</span></figcaption>
-      </figure>
     </div>
   </section>
 
-  <section id="shelves">
-    <div class="wrap ed rev">
-      <div class="ed-text">
-        <p class="label ruled" data-reveal><span class="ar">من رفوفنا</span><span class="en">Off our shelves</span></p>
-        <h2 data-reveal><span class="ar">تمور مختارة، وما يليق بها</span><span class="en">Chosen dates, and all that goes with them</span></h2>
-        <p data-reveal><span class="ar">سكري ومحشي وتشكيلة طازجة، ومعها معمول وسمن وإقط.</span><span class="en">Sukkari, stuffed dates and a fresh selection, with maamoul, ghee and dried curd alongside.</span></p>
+  <section class="giftbox" id="dates">
+    <div class="gb-stage" id="gbStage">
+      <div class="wrap gb-head">
+        <div>
+          <p class="label"><span class="ar">التمور</span><span class="en">The dates</span></p>
+          <h2 class="h2" data-split><span class="ar">على <em>الرفوف</em></span><span class="en">On the <em>shelves</em></span></h2>
+        </div>
+        <p class="gb-hint"><span class="ln"></span><span class="ar">مرّر للأسفل وتنكشف</span><span class="en">Scroll to unwrap</span></p>
       </div>
-      <div class="ed-fig">
-        <figure data-reveal>
-          <div class="frame" data-parallax><img loading="lazy" src="https://images.unsplash.com/photo-1771231591559-d19c89ad118a?w=1600&q=72&auto=format&fit=crop" alt=""></div>
-          <figcaption><span class="ar">تمر سكري</span><span class="en">Sukkari dates</span></figcaption>
-        </figure>
-        <div class="thumbs">
-          <figure data-reveal><div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1648288718348-4b6d53755716?w=600&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">تمر محشي</span><span class="en">Stuffed dates</span></figcaption></figure>
-          <figure data-reveal><div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1691657917109-c6e027eac44a?w=600&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">أصناف التمور</span><span class="en">Date varieties</span></figcaption></figure>
-          <figure data-reveal><div class="frame"><img loading="lazy" src="https://images.unsplash.com/photo-1629738601425-494c3d6ba3e2?w=600&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">تشكيلة طازجة</span><span class="en">Fresh selection</span></figcaption></figure>
+      <div class="wrap">
+        <div class="box" id="box">
+          <div class="tray">
+            <figure class="cell spot"><div class="ph"><img src="https://images.unsplash.com/photo-1771231591559-d19c89ad118a?w=900&q=72&auto=format&fit=crop" alt=""></div><figcaption><b><span class="ar">تمر سكري</span><span class="en">Sukkari dates</span></b><span class="num">01</span></figcaption></figure>
+            <figure class="cell spot"><div class="ph"><img src="https://images.unsplash.com/photo-1648288718348-4b6d53755716?w=900&q=72&auto=format&fit=crop" alt=""></div><figcaption><b><span class="ar">تمر محشي</span><span class="en">Stuffed dates</span></b><span class="num">02</span></figcaption></figure>
+            <figure class="cell spot"><div class="ph"><img src="https://images.unsplash.com/photo-1691657917109-c6e027eac44a?w=900&q=72&auto=format&fit=crop" alt=""></div><figcaption><b><span class="ar">أصناف التمور</span><span class="en">Date varieties</span></b><span class="num">03</span></figcaption></figure>
+            <figure class="cell spot"><div class="ph"><img src="https://images.unsplash.com/photo-1629738601425-494c3d6ba3e2?w=900&q=72&auto=format&fit=crop" alt=""></div><figcaption><b><span class="ar">تشكيلة طازجة</span><span class="en">Fresh selection</span></b><span class="num">04</span></figcaption></figure>
+          </div>
+          <div class="lid lid-l" aria-hidden="true"></div>
+          <div class="lid lid-r" aria-hidden="true"></div>
+          <div class="gb-rib-v" aria-hidden="true"></div>
+          <div class="gb-rib-h" aria-hidden="true"></div>
+          <div class="gb-knot" aria-hidden="true"><div><b><span class="ar">نضيد</span><span class="en">Nadeed</span></b><small><span class="ar">الجزيرة للتمور</span><span class="en">Al-Jazeera Dates</span></small></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="dates">
+  <section class="host" id="about">
+    <div class="wrap host-grid">
+      <figure class="host-fig"><div class="par"><img loading="lazy" src="https://images.unsplash.com/photo-1642073537056-20608544f111?w=1800&q=72&auto=format&fit=crop" alt=""></div></figure>
+      <div class="host-card spot" data-reveal>
+        <p class="label"><span class="ar">الضيافة</span><span class="en">Hospitality</span></p>
+        <h2 class="h2" data-split><span class="ar">الكرم يبدأ <em>بتمرة</em></span><span class="en">Generosity starts with a <em>date</em></span></h2>
+        <p class="body"><span class="ar">سكري، ومحشي، ومعمول: بداية ضيافة كريمة، مرصوصة بعناية.</span><span class="en">Sukkari, stuffed dates and maamoul: the start of a generous welcome, neatly laid.</span></p>
+        <div class="marks" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelves" id="shelves">
+    <div class="wrap sh-grid">
+      <div class="sh-photo" data-reveal><div class="par"><img loading="lazy" src="https://images.unsplash.com/photo-1691657917109-c6e027eac44a?w=1400&q=72&auto=format&fit=crop" alt=""></div><div class="cap"><span class="ar">أصناف التمور · صورة توضيحية</span><span class="en">Date varieties · Illustrative photo</span></div></div>
+      <div class="menu spot" data-reveal>
+        <p class="label"><span class="ar">من رفوفنا</span><span class="en">Off our shelves</span></p>
+        <h2 class="h2" data-split><span class="ar">تمور مختارة، <em>وما يليق بها</em></span><span class="en">Chosen dates, <em>and all that goes with them</em></span></h2>
+        <div class="menu-cols">
+          <div>
+            <h3><span class="ar">تمور</span><span class="en">Dates</span></h3>
+            <ol>
+              <li><span class="n">01</span><span><span class="ar">تمر سكري</span><span class="en">Sukkari dates</span></span><span class="lead"></span><span class="d"></span></li>
+              <li><span class="n">02</span><span><span class="ar">تمر محشي</span><span class="en">Stuffed dates</span></span><span class="lead"></span><span class="d"></span></li>
+              <li><span class="n">03</span><span><span class="ar">أصناف التمور</span><span class="en">Date varieties</span></span><span class="lead"></span><span class="d"></span></li>
+              <li><span class="n">04</span><span><span class="ar">تشكيلة طازجة</span><span class="en">Fresh selection</span></span><span class="lead"></span><span class="d"></span></li>
+            </ol>
+          </div>
+          <div>
+            <h3><span class="ar">وما يليق بها</span><span class="en">Alongside</span></h3>
+            <ol>
+              <li><span class="n">05</span><span><span class="ar">معمول</span><span class="en">Maamoul</span></span><span class="lead"></span><span class="d"></span></li>
+              <li><span class="n">06</span><span><span class="ar">سمن</span><span class="en">Ghee</span></span><span class="lead"></span><span class="d"></span></li>
+              <li><span class="n">07</span><span><span class="ar">إقط</span><span class="en">Dried curd</span></span><span class="lead"></span><span class="d"></span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="menu-foot"><span class="ar">تبي تعرف المتوفر اليوم؟ <a href="https://wa.me/966505195837" target="_blank" rel="noopener">راسلنا على واتساب</a></span><span class="en">Want to know what's in today? <a href="https://wa.me/966505195837" target="_blank" rel="noopener">Message us on WhatsApp</a></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seal-sec" aria-label="Rating">
+    <div class="wrap seal-grid">
+      <div class="seal" id="seal" aria-hidden="true">
+        <div class="seal-in" id="sealIn">
+          <svg viewBox="-160 -160 320 320" id="rosette"></svg>
+          <div class="seal-core">
+            <b data-count="4.7" data-dec="1">4.7</b>
+            <svg class="stars" viewBox="0 0 120 24"><g fill="rgba(43,26,16,.16)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g><g fill="#1d4a37" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g></svg>
+            <small><span class="ar">على قوقل</span><span class="en">on Google</span></small>
+          </div>
+        </div>
+      </div>
+      <div class="seal-text">
+        <p class="label"><span class="ar">التقييم</span><span class="en">Rating</span></p>
+        <h2 class="h2" data-split><span class="ar">الكلمة <em>لزبائننا</em></span><span class="en">Our customers <em>say it</em></span></h2>
+        <div class="big" data-reveal><span class="ltr" data-count="789">789</span><small><span class="ar">تقييم على قوقل، بمعدل <span class="ltr">4.7</span> من ٥</span><span class="en">Google reviews, averaging 4.7 of 5</span></small></div>
+        <a class="more" data-reveal href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">اقرأ التقييمات في خرائط قوقل ←</span><span class="en">Read the reviews on Google Maps →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="visit-head">
+        <p class="label"><span class="ar">زورونا</span><span class="en">Visit us</span></p>
+        <h2 class="h2" data-split><span class="ar">تعال <em>اختار</em> بنفسك</span><span class="en">Come and <em>choose</em> in person</span></h2>
+        <p class="body" data-reveal><span class="ar">راسلنا على واتساب، أو اتصل، أو اتبع الاتجاهات.</span><span class="en">Message us on WhatsApp, call, or follow the directions.</span></p>
+        <div class="acts" data-reveal>
+          <a class="btn btn-fill magnetic" href="https://wa.me/966505195837" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+          <a class="btn btn-line magnetic" href="tel:+966505195837"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+          <a class="btn btn-line magnetic" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+        </div>
+      </div>
+      <div class="tag-wrap" id="tagWrap">
+        <div class="tag-swing" id="tag">
+          <span class="string" aria-hidden="true"></span><span class="pin" aria-hidden="true"></span>
+          <div class="tag-shadow">
+            <div class="tag-card spot">
+              <span class="hole" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span>
+              <p class="tname"><span class="ar">نضيد الجزيرة للتمور</span><span class="en">Nadeed Al-Jazeera Dates</span></p>
+              <dl class="facts">
+                <div class="fact"><dt><span class="ar">الموقع</span><span class="en">Location</span></dt><dd><a href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">الرياض</span><span class="en">Riyadh</span></a></dd></div>
+                <div class="fact"><dt><span class="ar">ساعات العمل</span><span class="en">Hours</span></dt><dd><span class="ar">مفتوح إلى ١١ مساءً</span><span class="en">Open until 11 PM</span></dd></div>
+                <div class="fact"><dt><span class="ar">الهاتف</span><span class="en">Phone</span></dt><dd><a href="tel:+966505195837"><span class="ltr">050 519 5837</span></a></dd></div>
+                <div class="fact"><dt><span class="ar">التقييم</span><span class="en">Rating</span></dt><dd><span class="ltr">4.7</span> <small><span class="ar">من <span class="ltr">789</span> تقييم على قوقل</span><span class="en">from 789 Google reviews</span></small></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" aria-label="Closing">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 data-reveal><span class="ar">على الرفوف</span><span class="en">On the shelves</span></h2>
-      </div>
-      <ul class="shelf">
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">تمور</span><span class="en">Dates</span></span><h3><span class="ar">تمر سكري</span><span class="en">Sukkari dates</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">تمور</span><span class="en">Dates</span></span><h3><span class="ar">تمر محشي</span><span class="en">Stuffed dates</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">تمور</span><span class="en">Dates</span></span><h3><span class="ar">أصناف التمور</span><span class="en">Date varieties</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">تمور</span><span class="en">Dates</span></span><h3><span class="ar">تشكيلة طازجة</span><span class="en">Fresh selection</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">وما يليق بها</span><span class="en">Alongside</span></span><h3><span class="ar">معمول</span><span class="en">Maamoul</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">وما يليق بها</span><span class="en">Alongside</span></span><h3><span class="ar">سمن</span><span class="en">Ghee</span></h3></li>
-        <li class="item" data-item><span class="rule"></span><span class="label"><span class="ar">وما يليق بها</span><span class="en">Alongside</span></span><h3><span class="ar">إقط</span><span class="en">Dried curd</span></h3></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="visit">
-    <div class="wrap colo">
-      <div class="sec-head">
-        <h2 data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></h2>
-        <p data-reveal><span class="ar">راسلنا على واتساب، أو اتصل، أو اتبع الاتجاهات.</span><span class="en">Message us on WhatsApp, call, or follow the directions.</span></p>
-      </div>
-      <div class="colo-body">
-        <dl class="facts">
-          <div class="fact" data-row><dt><span class="ar">الموقع</span><span class="en">Location</span></dt><dd><a href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">الرياض</span><span class="en">Riyadh</span></a></dd></div>
-          <div class="fact" data-row><dt><span class="ar">ساعات العمل</span><span class="en">Hours</span></dt><dd><span class="ar">مفتوح إلى ١١ مساءً</span><span class="en">Open until 11 PM</span></dd></div>
-          <div class="fact" data-row><dt><span class="ar">الهاتف</span><span class="en">Phone</span></dt><dd><a href="tel:+966505195837"><span class="ltr">050 519 5837</span></a></dd></div>
-          <div class="fact" data-row><dt><span class="ar">التقييم</span><span class="en">Rating</span></dt><dd><span class="ar"><span class="ltr">4.7</span> من <span class="ltr">789</span> تقييم على قوقل</span><span class="en">4.7 from 789 Google reviews</span></dd></div>
-        </dl>
-        <div class="actions">
-          <a class="btn btn-fill" data-act href="https://wa.me/966505195837" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-          <a class="btn btn-line" data-act href="tel:+966505195837"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
-          <a class="btn btn-line" data-act href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
-        </div>
+      <svg class="najdi" data-najdi aria-hidden="true"></svg>
+      <p class="giant" data-split><span class="ar">من رفوفنا <em>إلى ضيافتكم</em></span><span class="en">From our shelves <em>to your table</em></span></p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-fill magnetic" href="https://wa.me/966505195837" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+        <a class="btn btn-line magnetic" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
       </div>
     </div>
   </section>
@@ -355,67 +559,197 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B6%D9%8A%D8%AF+%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AA%D9%85%D9%88%D8%B1+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
+(() => {
   const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fmt = (n, dec = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const show = () => root.classList.remove('pre');
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+
+  /* ---------- language ---------- */
   function setLang(lang) {
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = lang === 'ar' ? 'نضيد الجزيرة للتمور | نموذج تجريبي' : 'Nadeed Al-Jazeera Dates | Preview';
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
-  const query = new URLSearchParams(location.search);
-  if (query.get('lang') === 'en') setLang('en');
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.gsap && window.ScrollTrigger && !calm) {
-    gsap.registerPlugin(ScrollTrigger);
+  /* ---------- Najdi bands (generated SVG: rules, zigzag, diamonds) ---------- */
+  const bands = $$('[data-najdi]').map(svg => {
+    const W = Math.max(280, Math.round(svg.getBoundingClientRect().width || 600)), H = 34, U = 24, n = Math.floor(W / U), off = (W - n * U) / 2;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let zz = `M${off} 22`; for (let i = 0; i < n; i++) zz += ` L${off + i * U + U / 2} 10 L${off + (i + 1) * U} 22`;
+    const lines = [mk('path', { d: `M${off} 2 H${W - off}`, pathLength: 1, class: 'ln' }, svg), mk('path', { d: zz, pathLength: 1, class: 'ln zz' }, svg), mk('path', { d: `M${off} ${H - 2} H${W - off}`, pathLength: 1, class: 'ln' }, svg)];
+    const dots = [];
+    for (let i = 0; i <= n; i++) { const cx = off + i * U, cy = 10; dots.push(mk('path', { d: `M${cx} ${cy - 4}L${cx + 3} ${cy}L${cx} ${cy + 4}L${cx - 3} ${cy}Z`, class: 'dm' }, svg)); }
+    return { svg, lines, dots };
+  });
 
-    // Cover entrance: one master timeline (freeze it with ?t=seconds)
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('[data-hero-rule]', { scaleX: 0, duration: 1.2, ease: 'power2.inOut' }, 0)
-      .from('[data-hero-title]', { yPercent: 110, duration: 1.1, ease: 'power4.out' }, 0.2)
-      .from('[data-hero]', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, 0.5)
-      .from('[data-hero-fig]', { y: 48, autoAlpha: 0, duration: 1.1 }, 0.7)
-      .from('[data-hero-fig] img', { scale: 1.12, duration: 2.2, ease: 'power2.out' }, 0.7)
-      .from('.dock', { yPercent: 110, duration: 0.7 }, 1.2);
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0), suffix = el.dataset.suffix || '';
-      const n = { v: 0 };
-      tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
-        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-      } }, 0.6);
-    });
-    const t = query.get('t');
-    if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
+  /* ---------- rosette seal (generated) ---------- */
+  const ros = $('#rosette');
+  const ringA = mk('g', { class: 'spin a' }, ros), ringB = mk('g', { class: 'spin b' }, ros), ringC = mk('g', { class: 'spin c' }, ros);
+  for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, r = 138, w = .045; const p = (rr, aa) => `${(Math.cos(aa) * rr).toFixed(1)} ${(Math.sin(aa) * rr).toFixed(1)}`; mk('path', { d: `M${p(r, a - w)} L${p(r + 14, a)} L${p(r, a + w)}Z`, class: 'tri' }, ringA); }
+  mk('circle', { r: 136, class: 'st' }, ringA); mk('circle', { r: 128, class: 'st' }, ringA);
+  mk('rect', { x: -86, y: -86, width: 172, height: 172, class: 'face' }, ringB);
+  mk('rect', { x: -86, y: -86, width: 172, height: 172, class: 'face', transform: 'rotate(45)' }, ringB);
+  mk('rect', { x: -86, y: -86, width: 172, height: 172, class: 'st g' }, ringB);
+  mk('rect', { x: -86, y: -86, width: 172, height: 172, class: 'st g', transform: 'rotate(45)' }, ringB);
+  mk('circle', { r: 80, class: 'st' }, ringB);
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, cx = Math.cos(a) * 112, cy = Math.sin(a) * 112; mk('path', { d: `M${cx.toFixed(1)} ${(cy - 4).toFixed(1)}l3 4l-3 4l-3 -4Z`, class: 'dd' }, ringC); }
 
-    // Slow drift inside the editorial photo frames
-    document.querySelectorAll('[data-parallax]').forEach((frame) => {
-      const img = frame.querySelector('img');
-      gsap.fromTo(img, { scale: 1.1, yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+  if (!window.gsap || !window.ScrollTrigger) { show(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
 
-    // Scroll reveals
-    const reveal = (sel, vars) => ScrollTrigger.batch(sel, {
-      start: 'top 88%', once: true,
-      onEnter: (els) => gsap.fromTo(els, { y: vars.y, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: vars.d, ease: 'power3.out', stagger: vars.s, overwrite: true })
-    });
-    gsap.set('[data-reveal], [data-item], [data-row], [data-act]', { autoAlpha: 0 });
-    gsap.set('[data-item] .rule', { scaleX: 0 });
-    reveal('[data-reveal]', { y: 32, d: 0.9, s: 0.12 });
-    reveal('[data-row]', { y: 16, d: 0.6, s: 0.08 });
-    reveal('[data-act]', { y: 16, d: 0.6, s: 0.08 });
-    ScrollTrigger.batch('[data-item]', {
-      start: 'top 90%', once: true,
-      onEnter: (els) => {
-        gsap.fromTo(els, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true });
-        gsap.to(els.map((el) => el.querySelector('.rule')), { scaleX: 1, duration: 0.9, ease: 'power2.inOut', stagger: 0.08 });
-      }
-    });
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (window.Lenis && !still) {
+    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
   }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const el = id === '#top' ? document.body : $(id); if (!el) return;
+    e.preventDefault(); if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView();
+  }));
+
+  /* ---------- split into masked words (never letters) ---------- */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, ar: split($('.ar', el)), en: split($('.en', el)) }));
+
+  /* ---------- hero lattice: Najdi diamonds that breathe and light up under the cursor ---------- */
+  (() => {
+    const c = $('#lattice'), x = c.getContext('2d'), host = $('#hero');
+    let w = 0, h = 0, on = true; const m = { x: -999, y: -999, tx: -999, ty: -999 };
+    const G = fine ? 30 : 40;
+    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); w = host.clientWidth; h = Math.min(host.clientHeight, innerHeight * 1.4); c.style.height = h + 'px'; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const draw = t => {
+      x.clearRect(0, 0, w, h);
+      if (m.tx < -900) { m.x = m.tx; m.y = m.ty; } else if (m.x < -900) { m.x = m.tx; m.y = m.ty; } else { m.x += (m.tx - m.x) * .14; m.y += (m.ty - m.y) * .14; }
+      for (let j = 0, row = 0; j < h + G; j += G * .8, row++) for (let i = (row % 2) * G / 2; i < w + G; i += G) {
+        const wave = Math.sin(t * .8 - i * .011 - j * .017) * Math.cos(t * .35 + i * .004);
+        const d = Math.hypot(i - m.x, j - m.y), near = Math.max(0, 1 - d / 180);
+        const s = 1.4 + (wave + 1) * .7 + near * 5.5;
+        const a = .07 + (wave + 1) * .05 + near * .55;
+        x.fillStyle = near > .04 ? `rgba(29,74,55,${a.toFixed(3)})` : `rgba(43,26,16,${a.toFixed(3)})`;
+        x.beginPath(); x.moveTo(i, j - s * 1.5); x.lineTo(i + s, j); x.lineTo(i, j + s * 1.5); x.lineTo(i - s, j); x.closePath(); x.fill();
+      }
+    };
+    size(); addEventListener('resize', () => { size(); if (still) draw(1.3); });
+    if (fine) { host.addEventListener('pointermove', e => { const b = host.getBoundingClientRect(); m.tx = e.clientX - b.left; m.ty = e.clientY - b.top; }, { passive: true }); host.addEventListener('pointerleave', () => { m.tx = m.ty = -999; }); }
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(host);
+    if (still) draw(1.3); else gsap.ticker.add(t => { if (on && !document.hidden) draw(t); });
+  })();
+
+  /* ---------- hero entrance: one master timeline (?t=N seeks it) ---------- */
+  const hero = heads[0], hb = bands[0];
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.from('#nav', { y: -20, autoAlpha: 0, duration: .8 }, 0)
+    .from('#lattice', { autoAlpha: 0, duration: 2.2, ease: 'power1.out' }, 0)
+    .from('.eyebrow', { y: 14, autoAlpha: 0, duration: .7 }, .1)
+    .from(hero.ar, { yPercent: 120, duration: 1.2, stagger: .1 }, .2)
+    .from(hero.en, { yPercent: 120, duration: 1.2, stagger: .07 }, .2)
+    .fromTo(hb.lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: .12 }, .45)
+    .from(hb.dots, { scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(2.4)', stagger: { amount: .9, from: 'center' } }, .9)
+    .from('.hero-sub, .hero-in .hero-cta, .chips', { y: 22, autoAlpha: 0, duration: .9, stagger: .1, ease: 'power3.out' }, .8)
+    .fromTo('.hero-fig .shurfa', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut' }, .8)
+    .from('.hero-fig img', { scale: 1.3, duration: 2.8, ease: 'power2.out' }, .8)
+    .from('.hero-fig .glow', { autoAlpha: 0, duration: 2 }, 1.2)
+    .from('.hero-fig figcaption', { y: 10, autoAlpha: 0, duration: .8, ease: 'power3.out' }, 2)
+    .from('.dock', { yPercent: 110, duration: .8, ease: 'power3.out' }, 1.2);
+  $$('[data-hcount]').forEach(el => { const end = parseFloat(el.dataset.hcount), dec = +el.dataset.dec || 0, o = { v: 0 }; tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v, dec) }, 1.1); });
+  if (frozen) { tl.seek(parseFloat(params.get('t')) || 0); show(); }
+  else if (reduce) { tl.progress(1); show(); }
+  else { tl.progress(0); show(); document.fonts.ready.then(() => tl.play()); }
+
+  /* ---------- always alive: ribbon, rosette, swaying tag ---------- */
+  if (!still) {
+    const track = $('#ribbon'); track.innerHTML += track.innerHTML;
+    const rib = gsap.to(track, { xPercent: -50, duration: 55, repeat: -1, ease: 'none' });
+    ScrollTrigger.create({ trigger: '.ribbon', start: 'top bottom', end: 'bottom top', onUpdate: s => gsap.to(rib, { timeScale: s.direction < 0 ? -1 : 1, duration: .6, overwrite: true }) });
+    root.classList.add('live');
+    gsap.fromTo('#tag', { rotation: -2.4 }, { rotation: 2.4, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
+
+  /* ---------- scroll: header, slow rich parallax ---------- */
+  ScrollTrigger.create({ start: 30, onUpdate: s => $('#nav').classList.toggle('stuck', s.scroll() > 30) });
+  if (!still) {
+    gsap.fromTo('#heroPar', { yPercent: -4 }, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero-fig', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+    $$('.host-fig .par, .sh-photo .par').forEach(p => gsap.fromTo(p, { yPercent: -9, scale: 1.08 }, { yPercent: 9, scale: 1, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: 1.2 } }));
+  }
+
+  /* ---------- reveals ---------- */
+  const count = el => { const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, o = { v: 0 }; gsap.to(o, { v: end, duration: 2, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v, dec) }); };
+  if (!still) {
+    heads.slice(1).forEach(({ el, ar, en }) => [ar, en].forEach(words => gsap.from(words, { yPercent: 120, duration: 1.15, stagger: .07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } })));
+    gsap.set('[data-reveal]', { y: 30, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: 1, stagger: .1, ease: 'power3.out', onStart: () => els.forEach(e => $$('[data-count]', e).concat(e.matches('[data-count]') ? [e] : []).forEach(count)) }) });
+    gsap.from('.menu li', { y: 18, autoAlpha: 0, duration: .8, stagger: .06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.menu-cols', start: 'top 85%' } });
+    // seal: rings unfold, rating counts up
+    const wb = bands[1];
+    gsap.timeline({ scrollTrigger: { trigger: '#seal', start: 'top 80%' } })
+      .from('#rosette', { scale: .7, rotation: -30, autoAlpha: 0, duration: 1.6, ease: 'power3.out' }, 0)
+      .from(ringB, { autoAlpha: 0, duration: 1 }, .3)
+      .from(ringC, { autoAlpha: 0, duration: 1 }, .5)
+      .from('.seal-core', { y: 16, autoAlpha: 0, duration: .9, ease: 'power3.out', onStart: () => count($('.seal-core [data-count]')) }, .4);
+    // closing band draws itself
+    gsap.timeline({ scrollTrigger: { trigger: '.wall', start: 'top 80%' } })
+      .fromTo(wb.lines, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: .1 }, 0)
+      .from(wb.dots, { scale: 0, transformOrigin: '50% 50%', duration: .45, ease: 'back.out(2.4)', stagger: { amount: .8, from: 'center' } }, .4);
+    gsap.from('.tag-swing', { y: -80, autoAlpha: 0, duration: 1.4, ease: 'elastic.out(1, .55)', scrollTrigger: { trigger: '#tagWrap', start: 'top 85%' } });
+  }
+
+  /* ---------- gift box: pinned on desktop, scrubbed on phones ---------- */
+  if (still) $('#box').classList.add('open');
+  else {
+    const build = st => {
+      const t = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st });
+      t.to('.gb-hint', { autoAlpha: 0, duration: .1 }, 0)
+       .to('.gb-knot', { scale: .2, rotation: 120, autoAlpha: 0, duration: .18, ease: 'power2.in' }, 0)
+       .to('.gb-rib-h', { scaleX: 0, duration: .22, ease: 'power2.in' }, .08)
+       .to('.gb-rib-v', { scaleY: 0, duration: .22, ease: 'power2.in' }, .08)
+       .to('.lid-l', { xPercent: -101, duration: .45, ease: 'power2.inOut' }, .26)
+       .to('.lid-r', { xPercent: 101, duration: .45, ease: 'power2.inOut' }, .26)
+       .fromTo('.cell', { y: 70, scale: .9, autoAlpha: .35 }, { y: 0, scale: 1, autoAlpha: 1, duration: .38, stagger: .07, ease: 'power2.out', immediateRender: false }, .42)
+       .fromTo('.cell img', { scale: 1.3 }, { scale: 1, duration: .55, stagger: .07, ease: 'power1.out', immediateRender: false }, .38);
+      return t;
+    };
+    gsap.set('.cell', { y: 70, scale: .9, autoAlpha: .35 });
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => { build({ trigger: '#gbStage', start: 'top top', end: '+=1500', pin: true, scrub: .8 }); });
+    mm.add('(max-width: 899px)', () => { build({ trigger: '#box', start: 'top 78%', end: 'bottom 55%', scrub: .8 }); });
+  }
+
+  /* ---------- cursor: magnetic buttons, lit spotlights, seal + tag tilt ---------- */
+  if (fine && !reduce) {
+    $$('.magnetic').forEach(b => { const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); }); b.addEventListener('pointerleave', () => { qx(0); qy(0); }); });
+    const sx = gsap.quickTo('#sealIn', 'rotationY', { duration: .9, ease: 'power3' }), sy = gsap.quickTo('#sealIn', 'rotationX', { duration: .9, ease: 'power3' });
+    const sec = $('.seal-sec'); sec.addEventListener('pointermove', e => { const r = $('#seal').getBoundingClientRect(); sx(gsap.utils.clamp(-18, 18, (e.clientX - r.left - r.width / 2) / r.width * 30)); sy(gsap.utils.clamp(-18, 18, -(e.clientY - r.top - r.height / 2) / r.height * 30)); });
+    sec.addEventListener('pointerleave', () => { sx(0); sy(0); });
+    const ty = gsap.quickTo('.tag-shadow', 'rotationY', { duration: .8, ease: 'power3' });
+    gsap.set('.tag-swing', { transformPerspective: 900 });
+    $('#tagWrap').addEventListener('pointermove', e => { const r = $('#tagWrap').getBoundingClientRect(); ty((e.clientX - r.left - r.width / 2) / r.width * 22); });
+    $('#tagWrap').addEventListener('pointerleave', () => ty(0));
+  }
+  if (fine) $$('.spot').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+  addEventListener('load', () => ScrollTrigger.refresh());
   window.__ready = true;
+})();
 </script>
 </body>
 </html>

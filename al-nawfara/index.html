@@ -4,187 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#15100c">
+<meta name="theme-color" content="#1a110b">
 <title>مقهى النوفرة | Al-Nawfara Cafe (preview)</title>
+<script>
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search);
+    if (q.get('lang') === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
+    r.classList.add('pre');
+    setTimeout(function () { r.classList.remove('pre'); }, 2500);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/*
+  BRIEF — Al-Nawfara, Syrian cafe & sweets, Riyadh (concept preview)
+  Sells: Syrian sweets made daily, Turkish coffee, Syrian breakfast; fountains, jasmine, tarab; open daily until 2 AM; 4.5 on Google from 3,735 reviews.
+  Feel: a warm evening cafe. Espresso base #1a110b, cream ink #f3e7d3, ONE accent: saffron gold #e3a53c (lamp light, used rarely).
+  Type: Readex Pro for everything; Aref Ruqaa (Damascene ruqaa hand) for one or two words per headline.
+  Alive without input: steam rising off the cup (canvas, stirred by the cursor), slow breathing hero photo, menu-word marquee,
+  fountain / jasmine / tarab icons, lamp glow.
+  Scroll: hero photo parallax, collage photos drifting at different speeds, pinned menu that lights item by item while photos swap.
+  Cursor: steam swirls away from the pointer, magnetic buttons, spotlight cards, collage photos tilt toward the pointer.
+*/
 :root {
-  /* spacing scale */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  /* rhythm */
-  --sec: var(--s9); --gut: var(--s7); --max: 1160px;
-  /* type scale (six sizes) */
-  --fs-display: clamp(48px, 10vw, 128px);
-  --fs-h: clamp(32px, 5vw, 56px);
-  --fs-sub: clamp(20px, 1.2vw + 14px, 24px);
-  --fs-body: clamp(16px, .3vw + 15px, 18px);
-  --fs-small: 15px;
-  --fs-tiny: 13px;
-  --lh-tight: 1.15; --lh-body: 1.65;
-  /* colour */
-  --bg: #15100c; --surface: #1f1711; --text: #f3e9d8; --muted: rgba(243, 233, 216, .72); --line: rgba(243, 233, 216, .16); --accent: #d08a47;
-  /* shape */
-  --r: 12px; --r-btn: 999px; --bw: 1px; --btn-h: 48px;
-  --ease: cubic-bezier(.16, 1, .3, 1);
-  --dock-h: calc(var(--btn-h) + var(--s5));
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 144px;
+  --section: var(--s9); --gutter: 20px; --max: 1240px;
+  --fs-hero: clamp(44px, 7.4vw, 118px);
+  --fs-h: clamp(34px, 5vw, 74px);
+  --fs-sub: clamp(18px, 1.5vw, 22px);
+  --fs-body: clamp(16px, 1.05vw, 18px);
+  --fs-small: 14px; --fs-label: 13px;
+  --bg: #1a110b; --bg2: #22170f; --card: #261a11; --ink: #f3e7d3; --muted: rgba(243, 231, 211, .62); --faint: rgba(243, 231, 211, .38); --line: rgba(243, 231, 211, .11);
+  --accent: #e3a53c;
+  --r: 20px; --r-btn: 999px; --btn-h: 50px;
+  --lit: inset 0 1px 0 rgba(255, 236, 200, .08);
+  --shadow: var(--lit), 0 2px 6px rgba(0, 0, 0, .25), 0 50px 90px -40px rgba(0, 0, 0, .8);
+  --ease: cubic-bezier(.16, 1, .3, 1); --dock-h: 0px;
+  --display: 'Aref Ruqaa', 'Readex Pro', serif;
 }
-@media (max-width: 820px) { :root { --sec: var(--s8); --gut: var(--s5); } }
+@media (min-width: 768px) { :root { --section: var(--s10); --gutter: 48px; } }
+.pre body { visibility: hidden; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Tajawal', system-ui, sans-serif; font-size: var(--fs-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Readex Pro', system-ui, sans-serif; font-size: var(--fs-body); font-weight: 300; line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: var(--dock-h); }
+body::before { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .06; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
 a { color: inherit; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
-p, h1, h2, h3, ul, figure { margin: 0; }
-.wrap { max-width: calc(var(--max) + 2 * var(--gut)); margin-inline: auto; padding-inline: var(--gut); }
+p { margin: 0; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+em { font-family: var(--display); font-style: normal; font-weight: 700; color: var(--accent); }
+html[lang="en"] em { font-weight: 400; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-.icon { width: 20px; height: 20px; flex: none; }
-.display { font-weight: 800; line-height: var(--lh-tight); text-wrap: balance; }
-html[lang="en"] .display { font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -.02em; }
-.label { display: block; font-size: var(--fs-tiny); font-weight: 500; line-height: 1.4; color: var(--accent); }
-html[lang="en"] .label { letter-spacing: .14em; text-transform: uppercase; }
-.muted { color: var(--muted); }
+.label { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 var(--s5); font-size: var(--fs-label); font-weight: 400; color: var(--muted); }
+.label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--accent); }
+html[lang="en"] .label { letter-spacing: .16em; text-transform: uppercase; }
+.h2 { font-size: var(--fs-h); line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+html[lang="en"] .h2, html[lang="en"] .h1 { letter-spacing: -.03em; }
+.h2 em { font-size: 1.12em; line-height: 1; }
 
-.preview-bar { background: var(--accent); color: var(--bg); font-size: var(--fs-tiny); font-weight: 500; line-height: 1.45; text-align: center; padding: var(--s2) var(--s4); text-wrap: balance; }
+/* masked words: split by words only, Arabic letters stay joined */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .2em .08em .24em; margin: -.2em -.08em -.24em; }
+.wi { display: inline-block; will-change: transform; }
 
-/* buttons: two styles */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--btn-h); padding: 0 var(--s5); border-radius: var(--r-btn); border: var(--bw) solid var(--text); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-small); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .3s var(--ease), background .2s, color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn:active { transform: scale(.97); }
-.btn-fill { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.btn-fill:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.preview-bar { position: relative; z-index: 5; background: #120b07; color: var(--muted); font-size: var(--fs-label); line-height: 1.5; text-align: center; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
 
-/* header */
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: var(--s4); }
-.brand { font-size: var(--fs-sub); font-weight: 800; text-decoration: none; }
-html[lang="en"] .brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--fs-small); font-weight: 500; }
-.nav a:not(.btn) { text-decoration: none; color: var(--muted); transition: color .2s; }
-.nav a:not(.btn):hover { color: var(--accent); }
-@media (max-width: 640px) { .nav a:not(.btn) { display: none; } }
-
-/* hero: arched poster */
-.hero { padding-block: var(--s7) var(--sec); text-align: center; }
-.rating { display: inline-flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4); border-radius: var(--r-btn); border: var(--bw) solid var(--line); font-size: var(--fs-tiny); line-height: 1.3; color: var(--muted); text-decoration: none; transition: border-color .2s; }
-.rating:hover { border-color: var(--accent); }
-.rating .stars { width: 84px; height: 16px; direction: ltr; flex: none; }
-.rating b { font-family: 'Fraunces', serif; font-weight: 600; font-size: var(--fs-small); color: var(--text); }
-.rating .sep { display: inline-block; width: var(--bw); height: var(--s4); background: var(--line); }
-h1 { margin-top: var(--s5); font-size: var(--fs-display); }
-html[lang="en"] h1 { line-height: 1.02; }
-.mask { display: block; overflow: hidden; padding-block: .08em; }
-.mask > span { display: block; }
-.eyebrow { margin-top: var(--s3); font-size: var(--fs-small); font-weight: 500; color: var(--accent); }
-html[lang="en"] .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: var(--fs-tiny); }
-
-.hero-grid { display: grid; grid-template-columns: 1fr clamp(280px, 30vw, 380px) 1fr; column-gap: var(--s7); align-items: end; margin-top: var(--s7); }
-.hero-side { padding-bottom: var(--s6); }
-.hero-side.a { text-align: end; }
-.hero-side.b { text-align: start; }
-.tagline { font-size: var(--fs-sub); line-height: 1.45; text-wrap: balance; }
-.cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); justify-content: flex-end; }
-.hero-side.b strong { display: block; margin-top: var(--s2); font-size: var(--fs-sub); font-weight: 800; line-height: 1.3; }
-html[lang="en"] .hero-side.b strong { font-family: 'Fraunces', serif; font-weight: 600; }
-.hero-side.b .muted { margin-top: var(--s1); font-size: var(--fs-small); }
-.ground { grid-column: 1 / -1; height: var(--bw); background: var(--accent); transform-origin: center; }
-
-.arch-frame { padding: var(--s2); border: var(--bw) solid var(--accent); border-bottom: 0; border-radius: var(--r-btn) var(--r-btn) 0 0; }
-.arch { aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--r-btn) var(--r-btn) 0 0; background: var(--surface); }
-
-@media (max-width: 820px) {
-  .hero { padding-top: var(--s6); }
-  .hero-grid { grid-template-columns: 1fr; margin-top: var(--s6); }
-  .hero-arch { order: 1; width: min(300px, 100%); margin-inline: auto; }
-  .ground { order: 2; }
-  .hero-side { padding-bottom: 0; }
-  .hero-side.a { order: 3; text-align: center; margin-top: var(--s6); }
-  .hero-side.b { order: 4; text-align: center; margin-top: var(--s6); padding-top: var(--s5); border-top: var(--bw) solid var(--line); }
-  .cta { justify-content: center; }
-}
-
-/* sections */
-section { padding-block: var(--sec); }
-.sec-head { text-align: center; margin-bottom: var(--s7); }
-h2 { font-size: var(--fs-h); }
-.sec-head p { margin-top: var(--s3); color: var(--muted); }
-.sec-line { border-top: var(--bw) solid var(--line); }
-
-/* three arches */
-.arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
-.arches figure { text-align: center; }
-.arches .arch { aspect-ratio: 3 / 4; }
-.arches .arch img { height: 115%; }
-.arches figcaption { margin-top: var(--s4); font-size: var(--fs-sub); font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html[lang="en"] .arches figcaption { font-family: 'Fraunces', serif; font-weight: 500; }
-@media (max-width: 820px) {
-  .arches { grid-template-columns: 1fr; gap: var(--s7); }
-  .arches figure { width: 78%; }
-  .arches figure:nth-child(odd) { justify-self: start; }
-  .arches figure:nth-child(even) { justify-self: end; }
-}
-
-/* about + what we serve */
-.split { display: grid; grid-template-columns: 1fr var(--bw) 1fr; gap: var(--s8); }
-.split h3 { margin-bottom: var(--s4); }
-.split p + p { margin-top: var(--s4); }
-.rule { background: var(--accent); transform-origin: top; }
-.serve { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); }
-.serve li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); padding-block: var(--s2); border-bottom: var(--bw) solid var(--line); }
-.serve small { font-size: var(--fs-tiny); color: var(--accent); }
-html[lang="en"] .serve small { letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 820px) {
-  .split { grid-template-columns: 1fr; gap: var(--s6); }
-  .rule { height: var(--bw); transform-origin: center; }
-}
-@media (max-width: 400px) { .serve { grid-template-columns: 1fr; } }
-
-/* visit panel */
-.panel { display: grid; grid-template-columns: 1fr 1fr auto; border: var(--bw) solid var(--line); border-radius: var(--r); background: var(--surface); }
-.cell { padding: var(--s7); }
-.cell + .cell { border-inline-start: var(--bw) solid var(--line); }
-.cell strong { display: block; margin-top: var(--s2); font-size: var(--fs-h); font-weight: 800; line-height: var(--lh-tight); }
-html[lang="en"] .cell strong { font-family: 'Fraunces', serif; font-weight: 600; }
-.cell strong a { text-decoration: none; }
-.cell strong a:hover { color: var(--accent); }
-.cell .muted { margin-top: var(--s3); font-size: var(--fs-small); }
-.cell-actions { display: grid; align-content: center; gap: var(--s3); }
-@media (max-width: 980px) {
-  .panel { grid-template-columns: 1fr 1fr; }
-  .cell-actions { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); border-inline-start: 0 !important; border-top: var(--bw) solid var(--line); }
-}
-@media (max-width: 820px) {
-  .panel { grid-template-columns: 1fr; }
-  .cell { padding: var(--s5); }
-  .cell + .cell { border-inline-start: 0; border-top: var(--bw) solid var(--line); }
-  .cell-actions { grid-template-columns: 1fr; }
-}
-
-/* footer */
-footer { padding-block: var(--s7); border-top: var(--bw) solid var(--line); font-size: var(--fs-small); color: var(--muted); }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4) var(--s6); }
-.foot-brand { font-size: var(--fs-sub); font-weight: 800; line-height: 1.3; color: var(--text); }
-html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; }
-.foot-note { margin-top: var(--s5); padding-top: var(--s4); border-top: var(--bw) solid var(--line); font-size: var(--fs-tiny); }
-
-/* phone action bar */
-.dock { display: none; }
-@media (max-width: 820px) {
-  body { padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom)); }
-  .dock { position: fixed; z-index: 20; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--bg); border-top: var(--bw) solid var(--line); }
-  .dock .btn { padding: 0 var(--s2); gap: var(--s1); font-size: var(--fs-tiny); }
-  .dock .btn:not(.btn-fill) { border-color: var(--line); }
-}
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--s1); }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
-  .btn:active { transform: none; }
-}
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--btn-h); padding: 0 var(--s5); border-radius: var(--r-btn); border: 1px solid rgba(243, 231, 211, .28); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-body); font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: #1a110b; }
+.btn-fill:hover { background: #f0bb5c; border-color: #f0bb5c; }
+.btn-line:hover { border-color: var(--ink); }
 /* sadu-buttons:start */
 /* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
 .btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
@@ -200,17 +97,248 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
 /* sadu-buttons:end */
+
+/* header */
+.top { position: sticky; top: 0; z-index: 30; transition: background .3s, box-shadow .3s; }
+.top.stuck { background: rgba(26, 17, 11, .78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; }
+html[lang="en"] .brand { font-size: 26px; font-weight: 400; }
+.brand svg { width: 22px; height: 22px; color: var(--accent); }
+.nav { display: flex; align-items: center; gap: var(--s5); font-size: var(--fs-small); font-weight: 400; }
+.nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.nav .btn { min-height: 40px; font-size: var(--fs-small); padding: 0 var(--s4); }
+@media (max-width: 767px) { .nav a { display: none; } }
+
+/* hero */
+.hero { position: relative; isolation: isolate; display: grid; gap: var(--s6); padding-bottom: var(--s8); }
+#steam { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.hero-text { position: relative; z-index: 4; padding-inline: var(--gutter); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--muted); margin-bottom: var(--s5); }
+.eyebrow .lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px 2px rgba(227, 165, 60, .6); animation: flicker 3.2s infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .75; } 50% { opacity: .95; } 70% { opacity: .7; } }
+.h1 { font-size: var(--fs-hero); line-height: 1.12; font-weight: 500; text-wrap: balance; }
+html[lang="ar"] .h1 { line-height: 1.28; }
+.h1 em { font-size: 1.14em; line-height: 1; }
+.hero-sub { margin-top: var(--s5); max-width: 36ch; font-size: var(--fs-sub); line-height: 1.7; color: var(--muted); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.chip { display: inline-flex; align-items: center; gap: var(--s3); padding: 10px 16px; border-radius: 14px; background: rgba(38, 26, 17, .7); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: var(--fs-small); line-height: 1.3; text-decoration: none; transition: border-color .2s; }
+a.chip:hover { border-color: rgba(243, 231, 211, .3); }
+.chip b { font-size: 17px; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.chip .stars { width: 76px; height: 15px; flex: none; }
+html[dir="rtl"] .chip .stars { transform: scaleX(-1); }
+.chip .meta { color: var(--muted); }
+.chip svg.i { width: 18px; height: 18px; color: var(--accent); }
+
+.hero-photo { position: relative; z-index: 1; height: min(96vw, 560px); overflow: visible; }
+.frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg2); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .9); }
+.frame .par { position: absolute; inset: -7% 0; }
+.frame .kb { position: absolute; inset: 0; }
+.frame img { object-position: 50% 62%; }
+.frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 17, 11, .55), transparent 30%), radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(26, 17, 11, .55)); pointer-events: none; }
+.halo { position: absolute; z-index: 0; width: 70%; aspect-ratio: 1; left: 30%; top: 35%; border-radius: 50%; background: radial-gradient(closest-side, rgba(227, 165, 60, .28), transparent); filter: blur(40px); pointer-events: none; }
+.snap { position: absolute; z-index: 4; width: clamp(140px, 34vw, 230px); inset-inline-end: var(--gutter); bottom: -44px; padding: 8px 8px 10px; background: #f3e7d3; color: #1a110b; border-radius: 6px; rotate: -4deg; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.snap .ph { aspect-ratio: 3 / 2; overflow: hidden; border-radius: 3px; }
+.snap p { margin-top: 6px; font-size: 12px; font-weight: 500; line-height: 1.3; text-align: center; }
+@media (max-width: 959px) {
+  .hero { padding-top: var(--s3); }
+  .hero-photo { order: -1; margin-inline: var(--gutter); }
+  .frame { border-radius: var(--r); }
+}
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 44vw); gap: var(--s8); align-items: center; min-height: calc(100svh - 104px); padding-bottom: var(--s9); }
+  .hero-text { padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)) 0; padding-block: var(--s7); }
+  .hero-photo { height: min(86svh, 860px); align-self: stretch; }
+  .frame { border-start-end-radius: 0; border-end-end-radius: 0; border-start-start-radius: 260px; border-end-start-radius: var(--r); }
+  .snap { inset-inline-end: 32px; bottom: -48px; }
+}
+@media (max-width: 520px) { .hero-cta .btn { flex: 1 1 0; padding: 0 var(--s3); } }
+
+/* word marquee */
+.marquee { position: relative; padding-block: var(--s6); border-block: 1px solid var(--line); overflow: hidden; direction: ltr; background: linear-gradient(var(--bg2), var(--bg)); }
+.marquee-track { display: flex; align-items: center; width: max-content; will-change: transform; }
+.marquee span { flex: none; display: inline-flex; align-items: center; gap: var(--s6); padding-inline-end: var(--s6); font-family: var(--display); font-size: clamp(34px, 4.6vw, 64px); line-height: 1.3; color: var(--ink); white-space: nowrap; }
+html[lang="en"] .marquee span { font-family: 'Readex Pro', sans-serif; font-weight: 300; letter-spacing: -.02em; }
+.marquee span::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(227, 165, 60, .7); }
+
+/* collage: photos drift at different speeds */
+.collage { position: relative; padding-block: var(--section); }
+.collage-text { position: relative; z-index: 2; text-align: center; max-width: 720px; margin-inline: auto; }
+.collage-text p.lead { margin-top: var(--s5); font-size: var(--fs-sub); color: var(--muted); max-width: 34ch; margin-inline: auto; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s7); }
+.pic { position: relative; border-radius: var(--r); overflow: hidden; background: var(--bg2); box-shadow: var(--shadow); transform-style: preserve-3d; }
+.pic img { transition: transform 1.2s var(--ease); }
+.pic:hover img { transform: scale(1.06); }
+.pic figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 40px 14px 12px; font-size: var(--fs-label); color: rgba(243, 231, 211, .9); background: linear-gradient(transparent, rgba(20, 12, 8, .7)); }
+.pic.p1 { aspect-ratio: 3 / 4; } .pic.p2 { aspect-ratio: 3 / 4; margin-top: var(--s8); } .pic.p3 { aspect-ratio: 3 / 2; grid-column: 1 / -1; } .pic.p4 { display: none; }
+@media (min-width: 960px) {
+  .collage { min-height: 1100px; display: grid; align-items: center; }
+  .collage-text { max-width: 560px; }
+  .collage-text { padding-block: var(--s9); }
+  .pics { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
+  .pic { position: absolute; pointer-events: auto; margin: 0 !important; }
+  .pic.p1 { width: 22%; inset-inline-start: 3%; top: 5%; }
+  .pic.p2 { width: 18%; inset-inline-end: 5%; top: 9%; }
+  .pic.p3 { width: 29%; inset-inline-start: 8%; bottom: 6%; aspect-ratio: 3 / 2; }
+  .pic.p4 { display: block; width: 16%; inset-inline-end: 12%; bottom: 4%; aspect-ratio: 3 / 4; }
+}
+
+/* menu: pinned, lights item by item */
+.menu { position: relative; background: var(--bg2); border-block: 1px solid var(--line); }
+.menu::before { content: ''; position: absolute; inset-inline: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 220, 160, .2), transparent); }
+.menu-stage { display: grid; gap: var(--s7); padding-block: var(--section); }
+.menu-head p.lead { margin-top: var(--s4); color: var(--muted); }
+.menu-cols { display: grid; gap: var(--s6); margin-top: var(--s7); }
+.menu-cols h3 { font-size: var(--fs-label); font-weight: 400; color: var(--faint); margin-bottom: var(--s3); }
+html[lang="en"] .menu-cols h3 { letter-spacing: .16em; text-transform: uppercase; }
+.mi { display: flex; align-items: baseline; gap: var(--s3); padding-block: 10px; }
+.mi .nm { font-size: clamp(18px, 1.6vw, 24px); font-weight: 400; line-height: 1.35; }
+.mi .lead-line { flex: 1; min-width: 20px; height: 1px; align-self: center; background-image: radial-gradient(circle, rgba(243, 231, 211, .35) 1px, transparent 1.4px); background-size: 7px 3px; background-repeat: repeat-x; background-position: center; transform-origin: right; }
+html[dir="ltr"] .mi .lead-line { transform-origin: left; }
+.mi .tg { font-size: var(--fs-label); color: var(--muted); white-space: nowrap; }
+.mi .tg.season { color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; }
+.plates { position: relative; aspect-ratio: 4 / 5; max-height: 74svh; width: 100%; justify-self: center; }
+.plate { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+.plate figcaption { position: absolute; inset-inline: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; padding: 60px 20px 18px; font-size: var(--fs-small); background: linear-gradient(transparent, rgba(20, 12, 8, .78)); }
+.plate figcaption b { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; }
+html[lang="en"] .plate figcaption b { font-weight: 400; }
+.plate figcaption span { color: var(--muted); direction: ltr; }
+.meter { position: absolute; inset-inline: 20px; top: 18px; z-index: 3; height: 2px; border-radius: 2px; background: rgba(243, 231, 211, .18); overflow: hidden; }
+.meter i { position: absolute; inset: 0; background: var(--accent); transform-origin: right; transform: scaleX(1); }
+html[dir="ltr"] .meter i { transform-origin: left; }
+@media (min-width: 960px) {
+  .menu-stage { grid-template-columns: 1.35fr .65fr; gap: var(--s8); align-items: center; min-height: 100svh; padding-block: var(--s8); }
+  .menu-cols { grid-template-columns: 1fr 1fr; gap: var(--s7); }
+  .plates { max-height: 76svh; }
+}
+@media (max-width: 959px) { .plates { max-width: 440px; } .collage { display: flex; flex-direction: column; } .collage-text { order: -1; } .pics { padding-inline: var(--gutter); } }
+
+/* the room: bento */
+.room { padding-block: var(--section); }
+.bento { display: grid; gap: var(--s4); }
+.tile { --mx: 50%; --my: 0%; position: relative; border-radius: var(--r); overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); isolation: isolate; }
+.tile.glow::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(227, 165, 60, .1), transparent 62%); opacity: 0; transition: opacity .4s; }
+.tile.glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(240px circle at var(--mx) var(--my), rgba(227, 165, 60, .5), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.tile.glow:hover::before, .tile.glow:hover::after { opacity: 1; }
+.tile-photo { min-height: 420px; }
+.tile-photo img { position: absolute; inset: 0; }
+.tile-photo .cap { position: absolute; inset-inline: 0; bottom: 0; padding: 80px var(--s6) var(--s6); background: linear-gradient(transparent, rgba(20, 12, 8, .85)); font-size: var(--fs-sub); line-height: 1.5; }
+.tile-head { padding: var(--s6); display: flex; flex-direction: column; justify-content: flex-end; background: transparent; border: 0; box-shadow: none; }
+.tile-head p { margin-top: var(--s4); color: var(--muted); max-width: 40ch; }
+.feat { padding: var(--s6); display: flex; flex-direction: column; gap: var(--s3); min-height: 280px; }
+.feat h3 { margin-top: auto; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; }
+.feat p { color: var(--muted); font-size: var(--fs-small); }
+.feat .art { width: 96px; height: 96px; color: var(--ink); }
+.feat .art .gold { stroke: var(--accent); }
+/* fountain water */
+.jet { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 4 7; animation: flow 1.4s linear infinite; }
+.jet.b { animation-duration: 1.9s; opacity: .6; }
+@keyframes flow { to { stroke-dashoffset: -22; } }
+.ripple { fill: none; stroke: currentColor; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: ripple 2.8s ease-out infinite; }
+.ripple.b { animation-delay: 1.4s; }
+@keyframes ripple { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
+/* jasmine */
+.jas { transform-box: fill-box; transform-origin: center; animation: turn 24s linear infinite; }
+.jas2 { transform-box: fill-box; transform-origin: center; animation: turn 30s linear infinite reverse; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.breath { transform-box: fill-box; transform-origin: center; animation: breath 4s ease-in-out infinite; }
+@keyframes breath { 50% { transform: scale(1.12); } }
+/* tarab */
+.tarab { display: grid; gap: var(--s5); padding: var(--s6); }
+.eq { display: flex; align-items: center; gap: 5px; height: 84px; direction: ltr; overflow: hidden; }
+.eq i { flex: 1 1 0; min-width: 2px; height: 100%; border-radius: 3px; background: rgba(243, 231, 211, .5); transform-origin: center; transform: scaleY(var(--h, .3)); animation: eq var(--d, 1.6s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+.eq i.hot { background: var(--accent); }
+@keyframes eq { from { transform: scaleY(calc(var(--h, .3) * .25)); } to { transform: scaleY(var(--h, .3)); } }
+.tarab h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.25; }
+.tarab p { color: var(--muted); font-size: var(--fs-small); margin-top: var(--s2); }
+@media (min-width: 900px) {
+  .bento { grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
+  .tile-photo { grid-column: 1 / 3; grid-row: 1 / 3; min-height: 640px; }
+  .tile-head { grid-column: 3 / 5; }
+  .tarab { grid-column: 1 / -1; grid-template-columns: 1fr 1.6fr; align-items: center; }
+}
+
+/* numbers band */
+.band { position: relative; padding-block: var(--s9); overflow: hidden; }
+.band::before { content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 420px; translate: -50% -50%; background: radial-gradient(closest-side, rgba(227, 165, 60, .12), transparent); pointer-events: none; }
+.band-grid { position: relative; display: grid; gap: var(--s7); }
+.stat { text-align: center; }
+.stat .big { font-size: clamp(64px, 9vw, 140px); line-height: 1; font-weight: 200; letter-spacing: -.04em; display: inline-flex; align-items: baseline; gap: 12px; }
+.stat .big em { font-weight: 700; letter-spacing: 0; font-size: .82em; color: var(--ink); }
+html[lang="en"] .stat .big em { font-weight: 400; }
+.stat p { margin-top: var(--s3); color: var(--muted); font-size: var(--fs-small); }
+.stat .stars { width: 120px; height: 22px; margin: var(--s3) auto 0; display: block; }
+html[dir="rtl"] .stat .stars { transform: scaleX(-1); }
+@media (min-width: 900px) { .band-grid { grid-template-columns: 1fr 1px 1fr 1px 1fr; align-items: center; } .vr { background: linear-gradient(transparent, var(--line), transparent); align-self: stretch; } }
+@media (max-width: 899px) { .vr { display: none; } }
+
+/* visit: ticket */
+.visit { padding-block: var(--section) var(--s9); }
+.visit-head { margin-bottom: var(--s7); max-width: 760px; }
+.ticket { --mx: 50%; --my: 0%; position: relative; display: grid; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); isolation: isolate; overflow: hidden; }
+.ticket::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(227, 165, 60, .09), transparent 62%); }
+.t-cell { padding: var(--s6); }
+.t-cell + .t-cell { border-top: 1px dashed rgba(243, 231, 211, .18); }
+.t-cell dt { font-size: var(--fs-label); color: var(--muted); }
+html[lang="en"] .t-cell dt { letter-spacing: .14em; text-transform: uppercase; }
+.t-cell dd { margin: var(--s2) 0 0; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.25; font-weight: 400; }
+.t-cell dd a { text-decoration: none; transition: color .2s; }
+.t-cell dd a:hover { color: var(--accent); }
+.t-cell small { display: block; margin-top: var(--s2); font-size: var(--fs-small); color: var(--muted); }
+.t-actions { display: grid; gap: var(--s3); align-content: center; }
+dl { margin: 0; }
+@media (min-width: 900px) {
+  .ticket { grid-template-columns: 1fr 1fr auto; }
+  .t-cell { padding: var(--s7); }
+  .t-cell + .t-cell { border-top: 0; border-inline-start: 1px dashed rgba(243, 231, 211, .18); }
+  .t-actions { min-width: 260px; }
+}
+
+/* closing */
+.closing { position: relative; text-align: center; padding-block: var(--section) calc(var(--section) * .9); overflow: hidden; }
+.closing .lampglow { position: absolute; left: 50%; top: 50%; width: min(900px, 120vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(227, 165, 60, .16), transparent 70%); pointer-events: none; animation: lamp 6s ease-in-out infinite; }
+@keyframes lamp { 50% { opacity: .55; transform: scale(.92); } }
+.closing .giant { position: relative; font-size: clamp(42px, 8vw, 132px); line-height: 1.2; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; max-width: 15ch; margin-inline: auto; }
+.closing .giant em { font-size: 1.1em; }
+.closing .hero-cta { position: relative; justify-content: center; margin-top: var(--s7); }
+
+footer { padding-block: var(--s7); border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+footer .wrap { display: grid; gap: var(--s5); }
+.foot-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); }
+.foot-brand { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--ink); }
+html[lang="en"] .foot-brand { font-weight: 400; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+.foot-links a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
+.foot-links a:hover { color: var(--ink); }
+.foot-note { padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--fs-label); }
+
+/* phone action dock */
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(70px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 40; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--s2); padding: 10px var(--s3) calc(10px + env(safe-area-inset-bottom)); background: rgba(26, 17, 11, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .dock .btn { padding: 0 var(--s2); font-size: var(--fs-small); gap: var(--s1); }
+  .dock svg.i { width: 18px; height: 18px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <path id="star" d="M12 2.4l2.95 6.05 6.65.85-4.9 4.6 1.25 6.6L12 17.3l-5.95 3.2 1.25-6.6-4.9-4.6 6.65-.85z"/>
-    <clipPath id="star-fill"><rect x="0" y="0" width="111.6" height="24"/></clipPath>
-    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.25-4.05A8.6 8.6 0 1 1 8.1 19.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.6c-.5 0-1.1.6-1.1 1.5 0 2.7 3.1 6.1 6.1 6.6.9.1 1.8-.5 1.9-1.2l.1-.6-2-1-.9.8c-1.1-.5-2.1-1.5-2.6-2.6l.7-.9-.9-2.1z" fill="currentColor"/></symbol>
-    <symbol id="i-call" viewBox="0 0 24 24"><path d="M21.5 16.9v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.7 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.1 7-11.8a7 7 0 1 0-14 0c0 5.7 7 11.8 7 11.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/></symbol>
+    <path id="star" d="M12 1.8l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.3l-6.1 3.3 1.2-6.8-5-4.8 6.9-.9z"/>
+    <clipPath id="star-fill"><rect x="0" y="0" width="108" height="24"/></clipPath>
   </defs>
 </svg>
 
@@ -219,118 +347,210 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
   <span class="en">Preview concept by Sadu Studio. Not the cafe's official website. Photos are illustrative.</span>
 </div>
 
-<header class="top">
+<header class="top" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="ar">النوفرة</span><span class="en">Al-Nawfara</span></a>
+    <a class="brand" href="#top"><svg class="i" aria-hidden="true"><use href="#i-cup"/></svg><span class="ar">النوفرة</span><span class="en">Al-Nawfara</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#menu"><span class="ar">القائمة</span><span class="en">Menu</span></a>
       <a href="#room"><span class="ar">الأجواء</span><span class="en">The room</span></a>
       <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
-      <button class="btn" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+      <button class="btn btn-line" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <a class="rating" data-hero href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
-        <svg class="stars" viewBox="0 0 120 24" role="img" aria-label="4.5 / 5">
-          <g style="fill:var(--line)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
-          <g style="fill:var(--accent)" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
-        </svg>
-        <b class="ltr" data-count="4.5" data-decimals="1">4.5</b>
-        <i class="sep" aria-hidden="true"></i>
-        <span><span class="ar"><span class="ltr" data-count="3735">3,735</span> تقييمًا على قوقل</span><span class="en"><span class="ltr" data-count="3735">3,735</span> Google reviews</span></span>
-      </a>
-      <h1 class="display"><span class="mask"><span data-hero-title><span class="ar">مقهى النوفرة</span><span class="en">Al-Nawfara</span></span></span></h1>
-      <p class="eyebrow" data-hero><span class="ar">مقهى وحلويات شامية · الرياض</span><span class="en">Syrian cafe &amp; sweets · Riyadh</span></p>
+  <section class="hero" id="hero" aria-label="Al-Nawfara">
+    <canvas id="steam" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <p class="eyebrow"><span class="lamp"></span><span class="ar">مقهى وحلويات شامية · الرياض</span><span class="en">Syrian cafe &amp; sweets · Riyadh</span></p>
+      <h1 class="h1" data-split><span class="ar">حلاوة الشام <em>وسهرها،</em> في قلب الرياض.</span><span class="en">Damascus sweets and <em>late nights,</em> in the heart of Riyadh.</span></h1>
+      <p class="hero-sub"><span class="ar">حلويات شامية تنحضّر كل يوم، قهوة تركية، وجلسة بين النوافير والياسمين. والسهرة تمتد يوميًا لين ٢ الفجر.</span><span class="en">Syrian sweets made fresh every day, Turkish coffee, and a seat among fountains and jasmine. Open daily until 2 AM.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-fill magnetic" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Get directions</span></a>
+        <a class="btn btn-line magnetic" href="#menu"><span class="ar">شوف القائمة</span><span class="en">See the menu</span></a>
+      </div>
+      <div class="hero-meta">
+        <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener">
+          <svg class="stars" viewBox="0 0 120 24" aria-hidden="true">
+            <g fill="rgba(243,231,211,.18)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+            <g fill="#e3a53c" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g>
+          </svg>
+          <b data-hcount="4.5" data-dec="1">4.5</b>
+          <span class="meta"><span class="ar">من <span class="ltr" data-hcount="3735">3,735</span> تقييم على قوقل</span><span class="en"><span class="ltr" data-hcount="3735">3,735</span> Google reviews</span></span>
+        </a>
+        <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span><span class="ar">يوميًا حتى ٢ الفجر</span><span class="en">Daily, until 2 AM</span></span></span>
+      </div>
+    </div>
+    <div class="hero-photo" id="heroPhoto">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="frame" id="frame">
+        <div class="par"><div class="kb"><img id="heroImg" src="https://images.unsplash.com/photo-1774529233247-d3f34ed11994?w=1400&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div></div>
+      </div>
+      <figure class="snap" id="snap">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=600&q=70&auto=format&fit=crop" alt=""></div>
+        <p><span class="ar">حلويات شامية، كل يوم</span><span class="en">Syrian sweets, every day</span></p>
+      </figure>
+    </div>
+  </section>
 
-      <div class="hero-grid">
-        <div class="hero-side a" data-hero>
-          <p class="tagline"><span class="ar">حلاوة الشام وسهرها، في قلب الرياض.</span><span class="en">Damascus sweets and late nights, in the heart of Riyadh.</span></p>
-          <div class="cta">
-            <a class="btn btn-fill" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Get directions</span></a>
-            <a class="btn" href="#menu"><span class="ar">القائمة</span><span class="en">See the menu</span></a>
+  <section class="marquee" aria-label="Menu">
+    <div class="marquee-track" id="marquee">
+      <span><b class="ar">بقلاوة</b><b class="en">Baklava</b></span>
+      <span><b class="ar">حلاوة الجبن</b><b class="en">Halawet el-jibn</b></span>
+      <span><b class="ar">قهوة تركية</b><b class="en">Turkish coffee</b></span>
+      <span><b class="ar">بسبوسة</b><b class="en">Basbousa</b></span>
+      <span><b class="ar">مناقيش</b><b class="en">Manakeesh</b></span>
+      <span><b class="ar">سحلب</b><b class="en">Sahlab</b></span>
+      <span><b class="ar">فطور شامي</b><b class="en">Syrian breakfast</b></span>
+      <span><b class="ar">بوظة شامية</b><b class="en">Levantine ice cream</b></span>
+    </div>
+  </section>
+
+  <section class="collage" id="room-intro">
+    <div class="pics" aria-hidden="false">
+      <figure class="pic p1" data-speed="1.4"><img loading="lazy" src="https://images.unsplash.com/photo-1676014959543-81df1079b423?w=900&q=70&auto=format&fit=crop" alt=""><figcaption><span class="ar">بقلاوة</span><span class="en">Baklava</span></figcaption></figure>
+      <figure class="pic p2" data-speed="-1"><img loading="lazy" src="https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=900&q=70&auto=format&fit=crop" alt=""><figcaption><span class="ar">قهوة تركية</span><span class="en">Turkish coffee</span></figcaption></figure>
+      <figure class="pic p3" data-speed="-.6"><img loading="lazy" src="https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=1100&q=70&auto=format&fit=crop" alt=""><figcaption><span class="ar">حلويات شامية</span><span class="en">Syrian sweets</span></figcaption></figure>
+      <figure class="pic p4" data-speed="1.8"><img loading="lazy" src="https://images.unsplash.com/photo-1774529233247-d3f34ed11994?w=700&q=70&auto=format&fit=crop" alt=""></figure>
+    </div>
+    <div class="wrap collage-text">
+      <p class="label" data-reveal><span class="ar">عن النوفرة</span><span class="en">About</span></p>
+      <h2 class="h2" data-split><span class="ar">ركن من <em>دمشق</em> القديمة</span><span class="en">A corner of <em>old Damascus</em></span></h2>
+      <p class="lead" data-reveal><span class="ar">مقهى وحلويات شامية في قلب الرياض، بين النوافير والياسمين الشامي والطرب الأصيل.</span><span class="en">A Syrian cafe and sweets shop in the heart of Riyadh, with fountains, Syrian jasmine and classical Arabic music.</span></p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap menu-stage" id="menuStage">
+      <div>
+        <div class="menu-head">
+          <p class="label"><span class="ar">القائمة</span><span class="en">The menu</span></p>
+          <h2 class="h2" data-split><span class="ar">الحلو <em>أولًا،</em> والقهوة بعده</span><span class="en">Sweets <em>first,</em> coffee after</span></h2>
+          <p class="lead"><span class="ar">حلويات شامية تنحضّر كل يوم.</span><span class="en">Syrian sweets, made fresh every day.</span></p>
+        </div>
+        <div class="menu-cols">
+          <div>
+            <h3><span class="ar">حلويات</span><span class="en">Sweets</span></h3>
+            <ul>
+              <li class="mi" data-mi><span class="nm"><span class="ar">بقلاوة</span><span class="en">Baklava</span></span><i class="lead-line"></i><span class="tg ltr">01</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">حلاوة الجبن</span><span class="en">Halawet el-jibn</span></span><i class="lead-line"></i><span class="tg ltr">02</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">بسبوسة</span><span class="en">Basbousa</span></span><i class="lead-line"></i><span class="tg ltr">03</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">سلطة فواكه بالقشطة</span><span class="en">Fruit salad with cream</span></span><i class="lead-line"></i><span class="tg ltr">04</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">بوظة شامية</span><span class="en">Levantine ice cream</span></span><i class="lead-line"></i><span class="tg season"><span class="ar">صيفًا</span><span class="en">summer</span></span></li>
+            </ul>
+          </div>
+          <div>
+            <h3><span class="ar">فطور ومشروبات</span><span class="en">Breakfast &amp; drinks</span></h3>
+            <ul>
+              <li class="mi" data-mi><span class="nm"><span class="ar">فطور شامي</span><span class="en">Syrian breakfast</span></span><i class="lead-line"></i><span class="tg ltr">06</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">مناقيش</span><span class="en">Manakeesh</span></span><i class="lead-line"></i><span class="tg ltr">07</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">قهوة تركية</span><span class="en">Turkish coffee</span></span><i class="lead-line"></i><span class="tg ltr">08</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">عصائر طازجة</span><span class="en">Fresh juices</span></span><i class="lead-line"></i><span class="tg ltr">09</span></li>
+              <li class="mi" data-mi><span class="nm"><span class="ar">سحلب</span><span class="en">Sahlab</span></span><i class="lead-line"></i><span class="tg season"><span class="ar">شتاءً</span><span class="en">winter</span></span></li>
+            </ul>
           </div>
         </div>
-        <div class="hero-arch">
-          <div class="arch-frame"><div class="arch"><img src="https://images.unsplash.com/photo-1774529233247-d3f34ed11994?w=900&q=75&auto=format&fit=crop" alt="" fetchpriority="high"></div></div>
-        </div>
-        <div class="hero-side b" data-hero>
-          <span class="label"><span class="ar">ساعات العمل</span><span class="en">Hours</span></span>
-          <strong><span class="ar">يوميًا حتى 2 فجرًا</span><span class="en">Daily, until 2 AM</span></strong>
-          <p class="muted"><span class="ar">سهرتكم علينا</span><span class="en">Late nights welcome</span></p>
-        </div>
-        <div class="ground" aria-hidden="true"></div>
       </div>
-    </div>
-  </div>
-
-  <section id="menu" class="sec-line">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display" data-reveal><span class="ar">الحلو أولًا</span><span class="en">Sweets first</span></h2>
-        <p data-reveal><span class="ar">حلويات شامية تُحضَّر كل يوم.</span><span class="en">Syrian sweets, made fresh every day.</span></p>
-      </div>
-      <div class="arches">
-        <figure data-arch><div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1676014959543-81df1079b423?w=800&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">بقلاوة</span><span class="en">Baklava</span></figcaption></figure>
-        <figure data-arch><div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=800&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">قهوة تركية</span><span class="en">Turkish coffee</span></figcaption></figure>
-        <figure data-arch><div class="arch"><img loading="lazy" src="https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=800&q=70&auto=format&fit=crop" alt=""></div><figcaption><span class="ar">حلويات شامية</span><span class="en">Syrian sweets</span></figcaption></figure>
+      <div class="plates" id="plates">
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <figure class="plate"><img loading="lazy" src="https://images.unsplash.com/photo-1676014959543-81df1079b423?w=1000&q=72&auto=format&fit=crop" alt=""><figcaption><b><span class="ar">بقلاوة</span><span class="en">Baklava</span></b><span>01 / 03</span></figcaption></figure>
+        <figure class="plate"><img loading="lazy" src="https://images.unsplash.com/photo-1598110750624-207050c4f28c?w=1000&q=72&auto=format&fit=crop" alt=""><figcaption><b><span class="ar">حلويات شامية</span><span class="en">Syrian sweets</span></b><span>02 / 03</span></figcaption></figure>
+        <figure class="plate"><img loading="lazy" src="https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=1000&q=72&auto=format&fit=crop" alt=""><figcaption><b><span class="ar">قهوة تركية</span><span class="en">Turkish coffee</span></b><span>03 / 03</span></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section id="room" class="sec-line">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="display" data-reveal><span class="ar">ركن من دمشق القديمة</span><span class="en">A corner of old Damascus</span></h2>
+  <section class="room" id="room">
+    <div class="wrap bento">
+      <div class="tile tile-photo" data-tile>
+        <img loading="lazy" src="https://images.unsplash.com/photo-1661685249316-a06e692e1cb2?w=1200&q=72&auto=format&fit=crop" alt="">
+        <p class="cap"><span class="ar">فنجان قهوة، وسهرة على راحتك.</span><span class="en">A cup of coffee, and an evening at your own pace.</span></p>
       </div>
-      <div class="split">
-        <div data-reveal>
-          <h3 class="label"><span class="ar">عن النوفرة</span><span class="en">About</span></h3>
-          <p><span class="ar">مقهى وحلويات شامية في قلب الرياض، بين النوافير والياسمين الشامي والطرب الأصيل.</span><span class="en">A Syrian cafe and sweets shop in the heart of Riyadh, with fountains, Syrian jasmine and classical Arabic music.</span></p>
-          <p class="muted"><span class="ar">حلويات شامية تُحضَّر كل يوم، وقهوة تركية، والسهر يمتد يوميًا حتى 2 فجرًا.</span><span class="en">Syrian sweets made fresh every day, Turkish coffee, and late nights: open daily until 2 AM.</span></p>
+      <div class="tile tile-head">
+        <p class="label" data-reveal><span class="ar">الأجواء</span><span class="en">The room</span></p>
+        <h2 class="h2" data-split><span class="ar">ماء، <em>ياسمين،</em> وطرب</span><span class="en">Water, <em>jasmine</em>, and old songs</span></h2>
+        <p data-reveal><span class="ar">ثلاثة أشياء تخلّي الجلسة شامية من أول دقيقة.</span><span class="en">Three things that make it feel like Damascus from the first minute.</span></p>
+      </div>
+      <div class="tile glow feat" data-tile>
+        <svg class="art" viewBox="0 0 96 96" aria-hidden="true">
+          <path class="jet" d="M48 70 C48 40 30 26 20 50"/><path class="jet" d="M48 70 C48 40 66 26 76 50"/><path class="jet b" d="M48 70 L48 22"/>
+          <ellipse class="ripple gold" cx="48" cy="78" rx="30" ry="6"/><ellipse class="ripple b" cx="48" cy="78" rx="30" ry="6"/>
+          <path d="M18 78 h60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <h3><span class="ar">النوافير</span><span class="en">Fountains</span></h3>
+        <p><span class="ar">«النوفرة» بلهجة أهل الشام تعني النافورة. وصوت الماء هنا يرافق جلستك.</span><span class="en">In Damascene Arabic, "nawfara" means fountain. Here, the sound of water keeps you company.</span></p>
+      </div>
+      <div class="tile glow feat" data-tile>
+        <svg class="art" viewBox="0 0 96 96" aria-hidden="true">
+          <g class="jas"><g fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M48 48 C40 34 42 22 48 18 C54 22 56 34 48 48z"/>
+            <path d="M48 48 C40 34 42 22 48 18 C54 22 56 34 48 48z" transform="rotate(72 48 48)"/>
+            <path d="M48 48 C40 34 42 22 48 18 C54 22 56 34 48 48z" transform="rotate(144 48 48)"/>
+            <path d="M48 48 C40 34 42 22 48 18 C54 22 56 34 48 48z" transform="rotate(216 48 48)"/>
+            <path d="M48 48 C40 34 42 22 48 18 C54 22 56 34 48 48z" transform="rotate(288 48 48)"/>
+          </g></g>
+          <circle class="breath" cx="48" cy="48" r="4" fill="#e3a53c"/>
+          <g class="jas2" opacity=".35"><circle cx="48" cy="48" r="40" fill="none" stroke="currentColor" stroke-dasharray="2 9"/></g>
+        </svg>
+        <h3><span class="ar">الياسمين الشامي</span><span class="en">Syrian jasmine</span></h3>
+        <p><span class="ar">الزهرة اللي تعرف فيها الشام، حاضرة في المكان.</span><span class="en">The flower Damascus is known for, right here in the room.</span></p>
+      </div>
+      <div class="tile glow tarab" data-tile>
+        <div>
+          <h3><span class="ar">الطرب الأصيل</span><span class="en">Classical Arabic music</span></h3>
+          <p><span class="ar">أغاني زمان خلفية السهرة، مع الحلا والقهوة.</span><span class="en">The old classics play under the evening, with sweets and coffee.</span></p>
         </div>
-        <div class="rule" aria-hidden="true"></div>
-        <div data-reveal>
-          <h3 class="label"><span class="ar">ما نقدّمه</span><span class="en">What we serve</span></h3>
-          <ul class="serve">
-            <li><span class="ar">بقلاوة</span><span class="en">Baklava</span></li>
-            <li><span class="ar">حلاوة الجبن</span><span class="en">Halawet el-jibn</span></li>
-            <li><span class="ar">بسبوسة</span><span class="en">Basbousa</span></li>
-            <li><span class="ar">سلطة فواكه بالقشطة</span><span class="en">Fruit salad with cream</span></li>
-            <li><span class="ar">فطور شامي</span><span class="en">Syrian breakfast</span></li>
-            <li><span class="ar">مناقيش</span><span class="en">Manakeesh</span></li>
-            <li><span class="ar">قهوة تركية</span><span class="en">Turkish coffee</span></li>
-            <li><span class="ar">عصائر طازجة</span><span class="en">Fresh juices</span></li>
-            <li><span><span class="ar">بوظة شامية</span><span class="en">Levantine ice cream</span></span><small><span class="ar">صيفًا</span><span class="en">summer</span></small></li>
-            <li><span><span class="ar">سحلب</span><span class="en">Sahlab</span></span><small><span class="ar">شتاءً</span><span class="en">winter</span></small></li>
-          </ul>
+        <div class="eq" id="eq" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Numbers">
+    <div class="wrap band-grid">
+      <div class="stat" data-reveal><div class="big"><span class="ltr" data-count="4.5" data-dec="1">4.5</span></div>
+        <svg class="stars" viewBox="0 0 120 24" aria-hidden="true"><g fill="rgba(243,231,211,.16)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g><g fill="#e3a53c" clip-path="url(#star-fill)"><use href="#star"/><use href="#star" x="24"/><use href="#star" x="48"/><use href="#star" x="72"/><use href="#star" x="96"/></g></svg>
+        <p><span class="ar">تقييم المقهى على قوقل</span><span class="en">Rating on Google</span></p></div>
+      <i class="vr" aria-hidden="true"></i>
+      <div class="stat" data-reveal><div class="big"><span class="ltr" data-count="3735">3,735</span></div><p><span class="ar">تقييم كتبه زوّار المقهى</span><span class="en">Google reviews from guests</span></p></div>
+      <i class="vr" aria-hidden="true"></i>
+      <div class="stat" data-reveal><div class="big"><em class="ar">٢ الفجر</em><em class="en">2 AM</em></div><p><span class="ar">مفتوح يوميًا حتى هالوقت</span><span class="en">Open daily until then</span></p></div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="visit-head">
+        <p class="label" data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></p>
+        <h2 class="h2" data-split><span class="ar">تعال <em>اسهر</em> عندنا</span><span class="en">Come spend the <em>evening</em></span></h2>
+      </div>
+      <div class="ticket" id="ticket" data-reveal>
+        <dl class="t-cell">
+          <dt><span class="ar">ساعات العمل</span><span class="en">Hours</span></dt>
+          <dd><span class="ar">يوميًا حتى ٢ الفجر</span><span class="en">Daily, until 2 AM</span></dd>
+          <small><span class="ar">مقهى النوفرة، الرياض</span><span class="en">Al-Nawfara Cafe, Riyadh</span></small>
+        </dl>
+        <dl class="t-cell">
+          <dt><span class="ar">الهاتف</span><span class="en">Phone</span></dt>
+          <dd><a class="ltr" href="tel:+966540383177">054 038 3177</a></dd>
+          <small><span class="ar">اتصال أو واتساب</span><span class="en">Call or WhatsApp</span></small>
+        </dl>
+        <div class="t-cell t-actions">
+          <a class="btn btn-fill magnetic" href="https://wa.me/966540383177" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+          <a class="btn btn-line magnetic" href="tel:+966540383177"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+          <a class="btn btn-line magnetic" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="visit" class="sec-line">
+  <section class="closing">
+    <div class="lampglow" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="sec-head"><h2 class="display" data-reveal><span class="ar">زورونا</span><span class="en">Visit us</span></h2></div>
-      <div class="panel" data-reveal>
-        <div class="cell">
-          <span class="label"><span class="ar">ساعات العمل</span><span class="en">Hours</span></span>
-          <strong><span class="ar">يوميًا حتى 2 فجرًا</span><span class="en">Daily, until 2 AM</span></strong>
-          <p class="muted"><span class="ar">سهرتكم علينا</span><span class="en">Late nights welcome</span></p>
-        </div>
-        <div class="cell">
-          <span class="label"><span class="ar">الهاتف</span><span class="en">Phone</span></span>
-          <strong><a class="ltr" href="tel:+966540383177">054 038 3177</a></strong>
-          <p class="muted"><span class="ar">مقهى النوفرة، الرياض</span><span class="en">Al-Nawfara Cafe, Riyadh</span></p>
-        </div>
-        <div class="cell cell-actions">
-          <a class="btn btn-fill" href="https://wa.me/966540383177" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-          <a class="btn" href="tel:+966540383177"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
-        </div>
+      <p class="giant" data-split><span class="ar">قهوة، حلا، <em>وسهرة.</em> نشوفك الليلة؟</span><span class="en">Coffee, sweets, and a long <em>evening.</em> See you tonight?</span></p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-fill magnetic" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Get directions</span></a>
+        <a class="btn btn-line magnetic" href="https://wa.me/966540383177" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">راسلنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
       </div>
     </div>
   </section>
@@ -338,73 +558,212 @@ html[lang="en"] .foot-brand { font-family: 'Fraunces', serif; font-weight: 600; 
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <p class="foot-brand"><span class="ar">مقهى النوفرة</span><span class="en">Al-Nawfara Cafe</span></p>
-      <p><span class="ar">حلويات وقهوة شامية في الرياض. تقييم <span class="ltr">4.5</span> من <span class="ltr">3,735</span> زائرًا على قوقل.</span><span class="en">Syrian sweets and coffee in Riyadh. Rated 4.5 by 3,735 guests on Google.</span></p>
+    <div class="foot-top">
+      <span class="foot-brand"><span class="ar">مقهى النوفرة</span><span class="en">Al-Nawfara Cafe</span></span>
+      <span><span class="ar">حلويات وقهوة شامية في الرياض. تقييم <span class="ltr">4.5</span> من <span class="ltr">3,735</span> زائرًا على قوقل.</span><span class="en">Syrian sweets and coffee in Riyadh. Rated 4.5 by 3,735 guests on Google.</span></span>
     </div>
-    <p class="foot-note"><span class="ar">نموذج تجريبي من «سدو ستوديو». الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio. Illustrative photos from Unsplash.</span></p>
+    <nav class="foot-links" aria-label="Contact">
+      <a href="https://wa.me/966540383177" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+      <a href="tel:+966540383177"><span class="ltr">054 038 3177</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><span class="ar">خرائط قوقل</span><span class="en">Google Maps</span></a>
+    </nav>
+    <p class="foot-note"><span class="ar">نموذج تجريبي من «سدو ستوديو»، وليس الموقع الرسمي للمقهى. الصور توضيحية من Unsplash.</span><span class="en">Preview concept by Sadu Studio, not the cafe's official website. Illustrative photos from Unsplash.</span></p>
   </div>
 </footer>
 
 <nav class="dock" aria-label="Contact">
-  <a class="btn btn-fill" href="https://wa.me/966540383177" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
-  <a class="btn" href="tel:+966540383177"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+  <a class="btn btn-fill" href="https://wa.me/966540383177" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+966540383177"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%82%D9%87%D9%89+%D8%A7%D9%84%D9%86%D9%88%D9%81%D8%B1%D8%A9+%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
+(() => {
   const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fmt = (n, dec = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const show = () => root.classList.remove('pre');
+  let seed = 23; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  /* ---------- language ---------- */
   function setLang(lang) {
-    root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.title = lang === 'ar' ? 'مقهى النوفرة | نموذج تجريبي' : 'Al-Nawfara Cafe | Preview';
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  document.getElementById('lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
-  const query = new URLSearchParams(location.search);
-  if (query.get('lang') === 'en') setLang('en');
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (window.gsap && window.ScrollTrigger && !calm) {
-    gsap.registerPlugin(ScrollTrigger);
-    const wide = matchMedia('(min-width: 821px)').matches;
+  /* ---------- tarab bars (static build) ---------- */
+  const eq = $('#eq');
+  for (let i = 0; i < 48; i++) { const b = document.createElement('i'); const env = .25 + .75 * Math.pow(Math.sin(i / 47 * Math.PI), .8); b.style.setProperty('--h', Math.min(1, env * (.45 + rnd() * .6)).toFixed(2)); b.style.setProperty('--d', (.9 + rnd() * 1.3).toFixed(2) + 's'); b.style.setProperty('--dl', (-rnd() * 2).toFixed(2) + 's'); if (i % 11 === 5) b.className = 'hot'; eq.append(b); }
 
-    // Hero entrance: one master timeline (freeze it with ?t=seconds)
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('[data-hero-title]', { yPercent: 110, duration: 1.1, ease: 'power4.out' }, 0.1)
-      .from('.ground', { scaleX: 0, duration: 1.4, ease: 'power2.inOut' }, 0.3)
-      .from('.arch-frame', { y: 48, autoAlpha: 0, duration: 1.2 }, 0.4)
-      .from('.hero-arch img', { scale: 1.2, duration: 2.2, ease: 'power2.out' }, 0.4)
-      .from('[data-hero]', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, 0.6)
-      .from('.dock', { yPercent: 120, duration: 0.8 }, 1.2);
-    document.querySelectorAll('[data-count]').forEach((el) => {
-      const end = parseFloat(el.dataset.count), decimals = +(el.dataset.decimals || 0);
-      const n = { v: 0 };
-      tl.to(n, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => {
-        el.textContent = n.v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-      } }, 0.7);
-    });
+  if (!window.gsap || !window.ScrollTrigger) { show(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
 
-    const t = query.get('t');
-    if (t !== null) { tl.pause(); tl.seek(parseFloat(t)); }
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (window.Lenis && !still) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const el = id === '#top' ? document.body : $(id); if (!el) return;
+    e.preventDefault(); if (lenis) lenis.scrollTo(el, { offset: -68 }); else el.scrollIntoView();
+  }));
 
-    // Arches rise in one by one; the photo inside drifts gently
-    gsap.utils.toArray('[data-arch]').forEach((el) => {
-      gsap.from(el, { y: 64, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
-      gsap.fromTo(el.querySelector('img'), { yPercent: -13 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+  /* ---------- split into masked words (never letters) ---------- */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, ar: split($('.ar', el)), en: split($('.en', el)) }));
 
-    // Copper rule draws itself
-    gsap.from('.rule', { [wide ? 'scaleY' : 'scaleX']: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.split', start: 'top 80%' } });
+  /* ---------- steam off the cup (canvas, alive; stirred by the pointer) ---------- */
+  (() => {
+    const c = $('#steam'), x = c.getContext('2d'), hero = $('#hero'), img = $('#heroImg');
+    let w = 0, h = 0, dpr = 1, on = true, ex = 0, ey = 0, ew = 30; const m = { x: -999, y: -999, vx: 0, vy: 0 };
+    // soft puff sprite, drawn once
+    const S = 128, puff = document.createElement('canvas'); puff.width = puff.height = S;
+    const pg = puff.getContext('2d'), g = pg.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    g.addColorStop(0, 'rgba(255,244,228,1)'); g.addColorStop(.4, 'rgba(255,240,220,.45)'); g.addColorStop(1, 'rgba(255,236,210,0)');
+    pg.fillStyle = g; pg.fillRect(0, 0, S, S);
+    const P = []; const MAX = fine ? 150 : 80; let acc = 0;
+    const emitter = () => {
+      const hb = hero.getBoundingClientRect(), fb = img.getBoundingClientRect();
+      const iw = img.naturalWidth || 2, ih = img.naturalHeight || 3, sc = Math.max(fb.width / iw, fb.height / ih);
+      const dw = iw * sc, dh = ih * sc, ox = (fb.width - dw) * .5, oy = (fb.height - dh) * .62;
+      ex = fb.left - hb.left + ox + dw * .725; ey = fb.top - hb.top + oy + dh * .68; ew = dw * .045;
+    };
+    const size = () => { const b = hero.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); w = b.width; h = b.height; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); emitter(); if (still) { P.length = 0; warm(); } };
+    const spawn = () => P.push({ x: ex + (rnd() - .5) * ew * 2, y: ey, vx: (rnd() - .5) * 6, vy: -(26 + rnd() * 30), r: 6 + rnd() * 6, life: 0, max: 3.2 + rnd() * 2.6, ph: rnd() * 6.28, a: .13 + rnd() * .1 });
+    const step = (dt, t) => {
+      acc += dt * (fine ? 24 : 14); while (acc > 1) { acc--; if (P.length < MAX) spawn(); }
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i]; p.life += dt; if (p.life > p.max) { P.splice(i, 1); continue; }
+        const k = p.life / p.max;
+        p.vx += Math.sin(t * 1.1 + p.ph + p.y * .012) * 22 * dt;
+        p.vx *= .985; p.y += p.vy * dt; p.x += p.vx * dt; p.r += (12 + 34 * k) * dt;
+        const d = Math.hypot(p.x - m.x, p.y - m.y);
+        if (d < 130) { const f = (1 - d / 130); p.vx += ((p.x - m.x) / (d || 1) * 120 + m.vx * .6) * f * dt * 4; p.y += m.vy * f * dt * 1.5; }
+      }
+    };
+    const draw = () => {
+      x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'screen';
+      P.forEach(p => { const k = p.life / p.max; x.globalAlpha = p.a * Math.min(1, k * 6) * Math.pow(1 - k, 1.3); x.drawImage(puff, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); });
+      x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    };
+    const warm = () => { for (let i = 0; i < 300; i++) step(1 / 50, i / 50); draw(); };
+    size(); addEventListener('resize', size); img.addEventListener('load', size);
+    if (fine) hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(), nx = e.clientX - b.left, ny = e.clientY - b.top; m.vx = nx - m.x; m.vy = ny - m.y; if (Math.abs(m.vx) > 200) m.vx = m.vy = 0; m.x = nx; m.y = ny; }, { passive: true });
+    hero.addEventListener('pointerleave', () => { m.x = m.y = -999; m.vx = m.vy = 0; });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(hero);
+    window.__steam = { size };
+    if (!still) { let last = 0; gsap.ticker.add((t, dms) => { const dt = Math.min(dms, 50) / 1000; if (on && !document.hidden) { emitter(); step(dt, t); draw(); m.vx *= .9; m.vy *= .9; } last = t; }); }
+  })();
 
-    // Scroll reveals
-    gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.from(el, { y: 32, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+  /* ---------- hero entrance: one master timeline ---------- */
+  const hero = heads[0];
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.from('#nav', { y: -20, autoAlpha: 0, duration: .8 }, 0)
+    .fromTo('#frame', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'expo.inOut' }, .1)
+    .from('#heroImg', { scale: 1.3, duration: 2.8, ease: 'power2.out' }, .1)
+    .from('.eyebrow', { y: 14, autoAlpha: 0, duration: .7 }, .3)
+    .from(hero.ar, { yPercent: 125, duration: 1.15, stagger: .08 }, .4)
+    .from(hero.en, { yPercent: 125, duration: 1.15, stagger: .06 }, .4)
+    .from('.halo', { autoAlpha: 0, scale: .5, duration: 2.2, ease: 'power2.out' }, .9)
+    .from('#steam', { autoAlpha: 0, duration: 2.4, ease: 'power1.inOut' }, 1.2)
+    .from('.hero-sub, .hero-text .hero-cta, .hero-meta .chip', { y: 22, autoAlpha: 0, duration: .9, stagger: .1, ease: 'power3.out' }, 1)
+    .from('#snap', { y: 80, rotation: 8, autoAlpha: 0, duration: 1.3, ease: 'back.out(1.4)' }, 1.4)
+    .from('.dock', { yPercent: 110, duration: .8, ease: 'power3.out' }, 1.3)
+    .from('#marquee', { x: 120, autoAlpha: 0, duration: 1.4, ease: 'power3.out' }, 1.3);
+  $$('[data-hcount]').forEach(el => { const end = parseFloat(el.dataset.hcount), dec = +el.dataset.dec || 0, o = { v: 0 }; tl.to(o, { v: end, duration: 1.8, ease: 'power2.out', onUpdate: () => el.textContent = fmt(o.v, dec) }, 1.2); });
+  if (frozen) { tl.seek(parseFloat(params.get('t')) || 0); show(); }
+  else if (reduce) { tl.progress(1); show(); }
+  else { tl.progress(0); show(); document.fonts.ready.then(() => tl.play()); }
+
+  /* ---------- always alive: breathing photo + marquee ---------- */
+  if (!still) {
+    gsap.fromTo('.frame .kb', { scale: 1 }, { scale: 1.07, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    gsap.to('#snap', { rotation: -2, y: -8, duration: 4.5, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    const track = $('#marquee'); track.innerHTML += track.innerHTML;
+    [...track.children].forEach((n, i) => { if (i >= track.children.length / 2) n.setAttribute('aria-hidden', 'true'); });
+    const mq = gsap.to(track, { xPercent: -50, duration: 48, repeat: -1, ease: 'none' });
+    ScrollTrigger.create({ trigger: '.marquee', start: 'top bottom', end: 'bottom top', onUpdate: s => { const v = Math.min(Math.abs(s.getVelocity()) / 700, 3); gsap.to(mq, { timeScale: (s.direction < 0 ? -1 : 1) * (1 + v), duration: .3, overwrite: true }); gsap.to(mq, { timeScale: s.direction < 0 ? -1 : 1, duration: 1.4, delay: .3 }); } });
+  }
+
+  /* ---------- scroll: header, hero parallax, drifting collage ---------- */
+  ScrollTrigger.create({ start: 30, onUpdate: s => $('#nav').classList.toggle('stuck', s.scroll() > 30) });
+  if (!still) {
+    gsap.fromTo('.frame .par', { yPercent: -4 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#snap', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    $$('.pic').forEach(p => {
+      const sp = parseFloat(p.dataset.speed) || 1;
+      gsap.fromTo(p, { y: sp * 60 }, { y: -sp * 60, ease: 'none', scrollTrigger: { trigger: '.collage', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo(p, { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: p, start: 'top 92%' } });
+      gsap.from($('img', p), { scale: 1.35, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 92%' } });
     });
   }
+
+  /* ---------- reveals ---------- */
+  const count = el => { const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, o = { v: 0 }; gsap.to(o, { v: end, duration: 1.9, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v, dec) }); };
+  if (!still) {
+    heads.slice(1).forEach(({ el, ar, en }) => [ar, en].forEach(words => gsap.from(words, { yPercent: 125, duration: 1.1, stagger: .07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } })));
+    gsap.set('[data-reveal]', { y: 26, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .09, ease: 'power3.out', onStart: () => els.forEach(e => $$('[data-count]', e).forEach(count)) }) });
+    gsap.set('[data-tile]', { y: 50, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-tile]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: 1.1, stagger: .1, ease: 'power3.out', clearProps: 'transform' }) });
+    gsap.from('.tile-photo img', { scale: 1.25, ease: 'none', scrollTrigger: { trigger: '.tile-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.band .stars g:last-child', { attr: {}, scaleX: 0, transformOrigin: '0 50%', duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: '.band', start: 'top 80%' } });
+  }
+
+  /* ---------- menu: pinned, items light one by one while the plates swap ---------- */
+  if (!still) {
+    const items = $$('[data-mi]'), plates = $$('.plate');
+    const build = st => {
+      const t = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: st });
+      t.fromTo('#meter', { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
+      items.forEach((it, i) => {
+        const at = .04 + i * .088;
+        t.fromTo(it, { opacity: .16 }, { opacity: 1, duration: .07 }, at)
+         .fromTo($('.lead-line', it), { scaleX: 0 }, { scaleX: 1, duration: .09 }, at)
+         .fromTo($('.nm', it), { x: root.dir === 'rtl' ? -14 : 14 }, { x: 0, duration: .09, ease: 'power2.out' }, at);
+      });
+      plates.slice(1).forEach((p, i) => {
+        const at = .3 + i * .33;
+        t.fromTo(p, { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: .16, ease: 'power2.inOut' }, at)
+         .fromTo($('img', p), { scale: 1.3 }, { scale: 1, duration: .3 }, at)
+         .to($('img', plates[i]), { scale: .92, duration: .2 }, at);
+      });
+      return t;
+    };
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 960px)', () => { build({ trigger: '#menuStage', start: 'top top', end: '+=1800', pin: true, scrub: .7, invalidateOnRefresh: true }); });
+    mm.add('(max-width: 959px)', () => { build({ trigger: '#menuStage', start: 'top 75%', end: 'bottom 80%', scrub: .7 }); });
+  }
+
+  /* ---------- cursor: magnetic buttons, spotlight, tilting photos ---------- */
+  if (fine && !reduce) {
+    $$('.magnetic').forEach(b => { const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); }); b.addEventListener('pointerleave', () => { qx(0); qy(0); }); });
+    $$('.pic, .plates').forEach(p => { gsap.set(p, { transformPerspective: 900 }); const rx = gsap.quickTo(p, 'rotationX', { duration: .8, ease: 'power3' }), ry = gsap.quickTo(p, 'rotationY', { duration: .8, ease: 'power3' }); p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 10); rx((.5 - (e.clientY - r.top) / r.height) * 8); }); p.addEventListener('pointerleave', () => { rx(0); ry(0); }); });
+  }
+  if (fine) {
+    $$('.tile.glow, .ticket').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+  }
+
+  addEventListener('load', () => { ScrollTrigger.refresh(); window.__steam && window.__steam.size(); });
   window.__ready = true;
+})();
 </script>
 </body>
 </html>
