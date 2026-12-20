@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>رونزا للزهور | RONZA FLOWERS (preview)</title>
+<script>
+  (function () {
+    var r = document.documentElement, q = new URLSearchParams(location.search);
+    if (q.get('lang') === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
+    r.classList.add('pre');
+    setTimeout(function () { r.classList.remove('pre'); }, 2500);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  BRIEF — RONZA FLOWERS, Al Yasmeen, Riyadh (concept preview)
+  Sells: Damask roses, bouquets, vase arrangements, flowers with balloons, gift wrapping. 4.8 on Google from 134 reviews. Open daily until 11:30 PM.
+  Scheme: night-garden green-black base #0b110e, fresh white ink #f2f0e9, ONE accent: Damask rose #e8506e.
+  Type: Readex Pro for everything; Aref Ruqaa (calligraphic) for one or two words per headline.
+  Alive without input: glowing pollen motes (canvas, pushed by the cursor), breathing triptych photos, word ticker, slow photo reel.
+  Scroll: pinned horizontal "collection" walk-through (desktop), masked photo reveals, word-by-word headline reveals.
+  Cursor: magnetic buttons, triptych depth-tilt, spotlight cards.
+*/
+:root {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 140px;
+  --section: var(--s9); --gutter: 20px; --max: 1280px;
+  --fs-hero: clamp(44px, 8vw, 128px);
+  --fs-h: clamp(34px, 5vw, 78px);
+  --fs-sub: clamp(18px, 1.5vw, 22px);
+  --fs-body: clamp(16px, 1.05vw, 18px);
+  --fs-small: 14px; --fs-label: 13px;
+  --bg: #0b110e; --panel: #111a15; --panel2: #16211b; --ink: #f2f0e9; --muted: rgba(242, 240, 233, .62); --line: rgba(242, 240, 233, .11);
+  --accent: #e8506e;
+  --r: 20px; --btn-h: 50px;
+  --lit: inset 0 1px 0 rgba(255, 255, 255, .07);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 80px -30px rgba(0, 0, 0, .8);
+  --ease: cubic-bezier(.16, 1, .3, 1); --dock-h: 0px;
+  --display: 'Aref Ruqaa', 'Readex Pro', serif;
+}
+@media (min-width: 768px) { :root { --section: var(--s10); --gutter: 48px; } }
+.pre body { visibility: hidden; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Readex Pro', system-ui, sans-serif; font-size: var(--fs-body); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; padding-bottom: var(--dock-h); }
+body::before { content: ''; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+em { font-style: normal; font-family: var(--display); color: var(--accent); font-weight: 400; }
+html[lang="ar"] em { font-size: 1.08em; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .08em; margin-block: -.08em; }
+.wi { display: inline-block; }
+.label { font-size: var(--fs-label); color: var(--muted); font-weight: 500; letter-spacing: .02em; display: inline-flex; align-items: center; gap: var(--s2); }
+html[lang="en"] .label { letter-spacing: .16em; text-transform: uppercase; }
+.label::before { content: ''; width: 18px; height: 1px; background: var(--accent); }
+.h2 { font-size: var(--fs-h); line-height: 1.12; margin: var(--s4) 0 0; font-weight: 600; letter-spacing: -.01em; }
+html[lang="en"] .h2, html[lang="en"] .h1 { letter-spacing: -.035em; line-height: 1.02; }
+section { position: relative; }
+
+.preview-bar { position: relative; z-index: 5; background: #050806; color: rgba(242, 240, 233, .8); font-size: var(--fs-label); line-height: 1.5; text-align: center; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--btn-h); padding: 0 var(--s5); border: 1px solid rgba(242, 240, 233, .28); background: transparent; color: var(--ink); font: inherit; font-size: var(--fs-body); font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-fill:hover { background: #f0627e; }
+.btn-line:hover { border-color: var(--ink); }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+html[dir="rtl"] .flip { transform: scaleX(-1); }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
+
+/* header */
+.top { position: sticky; top: 0; z-index: 20; transition: background .3s, box-shadow .3s; }
+.top.stuck { background: rgba(11, 17, 14, .78); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 68px; }
+.brand { display: inline-flex; align-items: baseline; gap: var(--s2); text-decoration: none; font-size: 22px; font-weight: 600; }
+.brand b { font-family: var(--display); color: var(--accent); font-weight: 700; font-size: 1.25em; line-height: 1; }
+html[lang="en"] .brand { letter-spacing: .18em; font-size: 16px; }
+.nav { display: flex; align-items: center; gap: var(--s5); }
+.nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.nav .btn { min-height: 40px; padding: 0 var(--s4); font-size: 14px; }
+@media (max-width: 760px) { .nav a { display: none; } }
+
+/* hero */
+.hero { padding: var(--s7) 0 var(--s8); text-align: center; overflow: hidden; isolation: isolate; }
+#motes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero .glow { position: absolute; z-index: -2; left: 50%; top: 62%; width: min(900px, 120vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(232, 80, 110, .22), rgba(232, 80, 110, .06) 55%, transparent); filter: blur(10px); }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--s3); padding: 6px var(--s4); border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-small); color: var(--muted); background: rgba(255, 255, 255, .025); box-shadow: var(--lit); }
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(232, 80, 110, .6); animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(232, 80, 110, .55); } 80%, 100% { box-shadow: 0 0 0 10px rgba(232, 80, 110, 0); } }
+.h1 { font-size: var(--fs-hero); line-height: 1.15; font-weight: 600; margin: var(--s5) auto 0; max-width: 14ch; }
+html[lang="en"] .h1 { max-width: 13ch; }
+.hero-sub { color: var(--muted); font-size: var(--fs-sub); max-width: 40ch; margin: var(--s5) auto 0; line-height: 1.6; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: center; margin-top: var(--s6); }
+.trip { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: clamp(10px, 2vw, 28px); align-items: end; max-width: 1040px; margin: var(--s8) auto 0; perspective: 1200px; }
+.trip figure { margin: 0; position: relative; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--panel); }
+.trip figure:nth-child(1) { aspect-ratio: 3 / 4; translate: 0 -12%; }
+.trip figure:nth-child(2) { aspect-ratio: 4 / 5; }
+.trip figure:nth-child(3) { aspect-ratio: 3 / 4; translate: 0 -24%; }
+.trip .in { width: 100%; height: 100%; }
+.trip img { scale: 1.08; }
+.trip figcaption { position: absolute; inset-inline-start: var(--s3); bottom: var(--s3); font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(11, 17, 14, .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+@media (max-width: 600px) { .trip figcaption { display: none; } .trip { margin-top: var(--s7); } }
+.rating { display: inline-flex; align-items: center; gap: var(--s3); margin-top: var(--s5); font-size: var(--fs-small); color: var(--muted); }
+.stars { display: inline-flex; gap: 2px; color: var(--accent); }
+.stars svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* ticker */
+.ticker { border-block: 1px solid var(--line); padding: var(--s4) 0; overflow: hidden; white-space: nowrap; background: linear-gradient(var(--panel), var(--bg)); }
+.ticker-track { display: inline-flex; gap: var(--s6); align-items: center; font-size: clamp(20px, 2.4vw, 32px); font-weight: 300; padding-inline-end: var(--s6); }
+.ticker-track i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+.ticker-track span.f { font-family: var(--display); }
+
+/* collection (pinned horizontal on desktop) */
+.collection { padding: var(--section) 0; }
+.col-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5); }
+.col-head p { color: var(--muted); max-width: 34ch; margin: 0; }
+.track { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s5); margin-top: var(--s7); }
+.panel { position: relative; border-radius: calc(var(--r) + 6px); overflow: hidden; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.panel .ph { aspect-ratio: 4 / 5; overflow: hidden; position: relative; }
+.panel .ph img { transition: scale 1.2s var(--ease); }
+.panel:hover .ph img { scale: 1.06; }
+.panel .num { position: absolute; top: var(--s4); inset-inline-start: var(--s4); font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(11, 17, 14, .65); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.panel .txt { padding: var(--s5); }
+.panel h3 { margin: 0; font-size: 24px; font-weight: 600; }
+.panel p { margin: var(--s2) 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.collection.hz { padding-bottom: var(--s8); }
+.collection.hz .pin { height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.collection.hz .track { display: flex; gap: var(--s5); width: max-content; padding-inline: var(--gutter); margin-top: var(--s6); }
+.collection.hz .panel { width: clamp(300px, 26vw, 380px); flex: none; }
+.collection.hz .panel .ph { aspect-ratio: auto; height: min(44vh, 440px); }
+.collection.hz .panel:nth-child(even) { translate: 0 28px; }
+.progress { height: 2px; background: var(--line); margin-top: var(--s6); border-radius: 2px; overflow: hidden; display: none; }
+.collection.hz .progress { display: block; }
+.progress i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: right; scale: 0 1; }
+html[dir="ltr"] .progress i { transform-origin: left; }
+
+/* reviews bento */
+.reviews { padding: var(--section) 0; background: radial-gradient(80% 60% at 50% 0%, var(--panel2), transparent 70%); border-top: 1px solid var(--line); }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(170px, auto); gap: var(--s4); margin-top: var(--s7); }
+.card { position: relative; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: var(--s5); overflow: hidden; isolation: isolate; }
+.card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), rgba(232, 80, 110, .16), transparent 60%); transition: opacity .3s; }
+.card h3 { margin: 0; font-size: 21px; font-weight: 600; }
+.card p { margin: var(--s2) 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.card.big { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; }
+.score { font-size: clamp(88px, 12vw, 170px); line-height: .9; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.score small { font-size: .3em; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+.card.photo { padding: 0; grid-column: span 2; min-height: 220px; }
+.card.photo img { position: absolute; inset: 0; z-index: -2; }
+.card.photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(11, 17, 14, .92), rgba(11, 17, 14, .1) 65%); }
+.card.photo .txt { position: absolute; bottom: 0; inset-inline: 0; padding: var(--s5); }
+.card .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; border: 1px solid var(--line); margin-bottom: var(--s4); color: var(--accent); box-shadow: var(--lit); }
+.fine-print { margin-top: var(--s5); font-size: var(--fs-small); color: var(--muted); }
+@media (max-width: 900px) { .bento { grid-template-columns: 1fr 1fr; } .card.big, .card.photo { grid-column: span 2; } .card.big { grid-row: auto; gap: var(--s6); } }
+
+/* reel */
+.reel { padding: var(--s8) 0; overflow: hidden; }
+.reel-track { display: flex; gap: var(--s4); width: max-content; }
+.reel figure { margin: 0; width: clamp(200px, 22vw, 300px); aspect-ratio: 3 / 4; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); flex: none; }
+.reel figure:nth-child(odd) { aspect-ratio: 1; align-self: center; }
+
+/* visit */
+.visit { padding: var(--section) 0; border-top: 1px solid var(--line); }
+.visit-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s7); align-items: center; }
+.clockface { position: relative; border-radius: calc(var(--r) + 10px); padding: var(--s7) var(--s6); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; isolation: isolate; }
+.clockface img { position: absolute; inset: 0; z-index: -2; opacity: .28; }
+.clockface::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, rgba(11, 17, 14, .9), rgba(11, 17, 14, .4)); }
+.until { font-size: var(--fs-sub); color: var(--muted); }
+.big-time { direction: ltr; font-size: clamp(84px, 13vw, 190px); line-height: .9; font-weight: 600; letter-spacing: -.05em; margin: var(--s3) 0; display: flex; align-items: baseline; gap: .12em; }
+html[dir="rtl"] .big-time { justify-content: flex-end; }
+.big-time span { font-size: .26em; font-weight: 400; letter-spacing: 0; color: var(--accent); }
+.big-time .colon { animation: blink 1.6s steps(1) infinite; font-size: 1em; color: var(--ink); }
+@keyframes blink { 50% { opacity: .25; } }
+.facts { list-style: none; margin: var(--s6) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s4) 0; border-bottom: 1px solid var(--line); }
+.facts li span:first-child { color: var(--muted); }
+.facts a { text-decoration: none; direction: ltr; unicode-bidi: isolate; }
+.visit-cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+@media (max-width: 900px) { .visit-grid { grid-template-columns: 1fr; } }
+
+/* closing */
+.closing { padding: var(--section) 0; text-align: center; overflow: hidden; }
+.giant { font-size: clamp(42px, 8.5vw, 140px); line-height: 1.12; font-weight: 600; margin: 0 auto; max-width: 16ch; }
+html[lang="en"] .giant { letter-spacing: -.04em; line-height: 1.02; }
+.closing .hero-cta { margin-top: var(--s7); }
+
+footer { border-top: 1px solid var(--line); padding: var(--s7) 0; font-size: var(--fs-small); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); }
+footer p { margin: 0; }
+
+/* phone action dock */
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(70px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 40; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--s2); padding: 10px var(--s3) calc(10px + env(safe-area-inset-bottom)); background: rgba(11, 17, 14, .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .dock .btn { padding: 0 var(--s2); font-size: var(--fs-small); gap: var(--s1); }
+  .dock svg.i { width: 18px; height: 18px; }
+  .hero-cta .btn { flex: 1 1 140px; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+    <symbol id="i-rose" viewBox="0 0 24 24"><path d="M12 13c-3 0-5-2-5-5 2 0 3 .5 3.5 1.2C11 7 12 5.5 14 5c.5 2-.2 3.5-1 4.5 1-.6 2.5-.8 4-.5 0 2.5-2 4-5 4z"/><path d="M12 13v8M12 17c-1.5-1.5-3.5-1.5-4.5-1 .8 1.5 2.5 2 4.5 1z"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 24 24"><path d="M9 3h6M10 3v3c-3 2-4 4-4 7 0 4 2.5 8 6 8s6-4 6-8c0-3-1-5-4-7V3"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><path d="M12 3c3.3 0 6 2.7 6 6.3 0 3.8-3 6.7-6 6.7s-6-2.9-6-6.7C6 5.7 8.7 3 12 3z"/><path d="M11 16h2l-1 1.5zM12 17.5c0 1.5 1.5 2 0 3.5"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.3l-6.1 3.3 1.2-6.8-5-4.8 6.9-.9z"/></symbol>
+  </defs>
+</svg>
+
+<div class="preview-bar">
+  <span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية.</span>
+  <span class="en">A preview concept by Sadu Studio, not the official website. Photos are illustrative.</span>
+</div>
+
+<header class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ar"><b>رونزا</b> للزهور</span><span class="en">RONZA <b>Flowers</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#collection"><span class="ar">الورد</span><span class="en">Flowers</span></a>
+      <a href="#reviews"><span class="ar">التقييمات</span><span class="en">Reviews</span></a>
+      <a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a>
+      <button class="btn btn-line" type="button" id="lang"><span class="ar">English</span><span class="en">العربية</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="RONZA FLOWERS">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="motes" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span><span class="ar">محل ورد في حي الياسمين، الرياض</span><span class="en">Flower shop in Al Yasmeen, Riyadh</span></p>
+      <h1 class="h1" data-split><span class="ar">جوري يقول اللي <em>بخاطرك</em></span><span class="en">Damask roses that say it <em>for you</em></span></h1>
+      <p class="hero-sub" data-hero><span class="ar">باقات، مزهريات، وورد مع بالونات. مفتوحين كل يوم لين <bdi dir="ltr">١١:٣٠</bdi> الليل.</span><span class="en">Bouquets, vase arrangements and flowers with balloons. Open every day until 11:30 PM.</span></p>
+      <div class="hero-cta" data-hero>
+        <a class="btn btn-fill magnetic" href="https://wa.me/966558490270" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">اطلب على واتساب</span><span class="en">Order on WhatsApp</span></a>
+        <a class="btn btn-line magnetic" href="https://www.google.com/maps/search/?api=1&query=RONZA+FLOWERS+%D8%B1%D9%88%D9%86%D8%B2%D8%A7+%D9%84%D9%84%D8%B2%D9%87%D9%88%D8%B1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+      </div>
+      <div class="rating" data-hero><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="ar">٤٫٨ على Google من ١٣٤ تقييم</span><span class="en">4.8 on Google from 134 reviews</span></div>
+      <div class="trip" id="trip">
+        <figure data-depth="-14"><div class="in"><img src="https://images.pexels.com/photos/17239994/pexels-photo-17239994.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Pink Damask-style roses with rain drops" width="600" height="800"></div><figcaption><span class="ar">جوري</span><span class="en">Damask roses</span></figcaption></figure>
+        <figure data-depth="10"><div class="in"><img src="https://images.pexels.com/photos/12366357/pexels-photo-12366357.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Red rose bouquet with dew drops" width="800" height="1000"></div><figcaption><span class="ar">باقات</span><span class="en">Bouquets</span></figcaption></figure>
+        <figure data-depth="-8"><div class="in"><img src="https://images.pexels.com/photos/19795605/pexels-photo-19795605.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&fit=crop" alt="Red flowers in a glass vase" width="600" height="800"></div><figcaption><span class="ar">مزهريات</span><span class="en">Vases</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker">
+      <span class="ar">ورد جوري</span><span class="en">Damask roses</span><i></i>
+      <span class="ar f">باقات</span><span class="en f">Bouquets</span><i></i>
+      <span class="ar">مزهريات</span><span class="en">Vase arrangements</span><i></i>
+      <span class="ar f">ورد وبالونات</span><span class="en f">Flowers &amp; balloons</span><i></i>
+      <span class="ar">تغليف هدايا</span><span class="en">Gift wrapping</span><i></i>
+      <span class="ar f">لين <bdi dir="ltr">١١:٣٠</bdi> الليل</span><span class="en f">Until 11:30 PM</span><i></i>
+    </div>
+  </div>
+
+  <section class="collection" id="collection">
+    <div class="pin" id="pin">
+      <div class="wrap col-head">
+        <div>
+          <p class="label"><span class="ar">وش عندنا</span><span class="en">What we make</span></p>
+          <h2 class="h2" data-split><span class="ar">خمس طرق <em>تهدي</em> فيها ورد</span><span class="en">Five ways to <em>give</em> flowers</span></h2>
+        </div>
+        <p data-reveal><span class="ar">من وردة جوري وحدة لين تنسيق كامل في مزهرية. كلمنا على واتساب وقول وش المناسبة.</span><span class="en">From a single Damask rose to a full vase arrangement. Message us on WhatsApp and tell us the occasion.</span></p>
+      </div>
+      <div class="track" id="track">
+        <article class="panel" data-card><div class="ph"><img src="https://images.pexels.com/photos/31432744/pexels-photo-31432744.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Pink roses close up" loading="lazy" width="700" height="800"><span class="num">01</span></div><div class="txt"><h3><span class="ar">الورد الجوري</span><span class="en">Damask roses</span></h3><p><span class="ar">لونه وريحته يتكرر ذكرهم في تقييمات زبايننا.</span><span class="en">Its colour and scent come up again and again in our reviews.</span></p></div></article>
+        <article class="panel" data-card><div class="ph"><img src="https://images.pexels.com/photos/13306125/pexels-photo-13306125.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Red rose bouquet with greenery" loading="lazy" width="700" height="800"><span class="num">02</span></div><div class="txt"><h3><span class="ar">باقات</span><span class="en">Bouquets</span></h3><p><span class="ar">ملفوفة ومرتبة، جاهزة تنقدّم هدية.</span><span class="en">Wrapped and arranged, ready to hand over as a gift.</span></p></div></article>
+        <article class="panel" data-card><div class="ph"><img src="https://images.pexels.com/photos/17329723/pexels-photo-17329723.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Roses in a vase by a window" loading="lazy" width="700" height="800"><span class="num">03</span></div><div class="txt"><h3><span class="ar">تنسيقات مزهريات</span><span class="en">Vase arrangements</span></h3><p><span class="ar">تحطها على الطاولة وتزيّن فيها المكان.</span><span class="en">Set it on a table and the room changes.</span></p></div></article>
+        <article class="panel" data-card><div class="ph"><img src="https://images.pexels.com/photos/1682473/pexels-photo-1682473.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Pink roses arrangement with balloons" loading="lazy" width="700" height="800"><span class="num">04</span></div><div class="txt"><h3><span class="ar">ورد مع بالونات</span><span class="en">Flowers with balloons</span></h3><p><span class="ar">للتخرج والمواليد وأعياد الميلاد: الباقة والبالونات سوا.</span><span class="en">Graduations, new babies, birthdays: the bouquet and the balloons together.</span></p></div></article>
+        <article class="panel" data-card><div class="ph"><img src="https://images.pexels.com/photos/6913116/pexels-photo-6913116.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Florist tying a ribbon on a red rose" loading="lazy" width="700" height="800"><span class="num">05</span></div><div class="txt"><h3><span class="ar">تغليف الهدايا</span><span class="en">Gift wrapping</span></h3><p><span class="ar">لفّة أنيقة وشريطة، عشان الهدية تنقدّم بأحلى شكل.</span><span class="en">Neat paper and a ribbon, so the gift looks its best.</span></p></div></article>
+      </div>
+      <div class="wrap"><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="wrap">
+      <p class="label"><span class="ar">من تقييمات Google</span><span class="en">From Google reviews</span></p>
+      <h2 class="h2" data-split><span class="ar">اللي <em>يتكرر</em> في كلام زبايننا</span><span class="en">What our customers <em>keep</em> mentioning</span></h2>
+      <div class="bento">
+        <div class="card big" data-card>
+          <div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <div>
+            <div class="score"><span data-count="4.8" data-dec="1">4.8</span><small> / 5</small></div>
+            <p><span class="ar">تقييم رونزا على Google من <b data-count="134">134</b> تقييم.</span><span class="en">RONZA's Google rating, from <b data-count="134">134</b> reviews.</span></p>
+          </div>
+        </div>
+        <div class="card" data-card><div class="ic"><svg class="i"><use href="#i-rose"/></svg></div><h3><span class="ar">الورد الجوري</span><span class="en">Damask roses</span></h3><p><span class="ar">أكثر اسم يمر في التقييمات.</span><span class="en">The name that keeps coming up.</span></p></div>
+        <div class="card" data-card><div class="ic"><svg class="i"><use href="#i-vase"/></svg></div><h3><span class="ar">المزهريات</span><span class="en">Flower vases</span></h3><p><span class="ar">تنسيقات تعيش على الطاولة.</span><span class="en">Arrangements made for the table.</span></p></div>
+        <div class="card" data-card><div class="ic"><svg class="i"><use href="#i-ball"/></svg></div><h3><span class="ar">باقات مع بالونات</span><span class="en">Bouquets with balloons</span></h3><p><span class="ar">للمناسبات اللي تبيها تفرح.</span><span class="en">For the days that should feel loud.</span></p></div>
+        <div class="card" data-card><div class="ic"><svg class="i"><use href="#i-smile"/></svg></div><h3><span class="ar">استقبال لطيف</span><span class="en">A friendly welcome</span></h3><p><span class="ar">تدخل المحل وتحس إنك ضيف.</span><span class="en">You walk in and feel like a guest.</span></p></div>
+        <div class="card photo" data-card><img src="https://images.pexels.com/photos/11196806/pexels-photo-11196806.jpeg?auto=compress&cs=tinysrgb&w=1000&h=600&fit=crop" alt="Red rose bouquet wrapped in paper" loading="lazy" width="1000" height="600"><div class="txt"><h3><span class="ar">الهدية تبان من أول نظرة</span><span class="en">A gift you can read at a glance</span></h3></div></div>
+      </div>
+      <p class="fine-print"><span class="ar">ملخص لمواضيع تتكرر في التقييمات، وليس اقتباسًا من زبون.</span><span class="en">A summary of recurring review themes, not a quote from any customer.</span></p>
+    </div>
+  </section>
+
+  <section class="reel" aria-label="Photos">
+    <div class="reel-track" id="reel">
+      <figure><img src="https://images.pexels.com/photos/2858115/pexels-photo-2858115.jpeg?auto=compress&cs=tinysrgb&w=500&h=600&fit=crop" alt="Two red roses" loading="lazy"></figure>
+      <figure><img src="https://images.pexels.com/photos/5410130/pexels-photo-5410130.jpeg?auto=compress&cs=tinysrgb&w=500&h=660&fit=crop" alt="Hands arranging a bouquet" loading="lazy"></figure>
+      <figure><img src="https://images.pexels.com/photos/6434312/pexels-photo-6434312.jpeg?auto=compress&cs=tinysrgb&w=500&h=600&fit=crop" alt="Roses close up" loading="lazy"></figure>
+      <figure><img src="https://images.pexels.com/photos/22604232/pexels-photo-22604232.jpeg?auto=compress&cs=tinysrgb&w=500&h=660&fit=crop" alt="Red roses with baby's breath" loading="lazy"></figure>
+      <figure><img src="https://images.pexels.com/photos/30167688/pexels-photo-30167688.jpeg?auto=compress&cs=tinysrgb&w=500&h=600&fit=crop" alt="Roses at night" loading="lazy"></figure>
+      <figure><img src="https://images.pexels.com/photos/20502950/pexels-photo-20502950.jpeg?auto=compress&cs=tinysrgb&w=500&h=660&fit=crop" alt="Flowers close up" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="clockface" data-reveal>
+        <img src="https://images.pexels.com/photos/30167688/pexels-photo-30167688.jpeg?auto=compress&cs=tinysrgb&w=1000&h=800&fit=crop" alt="" loading="lazy">
+        <p class="until"><span class="ar">مفتوحين كل يوم لين</span><span class="en">Open every day until</span></p>
+        <p class="big-time">11<span class="colon">:</span>30<span>PM</span></p>
+        <p class="until"><span class="ar">يعني تلحق على ورد حتى بعد العشا.</span><span class="en">Late enough for an after-dinner bouquet.</span></p>
+      </div>
+      <div>
+        <p class="label"><span class="ar">زورونا</span><span class="en">Visit</span></p>
+        <h2 class="h2" data-split><span class="ar">في حي <em>الياسمين</em>، الرياض</span><span class="en">In <em>Al Yasmeen,</em> Riyadh</span></h2>
+        <ul class="facts" data-reveal>
+          <li><span class="ar">المنطقة</span><span class="en">Area</span><span><span class="ar">حي الياسمين، الرياض</span><span class="en">Al Yasmeen, Riyadh</span></span></li>
+          <li><span class="ar">الدوام</span><span class="en">Hours</span><span><span class="ar">يوميًا لين <bdi dir="ltr">١١:٣٠</bdi> مساءً</span><span class="en">Daily until 11:30 PM</span></span></li>
+          <li><span class="ar">جوال وواتساب</span><span class="en">Phone &amp; WhatsApp</span><a href="tel:+966558490270">055 849 0270</a></li>
+        </ul>
+        <div class="visit-cta" data-reveal>
+          <a class="btn btn-fill magnetic" href="https://wa.me/966558490270" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+          <a class="btn btn-line magnetic" href="tel:+966558490270"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+          <a class="btn btn-line magnetic" href="https://www.google.com/maps/search/?api=1&query=RONZA+FLOWERS+%D8%B1%D9%88%D9%86%D8%B2%D8%A7+%D9%84%D9%84%D8%B2%D9%87%D9%88%D8%B1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <p class="giant" data-split><span class="ar">وردة وحدة <em>تكفي</em> أحيانًا.</span><span class="en">Sometimes one rose <em>is enough.</em></span></p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-fill magnetic" href="https://wa.me/966558490270" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">كلمنا على واتساب</span><span class="en">Message us on WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="ar">رونزا للزهور · حي الياسمين، الرياض</span><span class="en">RONZA FLOWERS · Al Yasmeen, Riyadh</span></p>
+    <p><span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية من Pexels.</span><span class="en">Preview concept by Sadu Studio, not the official website. Photos are illustrative, from Pexels.</span></p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Contact">
+  <a class="btn btn-fill" href="https://wa.me/966558490270" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+966558490270"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=RONZA+FLOWERS+%D8%B1%D9%88%D9%86%D8%B2%D8%A7+%D9%84%D9%84%D8%B2%D9%87%D9%88%D8%B1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const fmt = (n, dec = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const show = () => root.classList.remove('pre');
+
+  /* ---------- language ---------- */
+  function setLang(lang) {
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'رونزا للزهور | نموذج تجريبي' : 'RONZA FLOWERS | Preview';
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
+
+  if (!window.gsap || !window.ScrollTrigger) { show(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (window.Lenis && !still) {
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const el = id === '#top' ? document.body : $(id); if (!el) return;
+    e.preventDefault(); if (lenis) lenis.scrollTo(el, { offset: -70 }); else el.scrollIntoView();
+  }));
+
+  /* ---------- split into masked words (never letters) ---------- */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, ar: split($('.ar', el)), en: split($('.en', el)) }));
+
+  /* ---------- pollen motes (canvas, alive; pushed by the pointer) ---------- */
+  (() => {
+    const c = $('#motes'), x = c.getContext('2d'), hero = $('.hero');
+    let w = 0, h = 0, dpr = 1, on = true; const m = { x: -999, y: -999 };
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const N = fine ? 70 : 30;
+    const P = Array.from({ length: N }, (_, i) => ({ x: rnd(), y: rnd(), r: .6 + rnd() * 2.2, vy: 6 + rnd() * 14, ph: rnd() * 6.28, a: .15 + rnd() * .5, rose: i % 7 === 0, dx: 0, dy: 0 }));
+    const size = () => { const b = hero.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); w = b.width; h = b.height; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const draw = dt => {
+      x.clearRect(0, 0, w, h);
+      P.forEach(p => {
+        if (dt) {
+          p.y -= p.vy * dt / h; p.ph += dt; p.x += Math.sin(p.ph) * 6 * dt / w;
+          const px = p.x * w + p.dx, py = p.y * h + p.dy, d = Math.hypot(px - m.x, py - m.y);
+          if (d < 140) { const f = (1 - d / 140) * 220 * dt; p.dx += (px - m.x) / (d || 1) * f; p.dy += (py - m.y) / (d || 1) * f; }
+          p.dx *= .97; p.dy *= .97;
+          if (p.y < -.03) { p.y = 1.03; p.x = rnd(); p.dx = p.dy = 0; }
+        }
+        const tw = .6 + .4 * Math.sin(p.ph * 2.3);
+        x.beginPath(); x.arc(p.x * w + p.dx, p.y * h + p.dy, p.r, 0, 6.283);
+        x.fillStyle = p.rose ? `rgba(232,80,110,${p.a * tw})` : `rgba(236,244,226,${p.a * tw * .8})`;
+        x.shadowColor = p.rose ? 'rgba(232,80,110,.8)' : 'rgba(236,244,226,.6)'; x.shadowBlur = 8; x.fill();
+      });
+    };
+    size(); addEventListener('resize', size);
+    if (fine) hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); m.x = e.clientX - b.left; m.y = e.clientY - b.top; }, { passive: true });
+    hero.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(hero);
+    if (still) draw(0); else gsap.ticker.add((t, dms) => { if (on && !document.hidden) draw(Math.min(dms, 50) / 1000); });
+  })();
+
+  /* ---------- hero entrance: one master timeline ---------- */
+  const hero = heads[0];
+  const figs = $$('#trip figure');
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.from('#nav', { y: -20, autoAlpha: 0, duration: .8 }, 0)
+    .from('.eyebrow', { y: 14, autoAlpha: 0, duration: .7 }, .1)
+    .from(hero.ar, { yPercent: 120, duration: 1.15, stagger: .09 }, .2)
+    .from(hero.en, { yPercent: 120, duration: 1.15, stagger: .07 }, .2)
+    .from('[data-hero]', { y: 22, autoAlpha: 0, duration: .9, stagger: .1, ease: 'power3.out' }, .7)
+    .from('.glow', { autoAlpha: 0, scale: .5, duration: 2.2, ease: 'power2.out' }, .4)
+    .from('#motes', { autoAlpha: 0, duration: 2, ease: 'power1.out' }, .5)
+    .fromTo(figs, { clipPath: 'inset(100% 0% 0% 0% round 20px)', y: 60 }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', y: 0, duration: 1.5, stagger: .14, ease: 'expo.out' }, .9)
+    .from('#trip img', { scale: 1.4, duration: 2.4, stagger: .14, ease: 'power2.out' }, .9)
+    .from('.dock', { yPercent: 110, duration: .8, ease: 'power3.out' }, 1.2)
+    .from('.ticker', { autoAlpha: 0, duration: 1 }, 1.4);
+  if (frozen) { tl.seek(parseFloat(params.get('t')) || 0); show(); }
+  else if (reduce) { tl.progress(1); show(); }
+  else { tl.progress(0); show(); document.fonts.ready.then(() => tl.play()); }
+
+  /* ---------- always alive: breathing photos, ticker, reel ---------- */
+  const loops = [];
+  const loop = (el, dur) => { el.innerHTML += el.innerHTML; [...el.children].slice(el.children.length / 2).forEach(n => n.setAttribute('aria-hidden', 'true'));
+    const o = { el, dur, tw: null, make() { if (this.tw) this.tw.kill(); gsap.set(el, { xPercent: 0 }); this.tw = gsap.to(el, { xPercent: root.dir === 'rtl' ? 50 : -50, duration: dur, repeat: -1, ease: 'none' }); return this.tw; } };
+    o.make(); loops.push(o); return o; };
+  if (!still) {
+    $$('#trip .in').forEach((f, i) => gsap.to(f, { y: i % 2 ? 10 : -10, rotation: i === 1 ? 0 : (i ? 1.2 : -1.2), duration: 3.4 + i * .6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: i * .4 }));
+    loop($('#ticker'), 32); const reelL = loop($('#reel'), 70);
+    $('#lang').addEventListener('click', () => loops.forEach(o => o.make()));
+    ScrollTrigger.create({ trigger: '.reel', start: 'top bottom', end: 'bottom top', onUpdate: s => { const v = Math.min(Math.abs(s.getVelocity()) / 700, 3); gsap.to(reelL.tw, { timeScale: 1 + v, duration: .3, overwrite: true }); gsap.to(reelL.tw, { timeScale: 1, duration: 1.2, delay: .3 }); } });
+    if (fine) { const r = $('#reel'); r.addEventListener('pointerenter', () => gsap.to(reelL.tw, { timeScale: .2, duration: .6 })); r.addEventListener('pointerleave', () => gsap.to(reelL.tw, { timeScale: 1, duration: .6 })); }
+  }
+
+  /* ---------- scroll: header, parallax ---------- */
+  ScrollTrigger.create({ start: 30, onUpdate: s => $('#nav').classList.toggle('stuck', s.scroll() > 30) });
+  if (!still) {
+    gsap.to('#trip', { y: -50, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.clockface img', { yPercent: -6, scale: 1.15 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.visit', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---------- reveals ---------- */
+  const count = el => { const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, o = { v: 0 }; gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => el.textContent = fmt(o.v, dec) }); };
+  if (!still) {
+    heads.slice(1).forEach(({ el, ar, en }) => [ar, en].forEach(words => gsap.from(words, { yPercent: 120, duration: 1.1, stagger: .07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } })));
+    gsap.set('[data-reveal]', { y: 26, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .09, ease: 'power3.out' }) });
+    gsap.set('.reviews [data-card]', { y: 50, autoAlpha: 0 });
+    ScrollTrigger.batch('.reviews [data-card]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: 1.1, stagger: .1, ease: 'power3.out', clearProps: 'transform', onStart: () => els.forEach(e => $$('[data-count]', e).forEach(count)) }) });
+  }
+
+  /* ---------- collection: pinned horizontal walk (desktop), masked reveals (phone) ---------- */
+  if (!still) {
+    const sec = $('#collection'), track = $('#track');
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      sec.classList.add('hz');
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      const t = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .8, invalidateOnRefresh: true } });
+      t.fromTo(track, { x: 0 }, { x: () => (root.dir === 'rtl' ? 1 : -1) * dist(), duration: 1 }, 0)
+       .fromTo('#prog', { scale: '0 1' }, { scale: '1 1', duration: 1 }, 0)
+       .fromTo('#track .ph img', { xPercent: 0 }, { xPercent: () => (root.dir === 'rtl' ? 1 : -1) * 6, duration: 1 }, 0);
+      ScrollTrigger.refresh();
+      return () => sec.classList.remove('hz');
+    });
+    mm.add('(max-width: 899px)', () => {
+      $$('#track .panel').forEach(p => {
+        gsap.fromTo($('.ph', p), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: p, start: 'top 88%' } });
+        gsap.from($('.ph img', p), { scale: 1.3, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: p, start: 'top 88%' } });
+      });
+    });
+  }
+
+  /* ---------- cursor: magnetic buttons, triptych depth, spotlight ---------- */
+  if (fine && !reduce) {
+    $$('.magnetic').forEach(b => { const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); }); b.addEventListener('pointerleave', () => { qx(0); qy(0); }); });
+    const heroEl = $('.hero');
+    const q = figs.map(f => ({ d: +f.dataset.depth, x: gsap.quickTo(f, 'x', { duration: .9, ease: 'power3' }), ry: gsap.quickTo(f, 'rotationY', { duration: .9, ease: 'power3' }), rx: gsap.quickTo(f, 'rotationX', { duration: .9, ease: 'power3' }) }));
+    heroEl.addEventListener('pointermove', e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; q.forEach(o => { o.x(nx * o.d * 2); o.ry(nx * 8); o.rx(-ny * 6); }); });
+    heroEl.addEventListener('pointerleave', () => q.forEach(o => { o.x(0); o.ry(0); o.rx(0); }));
+  }
+  if (fine) $$('.card, .panel').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
