@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d3a2b">
+<title>المالكي لتنجيد وتفصيل الكنب | نموذج تجريبي</title>
+<script>setTimeout(function () { document.documentElement.classList.remove('pre'); }, 4000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --chalk: #e9e4d8; --paper: #f4f0e7; --oat: #d8d0bf; --ink: #17201c; --night: #131a17;
+  --muted: rgba(23, 32, 28, .68); --line: rgba(23, 32, 28, .14); --line-2: rgba(23, 32, 28, .3);
+  --velvet: #0f4b37; --velvet-deep: #0a3023; --thread: #efe8d8;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --gutter: clamp(20px, 4.4vw, 64px); --max: 1360px; --section: clamp(96px, 11vw, 160px);
+  --f: 'Alexandria', system-ui, 'Segoe UI', sans-serif; --d: 'Markazi Text', 'Alexandria', serif;
+  --dock-h: 0px; --head-h: 68px; --bar: 38px;
+}
+* { box-sizing: border-box; }
+html { background: var(--chalk); color: var(--ink); font-family: var(--f); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+main { overflow-x: clip; }
+body { margin: 0; overflow-x: clip; padding-bottom: var(--dock-h); }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button { font: inherit; color: inherit; }
+svg { display: block; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.nb { white-space: nowrap; }
+svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 2px solid var(--velvet); outline-offset: 3px; }
+
+/* two voices: Alexandria says it, Markazi sings the last words */
+h2 { font-weight: 500; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.24; text-wrap: balance; }
+h2 b { font-family: var(--d); font-weight: 600; font-size: 1.42em; line-height: .92; letter-spacing: 0; color: var(--velvet); display: block; }
+html[lang="en"] h2 { line-height: 1.08; letter-spacing: -.035em; }
+html[lang="en"] h2 b { font-size: 1.3em; letter-spacing: -.02em; }
+.lead { color: var(--muted); max-width: 34em; text-wrap: pretty; }
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .2em .06em .22em; margin: -.2em -.06em -.22em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* ---------- preview bar ---------- */
+.preview-bar { position: relative; z-index: 60; display: flex; align-items: center; justify-content: center; gap: var(--s2); background: var(--night); color: rgba(244, 240, 231, .74); font-size: 12px; line-height: 1.5; text-align: center; padding: var(--s2) var(--s4); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 52px; padding: 0 var(--s5); border: 1px solid transparent; font-size: 16px; font-weight: 500; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.btn-fill { background: var(--velvet); color: var(--thread); }
+.btn-solid { background: var(--thread); color: var(--ink); }
+.btn-line { border-color: currentColor; }
+.btn-line { border-color: color-mix(in srgb, currentColor 34%, transparent); }
+.btn-sm { min-height: 44px; padding: 0 var(--s4); font-size: 14px; }
+@media (hover: hover) { .btn-fill:hover { background: #136046; } .btn-solid:hover { background: #fff; } }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
+
+/* ---------- header with the tape measure ---------- */
+.top { position: sticky; top: 0; z-index: 50; height: var(--head-h); margin-bottom: calc(var(--head-h) * -1); color: var(--thread); transition: background .35s, color .35s, box-shadow .35s; }
+.top.stuck { background: rgba(233, 228, 216, .95); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--d); font-weight: 700; font-size: 34px; line-height: 1; }
+html[lang="en"] .brand { font-size: 31px; letter-spacing: -.01em; }
+.nav { display: flex; align-items: center; gap: var(--s5); font-size: 15px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s2); background: linear-gradient(currentColor, currentColor) no-repeat 50% calc(100% - 8px) / 0 1.5px; transition: background-size .35s; }
+@media (hover: hover) { .nav a:hover { background-size: calc(100% - 16px) 1.5px; } }
+.tape { position: absolute; inset-inline: 0; bottom: -15px; height: 15px; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.top.stuck .tape { opacity: 1; }
+.tape i { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--p, 0) * 100%); background-color: var(--paper); border-bottom: 1px solid var(--line-2);
+  background-image: linear-gradient(90deg, var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px); background-size: 50px 9px, 10px 5px; background-repeat: repeat-x; box-shadow: 0 6px 12px -6px rgba(23, 32, 28, .35); }
+html[dir="rtl"] .tape i { background-position: right top; background-image: linear-gradient(-90deg, var(--ink) 1px, transparent 1px), linear-gradient(-90deg, var(--line-2) 1px, transparent 1px); }
+.tape b { position: absolute; inset-inline-start: calc(var(--p, 0) * 100%); top: 0; height: 22px; min-width: 34px; padding: 0 6px; background: var(--ink); color: var(--thread); font-size: 11px; font-weight: 500; line-height: 22px; text-align: center; border-radius: 0 0 3px 3px; transform: translateX(calc(var(--p, 0) * var(--dirx, -1) * -100%)); }
+html[lang="ar"] { --dirx: -1; } html[lang="en"] { --dirx: 1; }
+
+/* ---------- running stitch along a hem ---------- */
+.stitch { position: relative; height: 24px; margin-inline: var(--gutter); --p: 1; pointer-events: none; }
+.stitch i { position: absolute; inset: 10px 0 auto; height: 5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5'%3E%3Crect x='2' y='1.6' width='15' height='2.6' rx='1.3' fill='%23000' opacity='.22'/%3E%3Crect x='2' y='.8' width='15' height='2.4' rx='1.2' fill='%230f4b37'/%3E%3C/svg%3E") repeat-x; clip-path: inset(-4px calc((1 - var(--p)) * 100%) -4px 0); }
+html[dir="rtl"] .stitch i { background-position: right 0; clip-path: inset(-4px 0 -4px calc((1 - var(--p)) * 100%)); }
+.stitch.light i { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='5'%3E%3Crect x='2' y='1.6' width='15' height='2.6' rx='1.3' fill='%23000' opacity='.4'/%3E%3Crect x='2' y='.8' width='15' height='2.4' rx='1.2' fill='%23efe8d8'/%3E%3C/svg%3E"); }
+.stitch svg { position: absolute; top: 0; inset-inline-start: calc(var(--p) * 100%); width: 44px; height: 24px; overflow: visible; opacity: var(--n, 0); transform: rotate(calc(var(--dirx) * var(--bob, 0) * 1deg)) scaleX(var(--dirx)); transform-origin: 0 50%; }
+html[dir="rtl"] .stitch svg { transform-origin: 100% 50%; }
+
+/* ---------- hero: the curtain ---------- */
+.hero { position: relative; background: var(--velvet-deep); }
+.anim .hero { height: 260vh; height: 260svh; }
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: var(--thread); background: linear-gradient(90deg, #0a3023, #12573f 12%, #0b3526 24%, #0f4b37 36%, #0a3023 50%, #12573f 62%, #0b3526 76%, #0f4b37 88%, #0a3023); }
+.anim .stage { position: sticky; top: 0; }
+.room { position: absolute; inset: 0; visibility: hidden; }
+.gl .room { visibility: visible; }
+.room img { object-position: 74% 50%; }
+.room::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 16, 13, .86), rgba(10, 16, 13, .3) 38%, transparent 62%); }
+#cloth { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rail { position: absolute; inset: 0 0 auto; height: 10px; background: linear-gradient(#2a2f2b, #0e1311); box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.front { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-top: calc(var(--head-h) + var(--s5)); padding-bottom: calc(var(--s8) + var(--dock-h) + var(--bar)); }
+h1 { font-weight: 400; font-size: clamp(34px, 5.4vw, 88px); line-height: 1.2; text-shadow: 0 2px 24px rgba(4, 20, 14, .55); }
+h1 b { display: block; font-family: var(--d); font-weight: 600; font-size: clamp(88px, 17vw, 280px); line-height: .8; padding-block: .06em .1em; }
+html[lang="en"] h1 { line-height: 1.04; letter-spacing: -.035em; }
+html[lang="en"] h1 b { font-size: clamp(76px, 15.4vw, 250px); line-height: .84; letter-spacing: -.035em; }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }
+.hero-foot p { max-width: 30em; text-wrap: pretty; font-size: 18px; line-height: 1.75; text-shadow: 0 1px 12px rgba(4, 20, 14, .6); }
+.hero-foot .rate { display: block; margin-top: var(--s2); font-size: 15px; color: rgba(239, 232, 216, .84); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.reveal { position: absolute; inset: auto 0 0; padding-bottom: calc(var(--s9) + var(--dock-h)); pointer-events: none; text-align: center; }
+.reveal p { font-weight: 400; font-size: clamp(30px, 4.4vw, 68px); line-height: 1.24; text-shadow: 0 2px 20px rgba(0, 0, 0, .5); }
+.reveal p b { display: block; font-family: var(--d); font-weight: 600; font-size: 1.6em; line-height: .95; letter-spacing: 0; }
+html:not(.anim) .hero .reveal, .nogl .hero .reveal { display: none; }
+.anim.nogl .hero { height: auto; }
+/* frozen or reduced motion: the open room becomes its own block */
+.still-room { position: relative; height: 84vh; min-height: 480px; overflow: hidden; color: var(--thread); }
+.still-room > .drape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.still-room .room { visibility: visible; }
+
+/* ---------- pieces on the cutting table ---------- */
+.table { padding-block: calc(var(--section) + 8px) var(--section); background:
+  repeating-linear-gradient(90deg, transparent 0 119px, rgba(23, 32, 28, .045) 119px 120px),
+  repeating-linear-gradient(0deg, transparent 0 119px, rgba(23, 32, 28, .045) 119px 120px), var(--chalk); }
+.cut { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); }
+.cut > header { grid-column: 1 / 6; grid-row: 1; align-self: start; }
+.cut > header p { margin-top: var(--s5); }
+.draft { width: min(100%, 440px); height: auto; margin-top: var(--s7); overflow: visible; }
+.draft .d1 path { stroke: rgba(23, 32, 28, .5); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.draft .d2 { stroke: rgba(23, 32, 28, .5); stroke-width: 1.6; stroke-dasharray: 7 6; }
+.draft .sc { transform: translate(250px, 196px); }
+.pc { position: relative; }
+.pc.majlis { grid-column: 6 / 13; grid-row: 1; }
+.pc.sofa { grid-column: 1 / 8; grid-row: 2; margin-top: var(--s8); }
+.pc.curt { grid-column: 9 / 13; grid-row: 2; margin-top: var(--s10); }
+.chalkline { position: absolute; inset: -14px -16px auto; border: 1.5px dashed rgba(23, 32, 28, .34); border-radius: 3px; rotate: -1.4deg; pointer-events: none; }
+.pc.curt .chalkline { rotate: 1.8deg; } .pc.sofa .chalkline { rotate: 1deg; }
+.pink { --z: 7px; position: relative; filter: drop-shadow(0 1px 1px rgba(23, 32, 28, .3)) drop-shadow(0 22px 26px rgba(23, 32, 28, .24)); transition: rotate .6s cubic-bezier(.2, .8, .2, 1), translate .6s cubic-bezier(.2, .8, .2, 1); }
+.pink > span { display: block; overflow: hidden; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; }
+.pink img { scale: 1.12; }
+.majlis .pink > span { aspect-ratio: 16 / 10; } .sofa .pink > span { aspect-ratio: 3 / 2; } .curt .pink > span { aspect-ratio: 3 / 4; }
+.pin { position: absolute; z-index: 2; top: -10px; inset-inline-start: 28px; width: 18px; height: 34px; }
+@media (hover: hover) { .pc:hover .pink { rotate: -.9deg; translate: 0 -8px; } .pc.curt:hover .pink { rotate: 1.1deg; } }
+.pc figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s5); align-items: center; margin-top: var(--s5); }
+.pc h3 { font-family: var(--d); font-weight: 600; font-size: clamp(38px, 3.6vw, 52px); line-height: 1; }
+.pc figcaption p { color: var(--muted); font-size: 16px; grid-column: 1; }
+.pc .btn { grid-column: 2; grid-row: 1 / 3; }
+
+/* ---------- fabric table: the chooser ---------- */
+.try { position: relative; padding-block: var(--s5) var(--section); background: var(--paper); }
+.try-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s5) var(--s8); padding-top: var(--s9); margin-bottom: var(--s7); }
+.try-head .lead { max-width: 27em; padding-bottom: var(--s2); }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 372px; border: 1px solid var(--line-2); background: var(--chalk); box-shadow: 0 1px 0 #fff inset, 0 40px 60px -40px rgba(23, 32, 28, .5); }
+.scene { position: relative; overflow: hidden; background: linear-gradient(#ded7c7, #cfc6b3 72.6%, #b3a78f 72.8%, #c4b9a3); min-height: 380px; }
+.scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 80% at var(--mx, 32%) var(--my, 18%), rgba(255, 250, 235, .5), transparent 62%); mix-blend-mode: soft-light; }
+.scene svg.wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene svg.pv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pv .fab { fill: var(--fill); }
+.panel { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s6); border-inline-start: 1px solid var(--line-2); background: var(--paper); }
+.panel h3 { font-size: 15px; font-weight: 500; margin-bottom: var(--s3); }
+.seg { display: grid; grid-template-columns: 1fr 1.25fr 1fr; border: 1px solid var(--line-2); border-radius: 12px; padding: 3px; }
+.seg button { min-height: 46px; border: 0; background: none; border-radius: 9px; font-size: 15px; cursor: pointer; transition: background .25s, color .25s; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--thread); }
+.sw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+.sw button { position: relative; padding: 0; aspect-ratio: 1; min-height: 56px; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 2px rgba(23, 32, 28, .3)); transition: translate .3s cubic-bezier(.2, .8, .2, 1), rotate .3s, filter .3s; }
+.sw button i { --z: 4px; position: absolute; inset: 0; background: var(--tx) center / 128px; -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--z)) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) 51% repeat-x; }
+@media (hover: hover) { .sw button:hover { translate: 0 -5px; rotate: -3deg; } }
+.sw button[aria-pressed="true"] { translate: 0 -5px; filter: drop-shadow(0 10px 8px rgba(23, 32, 28, .4)); }
+.sw button[aria-pressed="true"]::after { content: ''; position: absolute; inset-inline: 8px; bottom: -10px; height: 3px; border-radius: 3px; background: var(--velvet); }
+.pick { margin-top: auto; padding-top: var(--s4); border-top: 1px solid var(--line); }
+.pick strong { display: block; font-family: var(--d); font-weight: 600; font-size: 34px; line-height: 1.05; margin-bottom: var(--s4); }
+.pick .btn { width: 100%; }
+.pick small { display: block; margin-top: var(--s3); color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+/* ---------- from worn to new ---------- */
+.proc { position: relative; background: var(--night); color: var(--thread); }
+.proc h2 b { color: inherit; }
+.anim .proc { height: 460vh; height: 460svh; }
+.proc-pin { position: relative; overflow: hidden; padding-block: var(--s9); }
+.anim .proc-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; padding: calc(var(--head-h) + var(--s7)) 0 var(--s7); }
+.lamp { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(52% 62% at var(--lx, 38%) var(--ly, 46%), rgba(255, 226, 176, .17), rgba(255, 226, 176, .05) 48%, transparent 74%); }
+.proc-grid { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); grid-template-rows: auto minmax(0, 1fr); gap: var(--s5) var(--s8); }
+.proc-grid h2 { grid-column: 1 / -1; }
+.proc-grid h2 b { display: inline-block; }
+.bay { position: relative; min-height: 0; }
+.bay svg { width: 100%; height: 100%; overflow: visible; }
+.bay .fab { fill: url(#tx-green); }
+.steps { position: relative; align-self: center; display: grid; padding-inline-start: var(--s6); }
+.steps::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: repeating-linear-gradient(rgba(239, 232, 216, .22) 0 14px, transparent 14px 22px); }
+.steps::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: repeating-linear-gradient(var(--thread) 0 14px, transparent 14px 22px); clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
+.steps li { padding-block: var(--s4); transition: opacity .35s; }
+.steps h3 { font-family: var(--d); font-weight: 600; font-size: clamp(32px, 2.9vw, 42px); line-height: 1.05; }
+.steps p { text-wrap: pretty; margin-top: var(--s1); color: rgba(239, 232, 216, .76); font-size: 16px; }
+.anim .steps li { opacity: .44; } .anim .steps li.on { opacity: 1; }
+.flat { display: none; }
+html:not(.anim) .bay, html:not(.anim) .steps { display: none; }
+html:not(.anim) .flat { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7) var(--s6); }
+.flat li svg { width: 100%; height: auto; } .flat .fab { fill: url(#tx-green); }
+.flat h3 { font-family: var(--d); font-weight: 600; font-size: 36px; line-height: 1.1; margin-top: var(--s4); } .flat p { color: rgba(239, 232, 216, .76); }
+
+/* ---------- reviews measured in cloth ---------- */
+.said { padding-block: var(--s5) var(--section); background: var(--chalk); }
+.said-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8) var(--s9); padding-top: var(--s9); }
+.hands { position: relative; padding-bottom: 34%; align-self: start; }
+.hands .pink > span { aspect-ratio: 4 / 5; } .hands .a { width: 84%; }
+.hands .a img { object-position: 42% 50%; }
+.hands .b { position: absolute; bottom: 0; inset-inline-end: 0; width: 52%; }
+.hands .b > span { aspect-ratio: 1; } .hands .b img { object-position: 50% 92%; scale: 1.42; transform-origin: 62% 80%; }
+.said-grid .lead { margin-top: var(--s5); }
+.bolts { margin-top: var(--s7); }
+.bolts li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding-bottom: var(--s5); }
+.bolts h3 { font-size: 18px; font-weight: 500; }
+.bolts .num { font-family: var(--d); font-weight: 600; font-size: 44px; line-height: 1; }
+.bolts .cloth { grid-column: 1 / -1; position: relative; height: 40px; margin-top: var(--s2); border-bottom: 1px solid var(--line-2); background: linear-gradient(90deg, var(--line-2) 1px, transparent 1px) 0 100% / calc(100% / 30) 6px repeat-x; }
+.bolts .cloth i { --z: 4px; position: absolute; inset-block: 0 6px; inset-inline-start: 0; width: calc(var(--v) / 60 * 100%); background: var(--tx) 0 0 / 128px; box-shadow: inset 0 9px 10px -8px rgba(255, 255, 255, .4), inset 0 -10px 10px -8px rgba(0, 0, 0, .5); }
+.src { margin-top: var(--s4); color: var(--muted); font-size: 14px; }
+.src a { text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding-block: var(--s3); }
+
+/* ---------- visit: the sewn-in label ---------- */
+.visit { position: relative; overflow: hidden; padding-block: var(--s5) var(--section); color: var(--thread); background: #0d3f2e center / cover; }
+.visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; gap: var(--s8); padding-top: var(--s9); perspective: 1200px; }
+.visit h2 { text-shadow: 0 2px 24px rgba(4, 20, 14, .5); } .visit h2 b { color: inherit; font-size: 1.9em; }
+.visit .acts { margin-top: var(--s6); }
+.label { position: relative; padding: var(--s7) var(--s7) var(--s6); color: var(--ink); background: repeating-linear-gradient(0deg, rgba(23, 32, 28, .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .28) 0 1px, transparent 1px 3px), #ece5d5; box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 2px 3px rgba(0, 0, 0, .4), 0 34px 50px -18px rgba(0, 0, 0, .6); }
+.label > svg { position: absolute; inset: 9px; width: calc(100% - 18px); height: calc(100% - 18px); overflow: visible; }
+.label > svg rect { fill: none; stroke: var(--velvet); stroke-width: 2.4; stroke-dasharray: 13 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.label .nm { font-family: var(--d); font-weight: 700; font-size: clamp(60px, 6.4vw, 92px); line-height: 1.12; color: var(--velvet); }
+.label .tr { text-wrap: pretty; margin-top: var(--s3); font-size: 16px; line-height: 1.6; max-width: 24em; }
+.label dl { margin-top: var(--s5); border-top: 1px solid var(--line-2); }
+.label dl div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.label dt { color: var(--muted); } .label dd { font-weight: 500; }
+.label dd a { display: inline-block; padding-block: var(--s3); margin-block: calc(var(--s3) * -1); }
+.foot { background: var(--night); color: rgba(244, 240, 231, .7); font-size: 14px; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s6); padding-block: var(--s5); }
+
+/* ---------- dock ---------- */
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(73px + env(safe-area-inset-bottom)); --head-h: 60px; }
+  .dock { position: fixed; z-index: 55; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: rgba(244, 240, 231, .96); border-top: 1px solid var(--line-2); }
+  .dock .btn { min-height: 48px; padding: 0 var(--s2); font-size: 14px; }
+  .dock svg.i { width: 18px; height: 18px; }
+}
+
+@media (max-width: 1080px) {
+  .bench { grid-template-columns: 1fr; } .scene { aspect-ratio: 3 / 2; min-height: 0; }
+  .panel { border-inline-start: 0; border-top: 1px solid var(--line-2); }
+  .sw { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .visit-grid { grid-template-columns: 1fr; gap: var(--s7); }
+  .pc.curt figcaption { grid-template-columns: 1fr; } .pc.curt .btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: var(--s3); }
+}
+@media (max-width: 900px) {
+  .proc-grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s4); }
+  .anim .proc-pin { padding: calc(var(--head-h) + var(--s7)) 0 calc(var(--dock-h) + var(--s5)); }
+  .anim .proc-grid { grid-template-rows: auto auto auto; align-content: space-evenly; }
+  .anim .bay { aspect-ratio: 860 / 450; max-height: 50vh; max-height: 50svh; margin-inline: calc(var(--gutter) * -.6); }
+  .anim .steps { min-height: 124px; }
+  .anim .steps li { grid-area: 1 / 1; opacity: 0; padding-block: var(--s2); transition: opacity .1s; }
+  .anim .steps li.on { transition: opacity .3s .12s; }
+  .said-grid { grid-template-columns: 1fr; gap: var(--s7); }
+  .said-grid > div:last-child { order: -1; }
+}
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  .nav a { display: none; }
+  .hero-foot { grid-template-columns: 1fr; margin-top: var(--s4); gap: var(--s5); } .hero-foot p { font-size: 16px; line-height: 1.7; }
+  .hero-foot .acts .btn { flex: 1 1 auto; padding-inline: 14px; font-size: 15px; }
+  .front { padding-bottom: calc(var(--s5) + var(--dock-h) + var(--bar)); }
+  html[lang="ar"] h1 b { font-size: 30vw; line-height: .78; } html[lang="en"] h1 b { font-size: 25vw; }
+  .reveal { padding-bottom: calc(var(--s7) + var(--dock-h)); }
+  .draft { display: none; }
+  .cut { display: block; } .pc { margin-top: var(--s8) !important; }
+  .cut > header + .pc { margin-top: var(--s7) !important; }
+  .pc.sofa { width: 100%; } .pc.curt { width: 82%; margin-inline-start: auto; }
+  .pc figcaption { margin-top: var(--s4); } .chalkline { inset: -10px -9px auto; }
+  .try-head { padding-top: var(--s8); margin-bottom: var(--s6); }
+  .bench { margin-inline: calc(var(--gutter) * -1); border-inline: 0; }
+  .panel { padding: var(--s5) var(--gutter); } .sw { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4) var(--s3); }
+  .sw button { aspect-ratio: 5 / 4; }
+  .said-grid, .visit-grid { padding-top: var(--s8); }
+  .label { padding: var(--s6) var(--s6) var(--s5); } .label dl div { grid-template-columns: 68px minmax(0, 1fr); }
+  /* the dock already carries these */
+  .hero-foot .acts .btn-line, .visit .acts { display: none; }
+  html:not(.anim) .flat { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  html[lang="ar"] h1 b { font-size: 25vw; white-space: nowrap; } html[lang="en"] h1 b { font-size: 21vw; }
+  h1 { font-size: 30px; } .hero-foot { margin-top: var(--s2); gap: var(--s4); } .hero-foot p { font-size: 15px; }
+}
+.pre .front, .pre .top, .pre .dock { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="defs">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+    <symbol id="needle" viewBox="0 0 44 24"><path d="M0 12 L36 9.6 Q43 9.4 43.6 11.6 Q43 14 36 13.8 Z" fill="#b9bdb8"/><path d="M0 12 L36 9.6 Q43 9.4 43.6 11.6" fill="none" stroke="#fff" stroke-width=".8"/><path d="M34 11.7h6" stroke="#4d534f" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="pinhead" viewBox="0 0 18 34"><path d="M9 10v22" stroke="#7d827e" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="8" r="7" fill="#17201c"/><circle cx="6.8" cy="5.6" r="2" fill="#fff" opacity=".55"/></symbol>
+    <radialGradient id="ovPillow" cx=".46" cy=".4" r=".74"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".02"/><stop offset=".72" stop-color="#000" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".56"/></radialGradient>
+    <linearGradient id="ovSeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".18" stop-color="#fff" stop-opacity=".26"/><stop offset=".46" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".54"/></linearGradient>
+    <linearGradient id="ovArm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".32" stop-color="#fff" stop-opacity=".2"/><stop offset=".62" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    <linearGradient id="ovDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".4" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a56"/><stop offset=".5" stop-color="#9a6d3f"/><stop offset="1" stop-color="#6c4726"/></linearGradient>
+    <linearGradient id="woodV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a522d"/><stop offset=".4" stop-color="#bd8d58"/><stop offset="1" stop-color="#6c4726"/></linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c1a0f"/><stop offset=".4" stop-color="#7a4f2d"/><stop offset="1" stop-color="#2c1a0f"/></linearGradient>
+    <linearGradient id="foldL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="37" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#000" stop-opacity=".58"/><stop offset=".26" stop-color="#000" stop-opacity=".12"/><stop offset=".46" stop-color="#fff" stop-opacity=".26"/><stop offset=".62" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="sheer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="26" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#d9d3c4" stop-opacity=".66"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0e4"/><stop offset="1" stop-color="#f3ead4"/></linearGradient>
+    <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft4" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+</svg>
+
+<div class="preview-bar">
+  <span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية.</span>
+  <span class="en">Preview concept by Sadu Studio, not the official website. Photos are illustrative.</span>
+</div>
+
+<header class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ar">المالكي</span><span class="en">Al-Malki</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#try"><span class="ar">جرّب القماش</span><span class="en">Try a fabric</span></a>
+      <a href="#proc"><span class="ar">كيف يتجدد</span><span class="en">How it is redone</span></a>
+      <a href="#said"><span class="ar">التقييمات</span><span class="en">Reviews</span></a>
+      <a href="#visit"><span class="ar">الموقع</span><span class="en">Visit</span></a>
+      <button class="btn btn-line btn-sm" type="button" id="lang"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+    </nav>
+  </div>
+  <div class="tape" id="tape" aria-hidden="true"><i></i><b id="tapeN">0</b></div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="stage" id="stage">
+    <div class="room"><img id="roomImg" src="https://images.pexels.com/photos/18285958/pexels-photo-18285958.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="مجلس أرضي بمساند حمراء وستائر طويلة مربوطة"></div>
+    <canvas id="cloth" aria-hidden="true"></canvas>
+    <div class="rail"></div>
+    <div class="front wrap" id="front">
+      <h1 data-split>
+        <span class="ar">كنبك القديم يستاهل <b>ثوب جديد</b></span>
+        <span class="en">Your old sofa deserves <b>a new coat</b></span>
+      </h1>
+      <div class="hero-foot">
+        <p data-hi>
+          <span class="ar">تنجيد وتفصيل كنب، مجالس عربية، وستائر ويفي. في <span class="nb">العريجاء الوسطى</span> بالرياض.</span>
+          <span class="en">Upholstery, made-to-measure sofas, Arabic majlis seating and wave curtains. In <span class="nb">Al-Uraija Al-Wusta</span>, Riyadh.</span>
+          <span class="rate"><span class="ar"><span class="num">4.8</span> في خرائط Google، من <span class="num">272</span> تقييم</span><span class="en">4.8 from 272 reviews on Google Maps</span></span>
+        </p>
+        <div class="acts" data-hi>
+          <a class="btn btn-solid magnetic" href="#try"><span class="ar">اختر قماشك</span><span class="en">Pick your fabric</span></a>
+          <a class="btn btn-line magnetic" href="https://wa.me/966559156506" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span class="ar">راسلنا واتساب</span><span class="en">WhatsApp us</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal wrap" id="reveal"><p data-split><span class="ar">جلستك وستائرك <b>على ذوق واحد</b></span><span class="en">Your seating and curtains, <b>one taste</b></span></p></div>
+  </div>
+</section>
+
+<section class="table" id="table">
+  <div class="wrap cut">
+    <header>
+      <h2 data-split><span class="ar">ثلاث قطع <b>على الطاولة</b></span><span class="en">Three pieces <b>on the table</b></span></h2>
+      <p class="lead" data-reveal><span class="ar">كنب تعب من السنين، مجلس تبيه على مقاس غرفتك، أو ستارة لشباك فاضي. وش عندك اليوم؟</span><span class="en">A sofa that has had a long life, a majlis cut to your room, or a curtain for a bare window. Which one is yours?</span></p>
+      <svg class="draft" id="draft" viewBox="0 0 420 210" fill="none" aria-hidden="true"><g class="d1"><path pathLength="1" d="M20,176V92Q20,58 54,58Q88,58 88,92V104H196V44Q196,30 210,30H338Q352,30 352,44V104"/><path pathLength="1" d="M20,176H400V104H88"/><path pathLength="1" d="M88,104V176M196,104V176M304,104V176"/><path pathLength="1" d="M136,104v-9M250,30v-9M326,104v-9M20,130h-9M400,140h9"/></g><path class="d2" d="M8,196H412"/><g class="sc"><path d="M0,0L64,-11Q70,-9 66,-5L10,4Z" fill="#17201c"/><path d="M0,0L64,11Q70,9 66,5L10,-4Z" fill="#46504a"/><circle cx="7" cy="0" r="2.2" fill="#e9e4d8"/><ellipse cx="-20" cy="-13" rx="17" ry="9.5" transform="rotate(24 -20 -13)" stroke="#17201c" stroke-width="5"/><ellipse cx="-20" cy="13" rx="17" ry="9.5" transform="rotate(-24 -20 13)" stroke="#17201c" stroke-width="5"/></g></svg>
+    </header>
+
+    <figure class="pc majlis" data-pc>
+      <div class="chalkline" style="aspect-ratio:16/10"></div>
+      <svg class="pin" aria-hidden="true"><use href="#pinhead"/></svg>
+      <div class="pink"><span><img loading="lazy" src="https://images.pexels.com/photos/37061316/pexels-photo-37061316.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="مجلس أرضي بقماش تراثي أزرق ومساند"></span></div>
+      <figcaption>
+        <h3><span class="ar">مجلس عربي</span><span class="en">Arabic majlis</span></h3>
+        <p><span class="ar">جلسة ومساند وتكايات بقماش واحد.</span><span class="en">Seats, backs and armrests in one cloth.</span></p>
+        <a class="btn btn-line btn-sm" href="#try" data-go="majlis"><span class="ar">جرّب قماشه</span><span class="en">Try fabrics</span></a>
+      </figcaption>
+    </figure>
+
+    <figure class="pc sofa" data-pc>
+      <div class="chalkline" style="aspect-ratio:3/2"></div>
+      <svg class="pin" aria-hidden="true"><use href="#pinhead"/></svg>
+      <div class="pink"><span><img loading="lazy" src="https://images.pexels.com/photos/8135275/pexels-photo-8135275.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="كنب مخمل بيج منجّد بالأزرار"></span></div>
+      <figcaption>
+        <h3><span class="ar">كنب</span><span class="en">Sofas</span></h3>
+        <p><span class="ar">نجدّد اللي عندك، أو نفصّل لك من الصفر.</span><span class="en">Yours redone, or a new one made to measure.</span></p>
+        <a class="btn btn-line btn-sm" href="#try" data-go="sofa"><span class="ar">جرّب قماشه</span><span class="en">Try fabrics</span></a>
+      </figcaption>
+    </figure>
+
+    <figure class="pc curt" data-pc>
+      <div class="chalkline" style="aspect-ratio:3/4"></div>
+      <svg class="pin" aria-hidden="true"><use href="#pinhead"/></svg>
+      <div class="pink"><span><img loading="lazy" src="https://images.pexels.com/photos/29012628/pexels-photo-29012628.jpeg?auto=compress&cs=tinysrgb&w=900" alt="ستارة بيضاء طويلة بطيات منتظمة"></span></div>
+      <figcaption>
+        <h3><span class="ar">ستائر</span><span class="en">Curtains</span></h3>
+        <p><span class="ar">ومنها الويفي بطيّاته المنتظمة.</span><span class="en">Wave curtains included.</span></p>
+        <a class="btn btn-line btn-sm" href="#try" data-go="curtain"><span class="ar">جرّب قماشها</span><span class="en">Try fabrics</span></a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="stitch" data-stitch><i></i><svg aria-hidden="true"><use href="#needle"/></svg></div>
+  <div class="wrap">
+    <div class="try-head">
+      <h2 data-split><span class="ar">لبّس قطعتك <b>قبل ما تتصل</b></span><span class="en">Dress your piece <b>before you call</b></span></h2>
+      <p class="lead" data-reveal><span class="ar">اختر القطعة، المس القماش، وشوفه عليها. وإذا عجبك أرسل اختيارك واتساب بضغطة.</span><span class="en">Choose a piece, tap a cloth and see it on. When it looks right, send it to us on WhatsApp in one tap.</span></p>
+    </div>
+    <div class="bench" id="bench">
+      <div class="scene" id="scene" role="img" aria-label="معاينة القطعة بالقماش المختار"></div>
+      <div class="panel">
+        <div>
+          <h3><span class="ar">القطعة</span><span class="en">Piece</span></h3>
+          <div class="seg" id="seg">
+            <button type="button" data-piece="sofa" aria-pressed="true"><span class="ar">كنب</span><span class="en">Sofa</span></button>
+            <button type="button" data-piece="majlis" aria-pressed="false"><span class="ar">مجلس عربي</span><span class="en">Majlis</span></button>
+            <button type="button" data-piece="curtain" aria-pressed="false"><span class="ar">ستائر</span><span class="en">Curtains</span></button>
+          </div>
+        </div>
+        <div>
+          <h3><span class="ar">القماش</span><span class="en">Fabric</span></h3>
+          <div class="sw" id="sw"></div>
+        </div>
+        <div class="pick">
+          <strong id="pickName" aria-live="polite"></strong>
+          <a class="btn btn-fill" id="waPick" href="https://wa.me/966559156506" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span class="ar">أرسل اختياري واتساب</span><span class="en">Send my choice</span></a>
+          <small><span class="ar">الأقمشة هنا للتجربة. اسأل المحل عن المتوفر والسعر.</span><span class="en">These fabrics are for trying out. Ask the shop what is in stock and what it costs.</span></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="proc">
+  <div class="proc-pin" id="procPin">
+    <div class="lamp" id="lamp"></div>
+    <div class="wrap proc-grid">
+      <h2 data-split><span class="ar">من تعبان <b>إلى جديد</b></span><span class="en">From worn out <b>to new</b></span></h2>
+      <div class="bay" id="bay"></div>
+      <ol class="steps" id="steps">
+        <li class="on"><h3><span class="ar">كذا يوصلنا</span><span class="en">How it arrives</span></h3><p><span class="ar">قماش باهت، وجلسة هابطة.</span><span class="en">Faded cloth and a sunken seat.</span></p></li>
+        <li><h3><span class="ar">نفكّه</span><span class="en">We strip it</span></h3><p><span class="ar">ينشال القماش القديم لين يبان الخشب والسيور.</span><span class="en">The old cover comes off, down to wood and webbing.</span></p></li>
+        <li><h3><span class="ar">نحشيه</span><span class="en">We pad it</span></h3><p><span class="ar">الحشوة ترجّع للجلسة ارتفاعها.</span><span class="en">Fresh padding brings the seat back up.</span></p></li>
+        <li><h3><span class="ar">نلبّسه</span><span class="en">We cover it</span></h3><p><span class="ar">القماش اللي اخترته، مشدود ومخيّط.</span><span class="en">The cloth you chose, pulled tight and stitched.</span></p></li>
+      </ol>
+      <ol class="flat" id="flat"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="said" id="said">
+  <div class="stitch" data-stitch><i></i><svg aria-hidden="true"><use href="#needle"/></svg></div>
+  <div class="wrap said-grid">
+    <div class="hands" id="hands">
+      <div class="pink a"><span><img loading="lazy" src="https://images.pexels.com/photos/279645/pexels-photo-279645.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="يد بشاكوش تثبّت قماش كنب منجّد"></span></div>
+      <div class="pink b"><span><img loading="lazy" src="https://images.pexels.com/photos/16410166/pexels-photo-16410166.jpeg?auto=compress&cs=tinysrgb&w=800" alt="ماكينة خياطة تخيط قماش أخضر"></span></div>
+    </div>
+    <div>
+      <h2 data-split><span class="ar"><span class="num">272</span> تقييم، <b>وهذا اللي يتكرر</b></span><span class="en">272 reviews, <b>measured in cloth</b></span></h2>
+      <p class="lead" data-reveal><span class="ar">كل قماشة طولها على قد عدد اللي ذكروا هالشي في تقييمات خرائط Google.</span><span class="en">Each strip is as long as the number of Google Maps reviews that mention it.</span></p>
+      <ol class="bolts" id="bolts">
+        <li><h3><span class="ar">السعر المناسب</span><span class="en">Fair prices</span></h3><span class="num" data-count="58">58</span><div class="cloth"><i style="--v:58;--tx:var(--t-green)"></i></div></li>
+        <li><h3><span class="ar">إتقان الشغل</span><span class="en">The workmanship</span></h3><span class="num" data-count="34">34</span><div class="cloth"><i style="--v:34;--tx:var(--t-sand)"></i></div></li>
+        <li><h3><span class="ar">الستائر</span><span class="en">Curtains</span></h3><span class="num" data-count="13">13</span><div class="cloth"><i style="--v:13;--tx:var(--t-grey)"></i></div></li>
+        <li><h3><span class="ar">الترتيب والنظافة</span><span class="en">Tidy work</span></h3><span class="num" data-count="9">9</span><div class="cloth"><i style="--v:9;--tx:var(--t-ivory)"></i></div></li>
+        <li><h3><span class="ar">السرعة</span><span class="en">Speed</span></h3><span class="num" data-count="6">6</span><div class="cloth"><i style="--v:6;--tx:var(--t-jacq)"></i></div></li>
+      </ol>
+      <p class="src"><a href="https://www.google.com/maps?cid=6384371946404379584" target="_blank" rel="noopener"><span class="ar">اقرأ التقييمات في خرائط Google</span><span class="en">Read the reviews on Google Maps</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="stitch light" data-stitch><i></i><svg aria-hidden="true"><use href="#needle"/></svg></div>
+  <div class="wrap visit-grid">
+    <div>
+      <h2 data-split><span class="ar">مرّ علينا <b>أي وقت</b></span><span class="en">Come by <b>at any hour</b></span></h2>
+      <p class="lead" style="color:inherit;margin-top:32px" data-reveal><span class="ar">جيب صورة القطعة أو مقاسها، والباقي نتفاهم عليه.</span><span class="en">Bring a photo of the piece or its size, and we will work out the rest.</span></p>
+      <div class="acts" data-reveal>
+        <a class="btn btn-solid magnetic" href="https://wa.me/966559156506" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+        <a class="btn btn-line magnetic" href="https://www.google.com/maps?cid=6384371946404379584" target="_blank" rel="noopener"><svg class="i"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+      </div>
+    </div>
+    <div class="label" id="label">
+      <svg aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" rx="2"/></svg>
+      <p class="nm"><span class="ar">المالكي</span><span class="en">Al-Malki</span></p>
+      <p class="tr"><span class="ar">لتنجيد وتفصيل الكنب والمجالس العربية والستائر</span><span class="en">Upholstery, sofas, Arabic majlis seating and curtains</span></p>
+      <dl>
+        <div><dt><span class="ar">العنوان</span><span class="en">Address</span></dt><dd><span class="ar">شارع عباس بن فرناس، حي العريجاء الوسطى، الرياض <span class="num">12974</span></span><span class="en">Abbas Ibn Firnas St, <span class="nb">Al-Uraija Al-Wusta</span>, Riyadh 12974</span></dd></div>
+        <div><dt><span class="ar">الدوام</span><span class="en">Hours</span></dt><dd><span class="ar"><span class="num">24</span> ساعة كل يوم، حسب خرائط Google</span><span class="en">24 hours every day, as listed on Google Maps</span></dd></div>
+        <div><dt><span class="ar">الجوال</span><span class="en">Phone</span></dt><dd><a href="tel:+966559156506"><span class="num">055 915 6506</span></a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p><span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي.</span><span class="en">Preview concept by Sadu Studio, not the official website.</span></p>
+  <p><span class="ar">الصور توضيحية من Pexels.</span><span class="en">Illustrative photos from Pexels.</span></p>
+</div></footer>
+
+<nav class="dock" aria-label="Contact">
+  <a class="btn btn-fill" href="https://wa.me/966559156506" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+966559156506"><svg class="i"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps?cid=6384371946404379584" target="_blank" rel="noopener"><svg class="i"><use href="#i-dir"/></svg><span class="ar">الموقع</span><span class="en">Map</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  const still = frozen || reduce || !hasGsap;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const t = clamp(0, 1, (v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const show = () => root.classList.remove('pre');
+  if (!still) root.classList.add('anim');
+
+  /* ================= cloth textures, woven on small canvases ================= */
+  const S = 256;
+  const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = S; return c; };
+  const wrapNoise = (cells, r) => { const g = Array.from({ length: cells * cells }, r); return (x, y) => { const fx = x / S * cells, fy = y / S * cells, x0 = fx | 0, y0 = fy | 0, u = fx - x0, v = fy - y0, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); const q = (i, j) => g[(j % cells) * cells + i % cells]; return (q(x0, y0) * (1 - a) + q(x0 + 1, y0) * a) * (1 - b) + (q(x0, y0 + 1) * (1 - a) + q(x0 + 1, y0 + 1) * a) * b; }; };
+  const pixels = (col, f) => { const c = mk(), x = c.getContext('2d'), im = x.createImageData(S, S), d = im.data; for (let j = 0, k = 0; j < S; j++) for (let i = 0; i < S; i++, k += 4) { const m = f(i, j); d[k] = col[0] * m; d[k + 1] = col[1] * m; d[k + 2] = col[2] * m; d[k + 3] = 255; } x.putImageData(im, 0, 0); return c; };
+  const velvet = (h, s) => { const r = rng(s), a = wrapNoise(5, r), b = wrapNoise(48, r); return pixels(hex(h), (i, j) => .82 + a(i, j) * .3 + b(i, j) * .14 + (r() - .5) * .12); };
+  const linen = (h, s) => { const r = rng(s), W = Array.from({ length: S / 2 }, () => .84 + r() * .26), H = Array.from({ length: S / 2 }, () => .84 + r() * .26); return pixels(hex(h), (i, j) => { const a = i >> 1, b = j >> 1; return ((a + b) & 1 ? W[a] * 1.05 : H[b] * .87) * ((i & 1) && (j & 1) ? .88 : 1.02) + (r() - .5) * .05; }); };
+  const boucle = (h, s) => { const r = rng(s), c = pixels(hex(h), () => .9 + r() * .04), x = c.getContext('2d'); x.lineWidth = 2.2; x.lineCap = 'round'; for (let n = 0; n < 3000; n++) { const px = r() * S, py = r() * S, R = 2 + r() * 3.4, a = r() * 6.3, e = a + 2 + r() * 3, l = r(); x.strokeStyle = l > .4 ? `rgba(255,252,244,${.12 + l * .34})` : `rgba(150,124,84,${.05 + l * .3})`; for (const ox of [0, -S, S]) for (const oy of [0, -S, S]) { if (px + ox < -10 || px + ox > S + 10 || py + oy < -10 || py + oy > S + 10) continue; x.beginPath(); x.arc(px + ox, py + oy, R, a, e); x.stroke(); } } return c; };
+  const jacquard = (h, s) => { const r = rng(s); return pixels(hex(h), (i, j) => { const cell = (u, v) => { u = ((u % 64) + 64) % 64 - 32; v = ((v % 64) + 64) % 64 - 32; const q = Math.hypot(u, v), t = Math.atan2(v, u), p = 15 + 9 * Math.cos(4 * t) + 3 * Math.cos(8 * t); return q < p && q > p - 4.5 || q < p * .42; }; const on = cell(i, j) || cell(i + 32, j + 32); return (on ? 1.16 : .9) * ((on ? j : i) & 1 ? .95 : 1.03) + (r() - .5) * .05; }); };
+  const sadu = s => { const r = rng(s), R = [122, 30, 28], K = [26, 20, 18], I = [229, 217, 192], c = mk(), x = c.getContext('2d'), im = x.createImageData(S, S); const at = (a, b) => { a %= 32; b %= 64; const m = Math.abs(a % 16 - 8), M = Math.abs(a - 16); if (b < 3) return K; if (b < 5) return I; if (b < 7) return K; if (b < 23) { const v = b - 7; return m > (v < 8 ? v : 15 - v) ? R : (m > (v < 8 ? v : 15 - v) - 3 ? I : K); } if (b < 25) return K; if (b < 27) return I; if (b < 29) return K; if (b < 61) { const v = Math.abs(b - 45), q = M + v; return q < 4 ? I : q < 8 ? K : q < 11 ? R : q < 14 ? I : q < 17 ? K : R; } return K; }; for (let j = 0, k = 0; j < S; j++) for (let i = 0; i < S; i++, k += 4) { const p = at(i >> 2, j >> 2), m = ((i >> 1) + (j >> 1) & 1 ? .88 : 1.06) + (r() - .5) * .12; for (let q = 0; q < 3; q++) im.data[k + q] = p[q] * m; im.data[k + 3] = 255; } x.putImageData(im, 0, 0); return c; };
+
+  const FAB = [
+    { id: 'green', ar: 'مخمل أخضر غامق', en: 'bottle green velvet', c: velvet('#0e4b37', 3) },
+    { id: 'navy', ar: 'مخمل كحلي', en: 'navy velvet', c: velvet('#22304b', 5) },
+    { id: 'wine', ar: 'مخمل عنّابي', en: 'burgundy velvet', c: velvet('#66212c', 7) },
+    { id: 'sand', ar: 'كتان رملي', en: 'sand linen', c: linen('#c0aa8a', 9) },
+    { id: 'grey', ar: 'كتان رمادي', en: 'grey linen', c: linen('#868a87', 11) },
+    { id: 'ivory', ar: 'بوكليه عاجي', en: 'ivory bouclé', c: boucle('#efe5d0', 13) },
+    { id: 'jacq', ar: 'جاكار بيج', en: 'beige jacquard', c: jacquard('#a98f6a', 15) },
+    { id: 'sadu', ar: 'نقش سدو', en: 'Sadu weave', c: sadu(17) }
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const pat = (id, url, size) => { const p = document.createElementNS(NS, 'pattern'); p.id = 'tx-' + id; p.setAttribute('patternUnits', 'userSpaceOnUse'); p.setAttribute('width', size); p.setAttribute('height', size); const i = document.createElementNS(NS, 'image'); i.setAttribute('href', url); i.setAttribute('width', size + .5); i.setAttribute('height', size + .5); i.setAttribute('preserveAspectRatio', 'none'); p.append(i); $('#defs').append(p); };
+  FAB.forEach(f => { const u = f.c.toDataURL('image/jpeg', .86); root.style.setProperty('--t-' + f.id, `url(${u})`); pat(f.id, u, f.id === 'sadu' ? 118 : f.id === 'jacq' ? 150 : 170); });
+  pat('worn', velvet('#93826b', 21).toDataURL('image/jpeg', .8), 170);
+  pat('foam', (() => { const c = pixels([240, 226, 186], () => 1), x = c.getContext('2d'), r = rng(23); for (let n = 0; n < 900; n++) { x.fillStyle = `rgba(150,120,60,${.08 + r() * .2})`; x.beginPath(); x.arc(4 + r() * 248, 4 + r() * 248, .6 + r() * 1.8, 0, 7); x.fill(); } return c; })().toDataURL('image/jpeg', .86), 150);
+
+  /* ================= drawing the furniture ================= */
+  const pillow = (x, y, w, h, b = 10, r = 16) => `M${x + r},${y + 2}Q${x + w / 2},${y - b} ${x + w - r},${y + 2}Q${x + w},${y} ${x + w - 1},${y + r}Q${x + w + b * .5},${y + h / 2} ${x + w - 1},${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h - 1}Q${x + w / 2},${y + h + b * .4} ${x + r},${y + h - 1}Q${x},${y + h} ${x + 1},${y + h - r}Q${x - b * .5},${y + h / 2} ${x + 1},${y + r}Q${x},${y} ${x + r},${y + 2}Z`;
+  const part = (d, ov, cls = 'fab', fill = '') => `<path class="${cls}" ${fill} d="${d}"/><path d="${d}" fill="url(#${ov})"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".34" stroke-width="1.6"/>`;
+  const crease = d => `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".17" stroke-width="3" stroke-linecap="round"/><path d="${d}" transform="translate(1.5 2.5)" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2" stroke-linecap="round"/>`;
+  const dash = d => `<path d="${d}" fill="none" stroke="#efe8d8" stroke-opacity=".42" stroke-width="1.4" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+  const legs = () => [92, 312, 588, 808].map(x => `<path d="M${x - 13},432h26l-6,46h-14Z" fill="url(#leg)"/>`).join('');
+  const floor = (y = 482, rx = 410) => `<ellipse cx="450" cy="${y}" rx="${rx}" ry="13" fill="#000" opacity=".5" filter="url(#soft)"/>`;
+  const armL = 'M50,436V262Q44,196 100,192Q152,194 150,258V436Q100,444 50,436Z', armR = 'M850,436V262Q856,196 800,192Q748,194 750,258V436Q800,444 850,436Z';
+  const backD = 'M118,380V176Q118,118 178,112Q450,88 722,112Q782,118 782,176V380Z';
+  /* sag > 0 = tired cushions */
+  const cover = ({ cls = 'fab', fill = '', sag = 0, seams = true } = {}) => {
+    const p = (d, ov) => part(d, ov, cls, fill);
+    const X = [148, 350, 552];
+    const back = p(backD, 'ovDown') + (seams ? dash('M132,176Q134,132 180,126Q450,103 720,126Q766,132 768,176') : '');
+    const cush = X.map((x, i) => { const s = sag * [14, 26, 10][i]; return p(pillow(x, 140 + s, 200, 186 - s, 13 - sag * 7, 24), 'ovPillow') + crease(`M${x + 22},${168 + s}q26,16 40,40`) + crease(`M${x + 178},${170 + s}q-24,14 -34,36`) + crease(`M${x + 34},${306}q22,-16 34,-34`); });
+    const seatRow = `<path d="M140,334H760" stroke="#000" stroke-width="16" stroke-opacity=".5" filter="url(#soft4)"/>`;
+    const seat = X.map((x, i) => { const s = sag * [8, 22, 12][i]; return p(sag ? `M${x + 10},${316 + s * .4}Q${x + 100},${318 + s * 2} ${x + 190},${316 + s * .4}Q${x + 201},${322 + s * .4} ${x + 200},${350}Q${x + 200},382 ${x + 186},384H${x + 14}Q${x},382 ${x},350Q${x - 1},${322 + s * .4} ${x + 10},${316 + s * .4}Z` : pillow(x, 314, 200, 70, 9, 17), 'ovSeat') + (seams ? dash(`M${x + 12},374Q${x + 100},379 ${x + 188},374`) : ''); });
+    const rail = p('M138,380H762V436Q450,446 138,436Z', 'ovDown') + (seams ? dash('M150,425Q450,435 750,425') : '');
+    const arm = (d, side) => p(d, 'ovArm') + `<path d="${side ? 'M842,424V264Q846,206 800,202Q757,204 758,262V424' : 'M58,424V264Q54,206 100,202Q143,204 142,262V424'}" fill="none" stroke="${seams ? '#efe8d8' : '#000'}" stroke-opacity="${seams ? .42 : .2}" stroke-width="1.4" stroke-dasharray="${seams ? '7 5' : 'none'}" stroke-linecap="round"/>`;
+    return { back, cush, seatRow, seat, rail, armL: arm(armL, 0), armR: arm(armR, 1) };
+  };
+  const coverAll = o => { const c = cover(o); return c.back + c.cush.join('') + c.seatRow + c.seat.join('') + c.rail + c.armL + c.armR; };
+  const PIECES = {
+    sofa: () => `<g transform="translate(0 52)">${floor()}${legs()}${coverAll()}</g>`,
+    majlis: () => {
+      let s = `<path d="M-40,470H940V600H-40Z" fill="#6d2a27" opacity=".0"/><ellipse cx="450" cy="502" rx="462" ry="17" fill="#000" opacity=".5" filter="url(#soft)"/>`;
+      const W = 292, X = [12, 304, 596];
+      s += X.map(x => part(pillow(x + 6, 244, W - 12, 150, 7, 13), 'ovPillow') + dash(pillow(x + 17, 255, W - 34, 126, 5, 10)) + crease(`M${x + 32},274q26,12 42,34`) + crease(`M${x + 262},276q-26,12 -38,30`)).join('');
+      s += `<path d="M10,398H890" stroke="#000" stroke-width="20" stroke-opacity=".5" filter="url(#soft4)"/>`;
+      s += X.map(x => part(pillow(x, 392, W, 40, 7, 12), 'ovSeat') + part(`M${x + 1},420Q${x + W / 2},428 ${x + W - 1},420V492Q${x + W / 2},499 ${x + 1},492Z`, 'ovDown') + dash(`M${x + 10},432Q${x + W / 2},440 ${x + W - 10},432`) + dash(`M${x + 10},481Q${x + W / 2},488 ${x + W - 10},481`)).join('');
+      s += [304, 596].map(x => `<ellipse cx="${x}" cy="408" rx="66" ry="9" fill="#000" opacity=".45" filter="url(#soft4)"/>` + part(`M${x - 50},322L${x - 38},300H${x + 38}L${x + 50},322Z`, 'ovSeat') + part(pillow(x - 50, 319, 100, 88, 4, 9), 'ovPillow') + dash(pillow(x - 41, 328, 82, 70, 3, 7))).join('');
+      s += `<g transform="translate(450 506)"><ellipse cx="0" cy="40" rx="106" ry="9" fill="#000" opacity=".35" filter="url(#soft4)"/><ellipse cx="0" cy="24" rx="104" ry="15" fill="#4a2f1d"/><ellipse cx="0" cy="20" rx="104" ry="15" fill="#8a5f38"/><ellipse cx="0" cy="19" rx="92" ry="11.5" fill="#9b6e44"/>
+        <path d="M-34,18Q-46,-8 -26,-20Q-22,-30 -26,-40H-6Q-10,-30 -6,-20Q12,-8 2,18Z" fill="url(#brass)"/><path d="M-26,-40Q-16,-56 -6,-40Z" fill="#8f6b2b"/><circle cx="-16" cy="-54" r="3.4" fill="#caa150"/><path d="M-4,-24Q22,-32 26,-18Q20,-16 2,-4Z" fill="#b48a3d"/><path d="M-30,-28Q-58,-26 -50,0Q-46,10 -40,8" fill="none" stroke="#a37a33" stroke-width="5" stroke-linecap="round"/>
+        ${[40, 62].map(x => `<path d="M${x - 9},4h18l-4,16h-10Z" fill="#f4efe4"/><ellipse cx="${x}" cy="4" rx="9" ry="2.6" fill="#5a3a1c"/>`).join('')}</g>`;
+      return `<defs><linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5a22"/><stop offset=".4" stop-color="#ecca7f"/><stop offset="1" stop-color="#8a6527"/></linearGradient></defs>` + s;
+    },
+    curtain: () => {
+      const hem = (x0, n, w, y) => { let d = ''; for (let i = 0; i < n; i++) d += `Q${x0 + (i + .5) * w},${y + 11} ${x0 + (i + 1) * w},${y}`; return d; };
+      const pan = (x, n) => { const w = 37, W = n * w, d = `M0,62H${W}V516${(() => { let q = ''; for (let i = n; i > 0; i--) q += `Q${(i - .5) * w},528 ${(i - 1) * w},516`; return q; })()}Z`; return `<g transform="translate(${x} 0)"><path d="M${W / 2 - W * .46},520H${W / 2 + W * .46}" stroke="#000" stroke-width="16" stroke-opacity=".5" filter="url(#soft4)"/><path class="fab" d="${d}"/><path d="${d}" fill="url(#foldL)"/><path d="${d}" fill="url(#ovDown)" opacity=".55"/>${dash((() => { let q = 'M4,498'; for (let i = 0; i < n; i++) q += `Q${(i + .5) * w},508 ${(i + 1) * w - (i === n - 1 ? 4 : 0)},498`; return q; })())}${Array.from({ length: n }, (_, i) => `<circle cx="${(i + .5) * w}" cy="58" r="3.6" fill="#22282a"/>`).join('')}</g>`; };
+      return `<rect x="196" y="86" width="508" height="372" fill="#8b7f69"/><rect x="204" y="94" width="492" height="356" fill="url(#sky)"/><path d="M204,392l70,-34 44,20 60,-46 76,48 52,-26 84,40 106,-34V450H204Z" fill="#b9a988" opacity=".7"/><g stroke="#4b463b" stroke-width="7"><path d="M450,94V450M204,236H696"/></g><rect x="200" y="90" width="500" height="364" fill="none" stroke="#4b463b" stroke-width="9"/><rect x="250" y="62" width="400" height="452" fill="url(#sheer)" opacity=".62"/><path d="M40,54H860" stroke="#22282a" stroke-width="9" stroke-linecap="round"/>${pan(60, 7)}${pan(581, 7)}`;
+    }
+  };
+  /* the wooden frame, webbing and foam for the strip-down */
+  const frame = () => `<g class="fr">${legs()}
+    <rect x="142" y="138" width="616" height="24" rx="4" fill="url(#wood)"/><rect x="142" y="318" width="616" height="20" rx="4" fill="url(#wood)"/>
+    ${[142, 340, 538, 736].map(x => `<rect x="${x}" y="138" width="22" height="288" rx="3" fill="url(#woodV)"/>`).join('')}
+    <rect x="128" y="392" width="644" height="38" rx="4" fill="url(#wood)"/><path d="M150,404q160,8 300,0t300,2M160,418q200,-6 340,2t240,-2" stroke="#5b3a1e" stroke-opacity=".5" fill="none" stroke-width="1.4"/>
+    ${[0, 1].map(s => `<g ${s ? 'transform="translate(900 0) scale(-1 1)"' : ''}><path d="M60,432V262Q56,206 100,204Q142,206 140,260V432" fill="none" stroke="#7a522d" stroke-width="21"/><path d="M57,432V262Q53,203 100,201" fill="none" stroke="#c79a66" stroke-width="4" stroke-opacity=".6"/><rect x="60" y="410" width="80" height="22" fill="url(#wood)"/><rect x="66" y="312" width="70" height="16" fill="url(#wood)"/></g>`).join('')}</g>`;
+  const web = () => `<g class="wb" fill="none">${[190, 236, 282, 386, 430, 474, 584, 630, 676].map(x => `<path data-w d="M${x + 12},150V328" stroke="#cdc3a6" stroke-width="20"/><path data-w d="M${x + 12},150V328" stroke="#0f4b37" stroke-width="3.4"/>`).join('')}${[186, 238, 290].map(y => `<path data-w d="M148,${y}H752" stroke="#dfd6bc" stroke-width="18"/><path data-w d="M148,${y}H752" stroke="#0f4b37" stroke-width="3"/>`).join('')}</g>
+    <g class="sp" fill="none" stroke="#b9bfba" stroke-width="3.2">${Array.from({ length: 13 }, (_, i) => { const x = 178 + i * 45.4; return `<path data-s d="M${x - 13},392q26,-5 26,-10t-24,-9 q-2,-5 22,-9 t-20,-9 q-2,-5 18,-9"/>`; }).join('')}</g>`;
+  const foam = () => { const F = 'fill="url(#tx-foam)"', p = (d, o) => `<g data-f>${part(d, o, '', F)}</g>`; return `<g class="fm">${[0, 1].map(s => `<g data-f>${part(s ? 'M842,432V264Q848,204 800,200Q756,202 758,262V432Z' : 'M58,432V264Q52,204 100,200Q144,202 142,262V432Z', 'ovArm', '', F)}</g>`).join('')}${[152, 354, 556].map(x => p(pillow(x, 134, 192, 190, 5, 10), 'ovPillow')).join('')}${[152, 354, 556].map(x => p(pillow(x, 318, 192, 68, 5, 8), 'ovSeat')).join('')}</g>`; };
+  const worn = () => { const c = cover({ cls: '', fill: 'fill="url(#tx-worn)"', sag: 1, seams: false });
+    const tear = `<path d="M398,206q18,-12 40,-2q20,10 42,4q-14,20 -40,20q-30,2 -42,-22Z" fill="#e7d6a6"/><path d="M398,206q18,-12 40,-2q20,10 42,4" fill="none" stroke="#4a3d2c" stroke-width="2"/><path d="M412,222l-6,14M430,227l2,16M450,226l8,13M470,216l10,9" stroke="#cfc2a4" stroke-width="1.6"/>`;
+    const stain = `<ellipse cx="610" cy="352" rx="42" ry="13" fill="#4d3a22" opacity=".34"/><ellipse cx="624" cy="350" rx="20" ry="7" fill="#4d3a22" opacity=".3"/>`;
+    const arm = `<path d="M70,214q26,-14 54,2q-10,14 -28,12q-18,0 -26,-14Z" fill="#d9c79b" opacity=".85"/><path d="M76,222l-6,12M92,227l-1,13M108,226l6,12" stroke="#cfc2a4" stroke-width="1.5"/>`;
+    return `<g class="wn"><g data-o="back">${c.back}</g>${c.cush.map((q, i) => `<g data-o="c${i}">${q}${i === 1 ? tear : ''}</g>`).join('')}<g data-o="row">${c.seatRow}</g>${c.seat.map((q, i) => `<g data-o="s${i}">${q}${i === 2 ? stain : ''}</g>`).join('')}<g data-o="rail">${c.rail}</g><g data-o="al">${c.armL}${arm}</g><g data-o="ar">${c.armR}</g></g>`; };
+  const VB = '0 0 900 600';
+  const svg = (inner, cls = '', vb = VB) => `<svg class="${cls}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${inner}</svg>`;
+
+  /* static four-frame version, used when nothing can move */
+  const stepLis = $$('#steps li');
+  $('#flat').innerHTML = [`${worn()}`, `${frame()}${web()}`, `${frame()}${foam()}`, coverAll()].map((g, i) => `<li>${svg(floor() + (i === 0 || i === 3 ? legs() : '') + g, '', '20 80 860 420')}${stepLis[i].innerHTML}</li>`).join('');
+
+  /* ================= the chooser ================= */
+  const st = { piece: 'sofa', fab: 'green' };
+  const scene = $('#scene');
+  scene.innerHTML = `<svg class="wall" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M-300,70H214V392H-300M250,70H650V392H250ZM1200,70H686V392H1200" stroke="#fff" stroke-opacity=".5"/><path d="M-300,73H217V395H-300M253,73H653V395H253ZM1200,73H689V395H1200" stroke="#6e6248" stroke-opacity=".28"/></g><path d="M-300,424H1200" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><g fill="#fff6dc" opacity=".34" filter="url(#soft4)"><path d="M540,20L640,-6V250L540,296ZM656,-10L756,-36V198L656,243ZM540,312L640,266V400L540,430ZM656,259L756,214V360L656,396Z"/></g></svg>`;
+  const pieceName = { sofa: ['كنب', 'Sofa'], majlis: ['مجلس عربي', 'Arabic majlis'], curtain: ['ستائر', 'Curtains'] };
+  const mount = () => { const el = document.createElement('div'); el.innerHTML = svg(PIECES[st.piece](), 'pv'); const s = el.firstChild; s.style.setProperty('--fill', `url(#tx-${st.fab})`); scene.append(s); return s; };
+  let cur = mount();
+  $('#sw').innerHTML = FAB.map(f => `<button type="button" data-fab="${f.id}" aria-pressed="${f.id === 'green'}" style="--tx:var(--t-${f.id})"><i></i></button>`).join('');
+  const label = () => {
+    const ar = root.lang === 'ar', f = FAB.find(q => q.id === st.fab), n = pieceName[st.piece];
+    $('#pickName').textContent = ar ? `${n[0]}، ${f.ar}` : `${n[1]}, ${f.en}`;
+    const msg = ar ? `السلام عليكم، جرّبت القماش في الموقع واخترت: ${n[0]}، ${f.ar}. ممكن أعرف المتوفر والسعر؟` : `Hello, I tried the fabrics on your website and picked: ${n[1]}, ${f.en}. What is in stock and what would it cost?`;
+    $('#waPick').href = 'https://wa.me/966559156506?text=' + encodeURIComponent(msg);
+    $$('#sw button').forEach(b => { const q = FAB.find(z => z.id === b.dataset.fab); b.setAttribute('aria-label', ar ? q.ar : q.en); b.title = ar ? q.ar : q.en; b.setAttribute('aria-pressed', b.dataset.fab === st.fab); });
+    $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === st.piece));
+    scene.setAttribute('aria-label', $('#pickName').textContent);
+  };
+  const swap = how => {
+    label();
+    const old = cur; cur = mount();
+    if (still) { old.remove(); return; }
+    const done = () => old.remove();
+    if (how === 'fab') gsap.fromTo(cur, { clipPath: 'polygon(0% 0%, 0% 0%, -22% 100%, -22% 100%)' }, { clipPath: 'polygon(0% 0%, 122% 0%, 100% 100%, -22% 100%)', duration: .95, ease: 'power3.inOut', onComplete: () => { gsap.set(cur === old ? [] : cur, { clearProps: 'clipPath' }); done(); } });
+    else { gsap.to(old, { y: 40, autoAlpha: 0, duration: .35, ease: 'power2.in', onComplete: done }); gsap.fromTo(cur, { y: -50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .8, delay: .18, ease: 'power3.out' }); }
+  };
+  $('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.piece !== st.piece) { st.piece = b.dataset.piece; swap('piece'); } });
+  $('#sw').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.fab !== st.fab) { st.fab = b.dataset.fab; swap('fab'); } });
+  $$('[data-go]').forEach(a => a.addEventListener('click', () => { if (a.dataset.go !== st.piece) { st.piece = a.dataset.go; swap('piece'); } }));
+
+  /* ================= language ================= */
+  function setLang(lang) {
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'المالكي لتنجيد وتفصيل الكنب | نموذج تجريبي' : 'Al-Malki Upholstery, Riyadh | Preview';
+    label();
+    if (hasGsap) ScrollTrigger.refresh();
+  }
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
+
+  /* ================= the velvet curtain: one shader, one row of springs ================= */
+  const cloth = (() => {
+    const cv = $('#cloth'), gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;
+uniform vec2 R; uniform float T, O, V, F, K; uniform sampler2D D;
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / R; float y = 1. - uv.y, x = uv.x;
+  float s = step(.5, x), px = mix(x, 1. - x, s);
+  float o2 = O * O;
+  float w = mix(.512, .5 * K, O);
+  w += V * y * y * .07;
+  w *= 1. - .46 * o2 * exp(-pow((y - .6) / .17, 2.)) + .10 * o2 * smoothstep(.7, 1., y);
+  float u = px / w;
+  float d = (texture2D(D, vec2(x, .5)).r * 2. - 1.) * 2.6;
+  float sag = y * (1.15 - .25 * y);
+  float ph = u * F * 6.2832 + .95 * sin(u * 4.3 + s * 2.7) + .3 * sin(u * 13. + s) + .42 * sin(y * 2.1 + u * 7. + s * 1.9) * y
+           + d * (.12 + sag) + .2 * sin(T * .8 + u * 6. + y * 2.2 + s) * y;
+  float amp = .92 + .25 * sin(u * 11. + s * 4.);
+  float h = sin(ph) + .22 * sin(2. * ph + 1.1 + s + y);
+  float dh = (cos(ph) + .44 * cos(2. * ph + 1.1 + s + y)) * amp;
+  vec3 n = normalize(vec3(-dh * (1.15 + O * .7), .10 + d * .05, 1.));
+  vec3 L = normalize(vec3(mix(-.62, .62, .0), .42, .72));
+  float diff = max(dot(n, L), 0.);
+  float ao = mix(.52, 1., smoothstep(-1.15, .75, h));
+  float rim = pow(1. - n.z, 1.5);
+  float pile = vn(vec2(u * F * 26., y * 34.)) * .5 + vn(vec2(u * F * 90., y * 210.)) * .5;
+  float grain = hash(gl_FragCoord.xy);
+  vec3 base = vec3(.032, .232, .164), sheen = vec3(.30, .63, .48);
+  vec3 c = base * (.42 + .94 * diff) * ao;
+  c += sheen * rim * (.06 + .62 * diff) * ao * .62 * (.72 + .56 * pile);
+  c *= .90 + .16 * pile + (grain - .5) * .07;
+  float spot = 1.22 - .62 * length((uv - vec2(.5, .74)) * vec2(1., .92));
+  c *= clamp(spot, .42, 1.2);
+  c *= mix(.45, 1., smoothstep(0., .07, y));
+  /* leading edge turns over */
+  float lead = smoothstep(.93, 1., u); c *= 1. - .34 * lead * (.4 + .6 * O);
+  /* stitched hem */
+  float hy = .958 + .006 * h; float on = step(fract(u * F * 5.), .6);
+  float st = smoothstep(2.2 / R.y, 1. / R.y, abs(y - hy)) * on; c = mix(c, vec3(.94, .90, .82) * (.35 + .75 * diff), st * .85);
+  c *= 1. - .3 * smoothstep(6. / R.y, 0., abs(y - hy + .006)) ;
+  /* tie-back cord */
+  float ty = .6 + .02 * sin(u * 3.); float tie = smoothstep(.72, .96, O) * smoothstep(9. / R.y, 6. / R.y, abs(y - ty));
+  c = mix(c, vec3(.82, .76, .64) * (.4 + .6 * abs(sin((u * 26. + y * 300.)))) * (.5 + .6 * diff), tie);
+  float a = 1.;
+  if (u > 1.) { float q = (u - 1.) * w * R.x / R.y; a = .62 * exp(-q * 16.) * step(.001, O); c = vec3(0.); }
+  if (y > .988 + .006 * h) { a = min(a, .5); c = vec3(0.); }
+  gl_FragColor = vec4(c * a, a);
+}`;
+    const sh = (t, src) => { const q = gl.createShader(t); gl.shaderSource(q, src); gl.compileShader(q); return q; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = {}; 'R T O V F K D'.split(' ').forEach(k => U[k] = gl.getUniformLocation(pr, k));
+    const N = 64, pos = new Float32Array(N), vel = new Float32Array(N), tex = new Uint8Array(N);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const S0 = { open: 0, lag: 0, w: 1, h: 1 };
+    const size = (w, h) => { const dpr = Math.min(devicePixelRatio || 1, 1.5); S0.w = w || cv.clientWidth; S0.h = h || cv.clientHeight; cv.width = Math.max(2, S0.w * dpr | 0); cv.height = Math.max(2, S0.h * dpr | 0); gl.viewport(0, 0, cv.width, cv.height); };
+    const step = dt => { const n = Math.max(1, Math.min(4, Math.round(dt * 120))); for (let q = 0; q < n; q++) { for (let i = 0; i < N; i++) { const l = pos[i ? i - 1 : 0], r = pos[i < N - 1 ? i + 1 : N - 1]; vel[i] += (l + r - 2 * pos[i]) * .16 - pos[i] * .012; vel[i] *= .978; } for (let i = 0; i < N; i++) pos[i] = clamp(-1, 1, pos[i] + vel[i]); } };
+    const push = (x, f, spread = 2.6) => { const c = x * (N - 1); for (let i = Math.max(0, c - 9 | 0); i < Math.min(N, c + 9); i++) vel[i] += f * Math.exp(-Math.pow((i - c) / spread, 2)); };
+    const draw = t => { for (let i = 0; i < N; i++) tex[i] = clamp(0, 255, Math.round((pos[i] * .5 + .5) * 255)); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, N, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, tex);
+      gl.uniform2f(U.R, cv.width, cv.height); gl.uniform1f(U.T, t); gl.uniform1f(U.O, S0.open); gl.uniform1f(U.V, S0.lag); gl.uniform1f(U.F, clamp(3.5, 10, Math.round(S0.w * .5 / 84 * 2) / 2)); gl.uniform1f(U.K, S0.w < 760 ? .4 : .34); gl.uniform1i(U.D, 0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const shot = (o, w, h, type) => { const k = S0.open; S0.open = o; size(w, h); draw(2.2); const u = cv.toDataURL(type || 'image/png', .86); S0.open = k; size(); draw(2.2); return u; };
+    size();
+    return { S: S0, size, step, push, draw, shot };
+  })();
+  if (cloth) {
+    root.classList.add('gl');
+    /* one closed frame of the same velvet lines the last section */
+    $('#visit').style.backgroundImage = `linear-gradient(rgba(6,28,20,.32), rgba(6,28,20,.32)), url(${cloth.shot(0, 1200, 900, 'image/jpeg')})`;
+  }
+
+  /* ================= nothing moves: lay it all out ================= */
+  if (!cloth) root.classList.add('nogl');
+  if (still || !cloth) {
+    if (cloth) cloth.draw(2.2);
+    const room = document.createElement('div'); room.className = 'still-room';
+    room.innerHTML = $('.room').outerHTML; $('#hero').after(room);
+    if (cloth) { const im = new Image(); im.className = 'drape'; im.alt = ''; im.src = cloth.shot(1, Math.min(1400, innerWidth), Math.max(480, innerHeight * .84)); room.append(im); }
+    const cap = $('#reveal').cloneNode(true); cap.removeAttribute('id'); room.append(cap);
+    addEventListener('resize', () => { if (cloth) { cloth.size(); cloth.draw(2.2); } });
+  }
+
+  const bar = $('.preview-bar'), barH = () => root.style.setProperty('--bar', bar.offsetHeight + 'px'); barH(); addEventListener('resize', barH);
+
+  /* progress along the page drives the tape */
+  const tape = $('#tape'), tapeN = $('#tapeN'), nav = $('#nav');
+  const onScroll = () => { const p = clamp(0, 1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)); tape.style.setProperty('--p', p.toFixed(4)); tapeN.textContent = Math.round(p * 150); nav.classList.toggle('stuck', scrollY > 40); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  if (!hasGsap) { show(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  /* ================= smooth scroll ================= */
+  let lenis = null;
+  if (window.Lenis && !still) {
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), el = a.dataset.go && innerWidth < 1081 ? $('#bench') : $(id); if (!el) return;
+    e.preventDefault(); const off = id === '#top' ? 0 : a.dataset.go ? -84 : -40;
+    if (lenis) lenis.scrollTo(id === '#top' ? 0 : el, { offset: off }); else scrollTo(0, id === '#top' ? 0 : el.getBoundingClientRect().top + scrollY + off);
+  }));
+
+  /* ================= masked words, never letters ================= */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+  const heads = $$('[data-split]').filter(el => !el.closest('.still-room')).map(el => ({ el, ar: split($('.ar', el)), en: split($('.en', el)) }));
+
+  /* ================= opening: the curtain sweeps shut, then the line lands ================= */
+  const drape = { intro: still ? 0 : .8, scroll: 0 };
+  const H = heads[0];
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.to(drape, { intro: 0, duration: 1.7, ease: 'power3.inOut' }, 0)
+    .from('#nav', { autoAlpha: 0, duration: .8 }, .6)
+    .from(H.ar, { yPercent: 125, duration: 1.2, stagger: .1 }, 1)
+    .from(H.en, { yPercent: 125, duration: 1.2, stagger: .1 }, 1)
+    .from('[data-hi]', { y: 24, autoAlpha: 0, duration: .9, stagger: .1, ease: 'power3.out' }, 1.5)
+    .from('.dock', { yPercent: 110, duration: .8, ease: 'power3.out' }, 1.6);
+  if (frozen) { show(); tl.seek(parseFloat(params.get('t')) || 0); }
+  else if (reduce) { show(); tl.progress(1); }
+  else { show(); tl.progress(0); const go = () => tl.play(); Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(go); }
+  window.__ready = true;
+  if (still) return;
+
+  /* ================= scroll opens the curtain ================= */
+  const cap = heads.find(h => h.el.closest('#reveal'));
+  let heroOn = true;
+  gsap.set([cap.ar, cap.en], { yPercent: 125 });
+  if (cloth) gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5 } })
+    .to('#front', { yPercent: -16, duration: .3, ease: 'power1.in' }, .04).to('#front', { autoAlpha: 0, duration: .16 }, .12)
+    .to(drape, { scroll: 1, duration: .62, ease: 'power1.inOut' }, .1)
+    .fromTo('#roomImg', { scale: 1.16 }, { scale: 1, duration: .8, ease: 'power1.out' }, .1)
+    .to(cap.ar, { yPercent: 0, duration: .16, stagger: .025, ease: 'power3.out' }, .6)
+    .to(cap.en, { yPercent: 0, duration: .16, stagger: .025, ease: 'power3.out' }, .6)
+    .to({}, { duration: .12 }, .88);
+  new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe($('#stage'));
+  if (cloth) {
+    let last = drape.intro, prevT = 0, breeze = 0;
+    const stage = $('#stage'); let px = null, pt = 0;
+    const move = e => { const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, now = performance.now(); if (px !== null && now - pt < 120) { const f = clamp(-.17, .17, (x - px) * 4.2 * (r.width < 760 ? .6 : 1)); if (Math.abs(f) > .001) cloth.push(x, f); } px = x; pt = now; };
+    stage.addEventListener('pointermove', move, { passive: true });
+    stage.addEventListener('pointerdown', e => { const r = stage.getBoundingClientRect(); cloth.push((e.clientX - r.left) / r.width, .16, 3.4); }, { passive: true });
+    let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => cloth.size(), 80); });
+    gsap.ticker.add(t => {
+      if (!heroOn || document.hidden) { prevT = t; return; }
+      const dt = Math.min(.05, t - prevT || .016); prevT = t;
+      const o = Math.max(drape.intro, drape.scroll), v = (o - last) / dt; last = o;
+      cloth.S.open = o; cloth.S.lag += (clamp(-1, 1, -v * 1.1) * -1 - cloth.S.lag) * Math.min(1, dt * 5);
+      if (Math.abs(v) > .05) { cloth.push(.5 - .46 * (1 - o * .66), clamp(-.03, .03, v * .02), 4); cloth.push(.5 + .46 * (1 - o * .66), clamp(-.03, .03, -v * .02), 4); }
+      breeze -= dt; if (breeze < 0) { breeze = 3.2 + Math.random() * 2.6; cloth.push(.08 + Math.random() * .84, (Math.random() > .5 ? 1 : -1) * .09, 4); }
+      cloth.step(dt); cloth.draw(t);
+    });
+  }
+
+  /* ================= stitches sew themselves ================= */
+  $$('[data-stitch]').forEach(s => {
+    const o = { p: 0 };
+    const put = () => { s.style.setProperty('--p', o.p.toFixed(4)); s.style.setProperty('--n', o.p > .002 && o.p < .995 ? 1 : 0); s.style.setProperty('--bob', (Math.sin(o.p * 150) * 9).toFixed(1)); };
+    put();
+    gsap.to(o, { p: 1, ease: 'none', onUpdate: put, scrollTrigger: { trigger: s, start: 'top 96%', end: 'top 22%', scrub: .7 } });
+  });
+  const lr = $('#label svg rect'), mask = { p: 0 };
+  const putL = () => { const L = lr.getTotalLength ? lr.getTotalLength() : 1600, on = L * mask.p, n = Math.floor(on / 21); lr.style.strokeDasharray = mask.p >= 1 ? '13 8' : '13 8 '.repeat(n) + `0 ${L + 40}`; };
+  putL();
+  gsap.to(mask, { p: 1, duration: 2.6, ease: 'power1.inOut', onUpdate: putL, scrollTrigger: { trigger: '#label', start: 'top 78%' } });
+
+  /* ================= reveals ================= */
+  heads.slice(1).filter(h => h !== cap).forEach(({ el, ar, en }) => [ar, en].forEach(w => gsap.from(w, { yPercent: 125, duration: 1.1, stagger: .08, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 86%' } })));
+  gsap.set('[data-reveal]', { y: 24, autoAlpha: 0 });
+  ScrollTrigger.batch('[data-reveal]', { start: 'top 92%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .09, ease: 'power3.out' }) });
+  gsap.fromTo('#draft .d1 path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, stagger: .25, ease: 'power2.inOut', scrollTrigger: { trigger: '#draft', start: 'top 88%' } });
+  gsap.fromTo('#draft .sc', { x: 30, y: 196 }, { x: 330, y: 196, ease: 'none', scrollTrigger: { trigger: '#draft', start: 'top 90%', end: 'top 5%', scrub: .6 } });
+  gsap.to('#draft .sc path:nth-of-type(1)', { rotation: -7, svgOrigin: '7 0', duration: .5, repeat: -1, yoyo: true, ease: 'sine.inOut' }), gsap.to('#draft .sc path:nth-of-type(2)', { rotation: 7, svgOrigin: '7 0', duration: .5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  $$('[data-pc]').forEach((p, i) => {
+    const t = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 82%' } });
+    t.from($('.chalkline', p), { clipPath: 'inset(0% 100% 0% 0%)', duration: 1, ease: 'power2.inOut' }, 0)
+     .from($('.pink', p), { y: 90, rotation: i % 2 ? 5 : -5, autoAlpha: 0, duration: 1.1, ease: 'power3.out' }, .15)
+     .from($('.pin', p), { y: -60, autoAlpha: 0, duration: .5, ease: 'back.out(2.4)' }, .95)
+     .from($('figcaption', p), { y: 20, autoAlpha: 0, duration: .8, ease: 'power3.out' }, .6);
+    gsap.fromTo($('img', p), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+  gsap.from('#bench', { y: 70, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '#bench', start: 'top 88%' } });
+  gsap.from('#sw button', { y: -34, rotation: 14, opacity: 0, duration: .6, stagger: .05, ease: 'back.out(1.7)', clearProps: 'all', scrollTrigger: { trigger: '#sw', start: 'top 92%' }, onComplete: () => FAB.forEach(f => $(`[data-fab="${f.id}"]`).style.setProperty('--tx', `var(--t-${f.id})`)) });
+  gsap.from('#hands .a', { y: 80, rotation: -3, autoAlpha: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#hands', start: 'top 80%' } });
+  gsap.from('#hands .b', { y: 120, rotation: 6, autoAlpha: 0, duration: 1.2, delay: .2, ease: 'power3.out', scrollTrigger: { trigger: '#hands', start: 'top 70%' } });
+  $$('#hands img').forEach(m => gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('#bolts li').forEach((li, i) => {
+    const n = $('[data-count]', li), end = +n.dataset.count, o = { v: 0 }; n.textContent = '0';
+    gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 99%' }, delay: i * .05 }).from($('.cloth i', li), { width: 0, duration: 1.3, ease: 'power3.inOut' }, 0).to(o, { v: end, duration: 1.3, ease: 'power2.out', onUpdate: () => n.textContent = Math.round(o.v) }, .1);
+  });
+  gsap.from('#label', { y: 90, rotation: 4, autoAlpha: 0, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '#label', start: 'top 88%' } });
+
+  /* ================= the pinned strip-down ================= */
+  {
+    const bay = $('#bay');
+    bay.innerHTML = svg(`<defs><clipPath id="wipe"><rect id="wipeR" x="0" y="0" width="0" height="600"/></clipPath></defs>${floor()}${frame()}${web()}${foam()}<g class="nw" clip-path="url(#wipe)">${coverAll()}</g><g id="edge" opacity="0"><path d="M0,96V452" stroke="#efe8d8" stroke-width="2" stroke-dasharray="7 5"/><use href="#needle" x="-2" y="430" width="66" height="36"/></g>${worn()}`, '', '20 60 860 450');
+    const q = s => $$(s, bay), O = k => q(`[data-o="${k}"]`);
+    q('[data-w]').forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    gsap.set(q('[data-s]'), { scaleY: 0, transformOrigin: '50% 100%' });
+    gsap.set(q('[data-f]'), { opacity: 0, y: -90 });
+    const steps = $('#steps'), setStep = n => stepLis.forEach((s, i) => s.classList.toggle('on', i === n));
+    const off = (els, v, at) => t.to(els, { ...v, duration: .75, ease: 'power2.in' }, at).to(els, { opacity: 0, duration: .22 }, at + .5);
+    const t = gsap.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: '#proc', start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: s => { const p = s.progress; steps.style.setProperty('--p', p.toFixed(3)); setStep(p < .13 ? 0 : p < .46 ? 1 : p < .69 ? 2 : 3); } } });
+    /* 0..10 timeline units */
+    t.to(q('.wn'), { y: 5, duration: .5, ease: 'sine.inOut' }, .5);
+    off(O('s0'), { y: 150, x: -60, rotation: -16, transformOrigin: '50% 50%' }, 1.2);
+    off(O('s1'), { y: 170, rotation: 8, transformOrigin: '50% 50%' }, 1.32);
+    off(O('s2'), { y: 150, x: 70, rotation: 18, transformOrigin: '50% 50%' }, 1.44);
+    t.to(O('row'), { opacity: 0, duration: .2 }, 1.4);
+    off(O('c0'), { y: -130, x: -90, rotation: -20, transformOrigin: '50% 50%' }, 1.75);
+    off(O('c1'), { y: -160, rotation: 9, transformOrigin: '50% 50%' }, 1.87);
+    off(O('c2'), { y: -130, x: 90, rotation: 22, transformOrigin: '50% 50%' }, 1.99);
+    off(O('al'), { x: -150, y: 40, rotation: -14, transformOrigin: '50% 100%' }, 2.3);
+    off(O('ar'), { x: 150, y: 40, rotation: 14, transformOrigin: '50% 100%' }, 2.3);
+    off(O('rail'), { y: 110, scaleY: .5, transformOrigin: '50% 100%' }, 2.45);
+    off(O('back'), { y: -120, scaleY: .7, transformOrigin: '50% 0%' }, 2.6);
+    t.to(q('[data-w]'), { strokeDashoffset: 0, duration: .5, stagger: .035, ease: 'none' }, 3)
+     .to(q('[data-s]'), { scaleY: 1, duration: .5, stagger: .03, ease: 'back.out(2.5)' }, 3.7)
+     .to(q('[data-f]'), { y: 0, opacity: 1, duration: .6, stagger: .16, ease: 'power3.out' }, 4.75)
+     .to('#edge', { opacity: 1, duration: .05 }, 6.9)
+     .fromTo('#wipeR', { attr: { width: 30 } }, { attr: { width: 880 }, duration: 2, ease: 'none' }, 6.9)
+     .fromTo('#edge', { x: 30 }, { x: 880, duration: 2, ease: 'none' }, 6.9)
+     .to('#edge', { opacity: 0, duration: .1 }, 8.8)
+     .to(bay.querySelector('svg'), { scale: 1.03, transformOrigin: '50% 80%', duration: .4, ease: 'power2.out' }, 8.9)
+     .to(bay.querySelector('svg'), { scale: 1, duration: .5 }, 9.3)
+     .to({}, { duration: .2 }, 9.8);
+    /* the work lamp sways, or follows the pointer */
+    const lamp = $('#lamp'), L = { x: 34, y: 50 }, put = () => { lamp.style.setProperty('--lx', L.x.toFixed(2) + '%'); lamp.style.setProperty('--ly', L.y.toFixed(2) + '%'); }; put();
+    const sway = gsap.to(L, { x: 56, y: 44, duration: 5, ease: 'sine.inOut', yoyo: true, repeat: -1, onUpdate: put, paused: true });
+    ScrollTrigger.create({ trigger: '#proc', start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? sway.play() : sway.pause() });
+    if (fine) { const pin = $('#procPin'), lx = gsap.quickTo(L, 'x', { duration: .9, ease: 'power3', onUpdate: put }), ly = gsap.quickTo(L, 'y', { duration: .9, ease: 'power3', onUpdate: put }); pin.addEventListener('pointermove', e => { sway.pause(); const r = pin.getBoundingClientRect(); lx((e.clientX - r.left) / r.width * 100); ly((e.clientY - r.top) / r.height * 100); }, { passive: true }); }
+  }
+
+  /* ================= the page answers the cursor ================= */
+  if (fine) {
+    $$('.magnetic').forEach(b => { const x = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), y = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .3); }); b.addEventListener('pointerleave', () => { x(0); y(0); }); });
+    scene.addEventListener('pointermove', e => { const r = scene.getBoundingClientRect(); scene.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100 + '%'); scene.style.setProperty('--my', (e.clientY - r.top) / r.height * 100 + '%'); }, { passive: true });
+    const lb = $('#label'), rx = gsap.quickTo(lb, 'rotationX', { duration: .8, ease: 'power3' }), ry = gsap.quickTo(lb, 'rotationY', { duration: .8, ease: 'power3' });
+    $('#visit').addEventListener('pointermove', e => { const r = lb.getBoundingClientRect(); ry(clamp(-1, 1, (e.clientX - r.left - r.width / 2) / innerWidth * 2) * 9); rx(clamp(-1, 1, (e.clientY - r.top - r.height / 2) / innerHeight * 2) * -7); }, { passive: true });
+  }
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

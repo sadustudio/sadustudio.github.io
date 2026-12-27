@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#dfe8c6">
+<title>حلويات هاف كيك | نموذج تجريبي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232b140f' d='M16 2a13 13 0 0 0 0 26z'/%3E%3Cpath fill='%23c4184f' d='M16 5a13 13 0 0 1 0 26z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('pre')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pist: #dfe8c6; --pist-2: #cbd9a3; --pist-3: #8da552; --cream: #f8f7ea;
+  --ink: #2b140f; --ink-2: #3c1f17; --muted: rgba(43, 20, 15, .74); --line: rgba(43, 20, 15, .16);
+  --on-ink: #eef2da; --on-ink-muted: rgba(238, 242, 218, .76); --line-ink: rgba(238, 242, 218, .18);
+  --accent: #c4184f; --accent-ink: #fff;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --gutter: clamp(20px, 5vw, 80px); --edge: max(var(--gutter), calc((100vw - 1600px) / 2 + var(--gutter))); --section: clamp(80px, 10vw, 144px);
+  --f: 'Rubik', system-ui, sans-serif; --d: 'Marhey', 'Rubik', sans-serif;
+  --dock-h: 0px; --head-h: 64px;
+}
+* { box-sizing: border-box; }
+html { background: var(--pist); color: var(--ink); font-family: var(--f); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; padding-bottom: var(--dock-h); background: var(--ink); }
+main { background: var(--pist); }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
+.nb { white-space: nowrap; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pre .top, .pre .hero { visibility: hidden; }
+section { position: relative; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .06em .24em; margin: -.16em -.06em -.24em; }
+.wi { display: inline-block; will-change: transform; }
+h2 { font-family: var(--d); font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1.3; text-wrap: balance; }
+html[lang="en"] h2 { line-height: 1.1; letter-spacing: -.02em; }
+
+/* preview bar */
+.preview-bar { position: relative; z-index: 60; display: flex; align-items: center; justify-content: center; gap: var(--s2); background: var(--ink); color: var(--on-ink-muted); font-size: 12px; line-height: 1.4; text-align: center; padding: var(--s2) var(--s4); }
+.preview-bar::before { content: ''; flex: none; width: 5px; height: 10px; border-radius: 0 10px 10px 0; background: var(--accent); }
+
+/* buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 52px; padding: 0 var(--s5); border: 1px solid color-mix(in srgb, currentColor 26%, transparent); color: inherit; font: inherit; font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-fill:hover { background: #d62a61; border-color: #d62a61; }
+.btn-line { background: transparent; }
+.btn-line:hover { border-color: currentColor; }
+.btn-sm { height: 44px; padding: 0 var(--s4); font-size: 14px; }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: var(--pist); }
+.top::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); opacity: 0; transition: opacity .3s; }
+.top.stuck::after { opacity: 1; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); height: var(--head-h); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font-family: var(--d); font-weight: 700; font-size: 24px; line-height: 1; }
+.brand i { position: relative; width: 30px; height: 30px; flex: none; }
+.brand i::before, .brand i::after { content: ''; position: absolute; top: 0; width: 15px; height: 30px; transition: translate .4s cubic-bezier(.3, 1.6, .5, 1); }
+.brand i::before { left: 0; border-radius: 15px 0 0 15px; background: var(--ink); }
+.brand i::after { right: 0; border-radius: 0 15px 15px 0; background: var(--accent); translate: 0 5px; }
+.brand:hover i::after { translate: 0 0; }
+.nav { display: flex; align-items: center; gap: var(--s6); font-size: 15px; font-weight: 500; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 calc(100% - 8px) / 0 2px; transition: background-size .3s; }
+html[dir="rtl"] .nav a { background-position-x: 100%; }
+.nav a:hover { background-size: 100% 2px; }
+@media (max-width: 860px) { .nav a { display: none; } }
+
+/* the photographed half cake, turned round to make a whole one */
+.cake { position: relative; width: var(--D); height: var(--D); flex: none; }
+.hf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; overflow: hidden; border-radius: 0 100% 100% 0 / 0 50% 50% 0; background: #e0d5a4; }
+.hf.l { transform: rotate(180deg); transform-origin: 0 50%; }
+.hf img { position: absolute; max-width: none; left: -1.4%; top: -2.93%; width: 150.4%; height: 100.25%; filter: brightness(1.16) saturate(1.08) contrast(1.04); }
+.hf img.m { transform: rotate(60deg); transform-origin: .9% 52.8%; }
+
+/* hero: one straight cut through everything */
+.hero { --cut: 55%; --slip: 1.6vw; --D: min(38vw, 62svh); position: relative; height: calc(100svh - var(--head-h) - 34px); min-height: 560px; max-height: 900px; overflow: hidden; background: var(--pist); }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene.b { background: var(--ink); color: var(--on-ink); clip-path: inset(var(--cut) 0 0 0); }
+.slab { position: absolute; inset: 0; will-change: transform; }
+.scene.a .slab { transform: translateX(var(--slip)); }
+.scene.b .slab { transform: translateX(calc(var(--slip) * -1)); }
+.word { position: absolute; top: var(--cut); inset-inline-start: var(--edge); font-family: var(--d); font-weight: 700; font-size: min(15.4vw, 46svh, 290px); line-height: 1; white-space: nowrap; transform: translateY(-50%); }
+html[lang="en"] .word { font-size: min(11.6vw, 38svh, 220px); letter-spacing: -.03em; transform: translateY(-48%); }
+.word .w { padding: .3em .08em .4em; margin: -.3em -.08em -.4em; }
+.hero-cake { position: absolute; top: var(--cut); inset-inline-end: calc(var(--gutter) * -.6); width: var(--D); height: var(--D); margin-top: calc(var(--D) / -2); border-radius: 50%; }
+.scene.a .hero-cake { box-shadow: 0 0 60px rgba(43, 20, 15, .22); }
+.knife { position: absolute; z-index: 3; top: var(--cut); left: 0; right: 0; height: 4px; margin-top: -2px; background: var(--accent); transform: scaleX(0); }
+.hero-up { position: absolute; z-index: 4; inset-inline-start: var(--edge); top: clamp(20px, 5svh, 56px); display: flex; align-items: center; gap: var(--s3); min-height: 44px; font-size: 16px; }
+.hero-up b { font-family: var(--d); font-size: 34px; line-height: 1; }
+.pies { display: inline-flex; gap: 4px; direction: ltr; }
+.pies i { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+.pies i:last-child { background: conic-gradient(var(--ink) 0 70%, rgba(43, 20, 15, .2) 70%); }
+.hero-low { position: absolute; z-index: 4; inset-inline-start: var(--edge); bottom: clamp(28px, 5svh, 56px); width: min(520px, 50vw); color: var(--on-ink); }
+.hero-low .say { font-family: var(--d); font-weight: 600; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.35; }
+.hero-low p + p { margin-top: var(--s1); color: var(--on-ink-muted); text-wrap: balance; }
+.row-cta { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+.hero-dome { display: none; }
+
+@media (max-width: 760px) {
+  .hero { --cut: 184px; --slip: 7px; --D: min(76vw, 330px); height: auto; min-height: 0; max-height: none; padding-block: calc(var(--cut) + 72px) calc(var(--D) / 2 + var(--s5)); }
+  .word { inset-inline-start: 0; width: 100%; text-align: center; font-size: 23.4vw; }
+  html[lang="en"] .word { font-size: 19vw; }
+  .hero-cake { display: none; }
+  .hero-up { inset-inline: var(--gutter); justify-content: center; top: 14px; font-size: 15px; }
+  .hero-up b { font-size: 28px; }
+  .hero-up > span { white-space: nowrap; font-size: 14px; }
+  .pies i { width: 15px; height: 15px; }
+  .hero-low { position: relative; inset: auto; width: auto; padding-inline: var(--gutter); text-align: center; }
+  .hero-low .say { font-size: 27px; }
+  html[lang="en"] .hero-low .say { font-size: 23px; }
+  .hero-low p + p { font-size: 16px; line-height: 1.5; }
+  .hero-low .row-cta { justify-content: center; gap: var(--s2); margin-top: var(--s4); }
+  .hero-low .btn { padding: 0 var(--s4); font-size: 15px; }
+  .hero-dome { display: block; position: absolute; z-index: 2; left: 50%; bottom: calc(var(--D) / -2); width: var(--D); margin-left: calc(var(--D) / -2); }
+}
+
+/* half-circle tiles */
+.tiles { display: grid; background: var(--ink); overflow: hidden; }
+.tiles i { position: relative; aspect-ratio: 1; background: var(--a); overflow: hidden; }
+.tiles i::before { content: ''; position: absolute; inset: 0 0 0 50%; background: var(--b); border-radius: 100% 0 0 100% / 50% 0 0 50%; transform-origin: 0 50%; rotate: calc(var(--r) * 90deg); transition: rotate .7s cubic-bezier(.6, 0, .2, 1); }
+
+/* the cut */
+.cut { background: var(--pist); }
+.cut-stage { --open: 1; --W: min(46vw, 620px); --D: min(38vw, 58svh); display: grid; align-content: center; justify-items: center; gap: var(--s6); min-height: 100svh; padding-block: var(--s8); overflow: hidden; }
+.cut.live { height: 290svh; }
+.cut.live .cut-stage { position: sticky; top: 0; height: 100svh; min-height: 0; padding-block: calc(var(--head-h) + var(--s4)) var(--s4); }
+.cut-head { text-align: center; padding-inline: var(--gutter); }
+.cut-head p { max-width: 54ch; margin: var(--s2) auto 0; color: var(--muted); text-wrap: balance; }
+.cut-board { position: relative; width: calc(var(--W) + var(--D)); height: var(--D); }
+.cut-board .cake { position: absolute; top: 0; left: calc(50% - var(--D) / 2); }
+.cut-board .hf { box-shadow: 0 0 50px rgba(43, 20, 15, .22); translate: calc(var(--open) * var(--W) / 2) 0; }
+.cut-board .hf.l { translate: calc(var(--open) * var(--W) / -2) 0; }
+.blade { position: absolute; z-index: 5; top: -5%; bottom: -5%; left: 50%; width: 4px; margin-left: -2px; background: var(--accent); transform: scaleY(0); transform-origin: 50% 0; }
+.layers { position: absolute; z-index: 2; inset: 0 calc(var(--D) / 2 - 1px); display: flex; flex-direction: column; clip-path: inset(0 calc((1 - var(--open)) * 50%)); }
+.layer { position: relative; flex: var(--n) 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-inline: clamp(16px, 3vw, 40px); background-color: var(--c); color: var(--t); }
+.layer + .layer::before { content: ''; position: absolute; inset: -9px 0 auto; height: 12px; background: repeat-x 0 0 / 120px 12px; }
+.layer:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='%23f8f7ea' d='M0 10V6C10 6 20 1 35 1S60 8 78 8 105 6 120 6V10z'/%3E%3C/svg%3E"); }
+.layer:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='%233c1f17' d='M0 10V6C10 6 20 1 35 1S60 8 78 8 105 6 120 6V10z'/%3E%3C/svg%3E"); }
+.layer:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath fill='%23c4184f' d='M0 10V6C10 6 20 1 35 1S60 8 78 8 105 6 120 6V10z'/%3E%3C/svg%3E"); }
+.layer.sponge { background-image: radial-gradient(ellipse 5px 2.5px at 30% 40%, var(--p) 98%, transparent), radial-gradient(ellipse 3px 2px at 70% 60%, var(--p) 98%, transparent), radial-gradient(ellipse 7px 3px at 50% 50%, var(--p) 98%, transparent), radial-gradient(circle 1.5px at 20% 80%, var(--p) 98%, transparent); background-size: 61px 37px, 43px 29px, 97px 71px, 31px 23px; }
+.layer b { font-family: var(--d); font-weight: 700; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.2; }
+.layer > span { font-size: clamp(14px, 1.3vw, 18px); font-weight: 500; white-space: nowrap; }
+@media (max-width: 760px) {
+  .cut-stage { --D: min(66vw, 30svh); --H: min(74vw, 33svh); --W: var(--H); gap: var(--s4); }
+  .cut.live .cut-stage { padding-block: calc(var(--head-h) + var(--s2)) calc(var(--dock-h) + var(--s2)); }
+  .cut-head h2 { font-size: min(8.4vw, 34px); }
+  html[lang="en"] .cut-head h2 { font-size: 7.4vw; }
+  .layer { padding-inline: var(--s3); gap: var(--s2); }
+  .layer b { font-size: min(24px, 3.1svh); white-space: nowrap; }
+  html[lang="en"] .layer b { font-size: min(21px, 2.6svh); }
+  .layer > span { font-size: min(14px, 1.9svh); }
+  .cut-head p { font-size: 15px; line-height: 1.5; }
+  .cut-board { width: var(--D); height: calc(var(--H) + var(--D)); }
+  .cut-board .cake { top: calc(50% - var(--D) / 2); left: 0; rotate: 90deg; }
+  .layers { inset: calc(var(--D) / 2 - 1px) 0; clip-path: inset(calc((1 - var(--open)) * 50%) 0); }
+  .blade { top: 50%; bottom: auto; left: -8%; width: 116%; height: 4px; margin: -2px 0 0; transform: scaleX(0); transform-origin: 0 50%; }
+}
+
+/* the two sides of the shop: discs that sit half off the page */
+.sides { --R: min(26vw, 440px); background: var(--cream); padding-block: var(--section); overflow: clip; }
+.side { position: relative; height: calc(var(--R) * 2); pointer-events: none; }
+.side + .side { margin-top: calc(var(--R) * -.5); }
+.side > * { pointer-events: auto; }
+.disc { position: absolute; top: 0; width: calc(var(--R) * 2); height: calc(var(--R) * 2); border-radius: 50%; inset-inline-start: calc(var(--R) * -1); transition: translate .8s cubic-bezier(.2, .9, .2, 1); }
+.side:nth-child(even) .disc { inset-inline: auto calc(var(--R) * -1); }
+.disc span { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 60px rgba(43, 20, 15, .16); }
+.disc img { width: 100%; height: 100%; object-fit: cover; }
+.disc img.near { position: absolute; max-width: none; left: -35%; top: -17%; width: 135%; height: 135%; object-position: 100% 50%; transform-origin: 63% 49.6%; }
+.side-txt { position: absolute; top: 50%; transform: translateY(-50%); inset-inline-start: calc(var(--R) + 5vw); max-width: calc(100vw - var(--R) - 10vw); }
+.side:nth-child(even) .side-txt { inset-inline: auto calc(var(--R) + 5vw); }
+.side h3 { font-family: var(--d); font-weight: 700; font-size: clamp(50px, 9.4vw, 156px); line-height: 1.12; margin-bottom: var(--s5); }
+html[lang="en"] .side h3 { font-size: clamp(38px, 7.4vw, 124px); line-height: 1; letter-spacing: -.03em; margin-bottom: var(--s3); }
+.side p { max-width: 34ch; font-size: clamp(16px, 1.5vw, 20px); color: var(--muted); }
+.ask { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; margin-top: var(--s2); font-weight: 600; color: var(--accent); }
+.ask::after { content: ''; width: 9px; height: 18px; background: currentColor; border-radius: 9px 0 0 9px; transition: translate .3s; }
+html[lang="en"] .ask::after { transform: scaleX(-1); }
+.ask:hover::after { translate: -6px 0; }
+html[lang="en"] .ask:hover::after { translate: 6px 0; }
+@media (hover: hover) {
+  .side:hover .disc { translate: calc(var(--R) * -.22) 0; }
+  .side:nth-child(even):hover .disc { translate: calc(var(--R) * .22) 0; }
+  html[dir="ltr"] .side:hover .disc { translate: calc(var(--R) * .22) 0; }
+  html[dir="ltr"] .side:nth-child(even):hover .disc { translate: calc(var(--R) * -.22) 0; }
+}
+.sides-note { margin-top: var(--s6); font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) {
+  .sides { --R: 43vw; }
+  .side + .side { margin-top: calc(var(--R) * -.36); }
+  .side-txt { max-width: 49vw; inset-inline-start: calc(var(--R) + 4vw); }
+  .side:nth-child(even) .side-txt { inset-inline: auto calc(var(--R) + 4vw); }
+  .side h3 { font-size: 11.4vw; line-height: 1.15; margin-bottom: var(--s4); }
+  html[lang="en"] .side h3 { font-size: 9.6vw; }
+  .side p { font-size: 15px; line-height: 1.5; margin-top: var(--s2); }
+}
+
+/* tray */
+.make { background: var(--pist-2); padding-block: var(--section) calc(var(--section) + 6vw); overflow: clip; }
+.make .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.tray { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1; margin-inline: auto; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.seats { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seats path { fill: var(--ink); }
+.plate { position: absolute; inset: 9.5%; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -24px rgba(43, 20, 15, .55); }
+.food { position: absolute; inset: 4%; border-radius: 50%; overflow: hidden; }
+.food img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.food:not(.sweet) img { filter: brightness(1.3) saturate(1.1); }
+.food.sweet { clip-path: inset(0 0 0 var(--x)); }
+html[dir="ltr"] .food.sweet { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.divide { position: absolute; z-index: 3; top: 50%; left: calc(12.7% + var(--x) * .746); width: 4px; height: calc(var(--h, 1) * 81%); margin-left: -2px; transform: translateY(-50%); background: var(--accent); }
+.grip { position: absolute; top: 50%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 22px -8px rgba(43, 20, 15, .7); cursor: ew-resize; touch-action: none; transition: scale .2s; }
+.grip:active { scale: .92; }
+.grip svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.make h2 { font-size: clamp(32px, 3.7vw, 54px); }
+.make h2 em { font-style: normal; color: var(--accent); }
+.make .lead { text-wrap: balance; margin-top: var(--s3); color: var(--muted); max-width: 44ch; }
+.ratio { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s6); }
+.ratio b { display: block; font-family: var(--d); font-size: clamp(38px, 4vw, 58px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ratio span { font-weight: 500; }
+.ratio > :last-child { text-align: end; }
+.presets { display: grid; grid-template-columns: repeat(3, auto); gap: var(--s2); margin-top: var(--s4); }
+.presets .btn { padding: 0 var(--s2); height: 48px; font-size: 15px; font-weight: 500; }
+.presets .btn[aria-pressed="true"] { background-color: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.guests { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-top: var(--s5); padding-block: var(--s4); border-block: 1px solid var(--line); font-weight: 500; }
+.step { display: flex; align-items: center; gap: var(--s4); }
+.step .btn { width: 48px; height: 48px; padding: 0; font-size: 24px; font-weight: 500; }
+.step .btn:disabled { opacity: .35; cursor: default; }
+.step output { min-width: 2ch; text-align: center; font-family: var(--d); font-weight: 700; font-size: 34px; line-height: 1; transform: translateY(4px); }
+.msg { margin-top: var(--s5); padding: var(--s4) var(--s5); background: var(--cream); border-radius: 18px 18px 18px 4px; font-size: 16px; line-height: 1.6; }
+html[lang="en"] .msg { border-radius: 18px 18px 4px 18px; }
+.make .send { width: 100%; margin-top: var(--s4); }
+.make .fine { margin-top: var(--s3); font-size: 14px; color: var(--muted); }
+@media (max-width: 860px) {
+  .make .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .make-panel { display: contents; }
+  .make-head { order: -1; }
+  .tray { max-width: 460px; }
+  .ratio { margin-top: 0; }
+  .presets .btn { padding: 0 6px; font-size: 14px; }
+  .presets, .guests, .msg, .make .send, .make .fine { margin-top: 0; }
+}
+
+/* visit: a chocolate half circle */
+.visit { background: var(--pist-2); }
+.dome { background: var(--ink); color: var(--on-ink); border-radius: 50% 50% 0 0 / 20vw 20vw 0 0; padding-block: clamp(96px, 15vw, 220px) var(--s8); overflow: clip; }
+.bye { --s: 1.4vw; --c: 52%; text-align: center; font-family: var(--d); font-weight: 700; font-size: clamp(44px, 9vw, 150px); line-height: 1.24; }
+html[lang="en"] .bye { --s: .77vw; --c: 57%; font-size: clamp(38px, 8vw, 132px); line-height: 1.12; letter-spacing: -.03em; }
+.sl { position: relative; display: table; margin-inline: auto; white-space: nowrap; }
+.sl > span { display: block; }
+.sl > .t { clip-path: inset(-20% -20% calc(100% - var(--c)) -20%); transform: translateX(var(--s)); }
+.sl > .u { position: absolute; inset: 0; clip-path: inset(var(--c) -20% -20% -20%); transform: translateX(calc(var(--s) * -1)); color: var(--pist-2); }
+.visit-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 112px); align-items: center; margin-top: var(--s9); }
+.visit-photo { position: relative; width: min(100%, 300px); aspect-ratio: 1 / 2; justify-self: end; overflow: hidden; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }
+html[dir="ltr"] .visit-photo { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.visit-photo img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 60%; filter: hue-rotate(-14deg) saturate(1.05); }
+.facts > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--s4); padding-block: var(--s4); border-bottom: 1px solid var(--line-ink); }
+.facts dt { color: var(--on-ink-muted); font-size: 15px; padding-top: 3px; }
+.facts dd { font-size: clamp(18px, 1.7vw, 22px); font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.facts dd a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.facts .second dd { font-size: 16px; font-weight: 400; color: var(--on-ink-muted); }
+footer { background: var(--ink); color: var(--on-ink-muted); padding-block: var(--s5); font-size: 13px; line-height: 1.6; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s6); }
+@media (max-width: 760px) {
+  .bye { --s: .8vw; font-size: 14.5vw; }
+  html[lang="en"] .bye { --s: .45vw; font-size: 14vw; }
+  .visit-grid { grid-template-columns: minmax(0, 1fr); margin-top: var(--s8); }
+  .visit-photo { order: 2; aspect-ratio: 2 / 1; width: 100%; max-height: none; margin: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  html[dir="ltr"] .visit-photo { border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .visit-photo img { object-position: 50% 26%; }
+  .facts > div { grid-template-columns: 84px minmax(0, 1fr); }
+  .dome { padding-bottom: 0; }
+  .row-cta.places { display: none; }
+}
+
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(74px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 55; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--cream); color: var(--ink); border-top: 1px solid var(--line); }
+  .dock .btn { height: 48px; padding: 0 var(--s2); font-size: 14px; }
+  .dock svg.i { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .disc, .ask::after, .tiles i::before, .brand i::after { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+</defs></svg>
+
+<div class="preview-bar">
+  <span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي.</span>
+  <span class="en">Preview concept by Sadu Studio, not the official website.</span>
+</div>
+
+<header class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i><span class="ar">هاف كيك</span><span class="en">Half Cake</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#cut"><span class="ar">الطبقات</span><span class="en">Layers</span></a>
+      <a href="#sides"><span class="ar">الأصناف</span><span class="en">Sweet and salty</span></a>
+      <a href="#make"><span class="ar">رتّب صينيتك</span><span class="en">Build a tray</span></a>
+      <a href="#visit"><span class="ar">الموقع</span><span class="en">Visit</span></a>
+      <button class="btn btn-line btn-sm" type="button" id="lang"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="scene a" id="sceneA">
+      <div class="slab">
+        <h1 class="word" data-word><span class="ar">هاف كيك</span><span class="en">Half Cake</span></h1>
+        <div class="hero-cake" aria-hidden="true"><div class="cake" data-spin><div class="hf l"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div><div class="hf r"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div></div></div>
+      </div>
+    </div>
+    <div class="knife" id="knife" aria-hidden="true"></div>
+    <a class="hero-up" data-hi href="https://www.google.com/maps?cid=6154414591021342606" target="_blank" rel="noopener">
+      <b>4.7</b><span class="pies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span><span class="ar">186 تقييم على خرائط قوقل</span><span class="en">186 Google Maps reviews</span></span>
+    </a>
+    <div class="hero-low">
+      <p class="say" data-hi><span class="ar">نص لك، ونص للي تحب.</span><span class="en">Half for you, half for them.</span></p>
+      <p data-hi><span class="ar">حلويات وورق عنب في حي المونسية، كل يوم من 1 الظهر إلى 12 الليل.</span><span class="en">Sweets and grape leaves in <span class="nb">Al-Munsiyah</span>, daily from 1 PM to midnight.</span></p>
+      <div class="row-cta" data-hi>
+        <a class="btn btn-fill magnetic" href="https://wa.me/966533777034" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">اطلب بالواتساب</span><span class="en">Order on WhatsApp</span></a>
+        <a class="btn btn-line magnetic" href="#make"><span class="ar">رتّب صينيتك</span><span class="en">Build a tray</span></a>
+      </div>
+    </div>
+    <div class="hero-dome" id="dome" aria-hidden="true"><div class="cake" data-spin><div class="hf l"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div><div class="hf r"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div></div></div>
+  </section>
+
+  <div class="tiles" data-tiles="2" aria-hidden="true"></div>
+
+  <section class="cut" id="cut">
+    <div class="cut-stage" id="cutStage">
+      <div class="cut-head">
+        <h2 data-split><span class="ar">اقطعها وشوف الطبقات</span><span class="en">Cut it, see the layers</span></h2>
+        <p><span class="ar">كل طبقة كلمة تتكرر في تقييمات فرع المونسية على خرائط قوقل، وسماكتها بعدد التقييمات اللي ذكرتها.</span><span class="en">Each layer is a word that repeats in our <span class="nb">Al-Munsiyah</span> Google Maps reviews. The thicker it is, the more reviews mention it.</span></p>
+      </div>
+      <div class="cut-board">
+        <div class="cake" aria-hidden="true"><div class="hf l"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div><div class="hf r"><img class="m" src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""><img src="https://images.pexels.com/photos/15294365/pexels-photo-15294365.jpeg?auto=compress&cs=tinysrgb&w=1100" alt=""></div></div>
+        <div class="layers" id="layers">
+          <div class="layer sponge" style="--n:10;--c:#8da552;--t:#2b140f;--p:rgba(43,20,15,.13)"><b><span class="ar">ورق العنب</span><span class="en">Grape leaves</span></b><span><span class="ar">في 10 تقييمات</span><span class="en">10 reviews</span></span></div>
+          <div class="layer" style="--n:7;--c:#f8f7ea;--t:#2b140f"><b><span class="ar">السرعة</span><span class="en">Speed</span></b><span><span class="ar">في 7 تقييمات</span><span class="en">7 reviews</span></span></div>
+          <div class="layer sponge" style="--n:15;--c:#3c1f17;--t:#eef2da;--p:rgba(0,0,0,.3)"><b><span class="ar">الأسعار</span><span class="en">Prices</span></b><span><span class="ar">في 15 تقييم</span><span class="en">15 reviews</span></span></div>
+          <div class="layer" style="--n:6;--c:#c4184f;--t:#fff"><b><span class="ar">النظافة</span><span class="en">Cleanliness</span></b><span><span class="ar">في 6 تقييمات</span><span class="en">6 reviews</span></span></div>
+        </div>
+        <div class="blade" id="blade" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sides" id="sides">
+    <article class="side">
+      <figure class="disc"><span><img loading="lazy" data-roll src="https://images.pexels.com/photos/19156005/pexels-photo-19156005.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" alt="ورق عنب مرصوص في قدر"></span></figure>
+      <div class="side-txt" data-reveal>
+        <h3><span class="ar">ورق عنب</span><span class="en">Grape leaves</span></h3>
+        <p><span class="ar">النص المالح. حبة منه بين كل حبتين حلا.</span><span class="en">The salty half. One of these between every two sweets.</span></p>
+        <a class="ask" target="_blank" rel="noopener" data-ask="ورق العنب|the grape leaves" href="https://wa.me/966533777034"><span class="ar">وش المتوفر اليوم؟</span><span class="en">Ready today?</span></a>
+      </div>
+    </article>
+    <article class="side">
+      <figure class="disc"><span><img loading="lazy" data-roll src="https://images.pexels.com/photos/38179907/pexels-photo-38179907.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" alt="معمول بالسكر المطحون في صينية"></span></figure>
+      <div class="side-txt" data-reveal>
+        <h3><span class="ar">معمول</span><span class="en">Maamoul</span></h3>
+        <p><span class="ar">مع القهوة. تاخذ نص حبة، وترجع للنص الثاني.</span><span class="en">With coffee. You take half, then come back for the other half.</span></p>
+        <a class="ask" target="_blank" rel="noopener" data-ask="المعمول|the maamoul" href="https://wa.me/966533777034"><span class="ar">اسأل عن المعمول</span><span class="en">Ask about it</span></a>
+      </div>
+    </article>
+    <article class="side">
+      <figure class="disc"><span><img loading="lazy" data-roll class="near" src="https://images.pexels.com/photos/32692730/pexels-photo-32692730.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="حبات شوكولاتة بالمكسرات"></span></figure>
+      <div class="side-txt" data-reveal>
+        <h3><span class="ar">شوكولاتة</span><span class="en">Chocolate</span></h3>
+        <p><span class="ar">طلبها عميل أونلاين للعيد مع المعمول، وكتب في تقييمه أن التوصيل كان سريع.</span><span class="en">One customer ordered it online with maamoul for Eid, and praised the fast delivery in a review.</span></p>
+        <a class="ask" target="_blank" rel="noopener" data-ask="الشوكولاتة|the chocolate" href="https://wa.me/966533777034"><span class="ar">اسأل عن الشوكولاتة</span><span class="en">Ask about it</span></a>
+      </div>
+    </article>
+    <p class="wrap sides-note"><span class="ar">الصور توضيحية</span><span class="en">Photos are illustrative</span></p>
+  </section>
+
+  <section class="make" id="make">
+    <div class="wrap">
+      <div class="tray" id="tray" style="--x:50%">
+        <svg class="seats" id="seats" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+        <div class="plate">
+          <div class="food"><img loading="lazy" src="https://images.pexels.com/photos/36995533/pexels-photo-36995533.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" alt="ورق عنب" draggable="false"></div>
+          <div class="food sweet"><img loading="lazy" src="https://images.pexels.com/photos/38179907/pexels-photo-38179907.jpeg?auto=compress&cs=tinysrgb&w=1000&h=1000&fit=crop" alt="حلا ومعمول" draggable="false"></div>
+        </div>
+        <div class="divide"><button class="grip" id="grip" type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
+      </div>
+      <div class="make-panel">
+        <div class="make-head">
+          <h2 data-split><span class="ar">صينية الجَمعة: نص حلا، <em>نص مالح</em></span><span class="en">The gathering tray: half sweet, <em>half salty</em></span></h2>
+          <p class="lead"><span class="ar">حرّك السكين وحدّد عدد الضيوف، والرسالة تنكتب لحالها.</span><span class="en">Move the knife, set your guests, and the message writes itself.</span></p>
+        </div>
+        <div class="ratio">
+          <div><b class="ltr" id="pS">50%</b><span><span class="ar">حلا</span><span class="en">Sweets</span></span></div>
+          <div><b class="ltr" id="pL">50%</b><span><span class="ar">ورق عنب</span><span class="en">Grape leaves</span></span></div>
+        </div>
+        <div class="presets" id="presets">
+          <button class="btn" type="button" data-p="100"><span class="ar">كلها حلا</span><span class="en">All sweet</span></button>
+          <button class="btn" type="button" data-p="50"><span class="ar">نص ونص</span><span class="en">Half and half</span></button>
+          <button class="btn" type="button" data-p="0"><span class="ar">كلها ورق عنب</span><span class="en">All grape leaves</span></button>
+        </div>
+        <div class="guests">
+          <span id="gLab"><span class="ar">كم ضيف؟</span><span class="en">Guests</span></span>
+          <div class="step" role="group" aria-labelledby="gLab">
+            <button class="btn" type="button" id="less" aria-label="أقل">−</button><output id="gN" aria-live="polite">20</output><button class="btn" type="button" id="more" aria-label="أكثر">+</button>
+          </div>
+        </div>
+        <p class="msg" id="msg"></p>
+        <a class="btn btn-fill send magnetic" id="send" href="https://wa.me/966533777034" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسلها بالواتساب</span><span class="en">Send it on WhatsApp</span></a>
+        <p class="fine"><span class="ar">المتوفر والسعر تتأكد منهم مع المحل في المحادثة.</span><span class="en">Confirm availability and price with the shop in the chat.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="dome">
+      <h2 class="bye" id="bye"><span class="ar"><span class="sl"><span class="t">جيب نصّك</span></span> <span class="sl"><span class="t">الثاني معك</span></span></span><span class="en"><span class="sl"><span class="t">Bring your</span></span> <span class="sl"><span class="t">other half</span></span></span></h2>
+      <div class="wrap visit-grid">
+        <figure class="visit-photo" id="vPhoto"><img loading="lazy" src="https://images.pexels.com/photos/17255896/pexels-photo-17255896.jpeg?auto=compress&cs=tinysrgb&w=900" alt="حبات معمول مقسومة نصين والحشوة باينة"></figure>
+        <div>
+          <dl class="facts">
+            <div><dt><span class="ar">العنوان</span><span class="en">Address</span></dt><dd><span class="ar">شارع محمد البرقي، حي&nbsp;المونسية، الرياض&nbsp;13253</span><span class="en">Muhammad <span class="nb">Al-Barqi</span> St, <span class="nb">Al-Munsiyah</span>, Riyadh&nbsp;13253</span></dd></div>
+            <div><dt><span class="ar">الدوام</span><span class="en">Hours</span></dt><dd><span class="ar">كل يوم، من&nbsp;1:00&nbsp;الظهر إلى&nbsp;12:00&nbsp;الليل</span><span class="en">Every day, 1:00&nbsp;PM to&nbsp;12:00&nbsp;midnight</span></dd></div>
+            <div><dt><span class="ar">جوال وواتساب</span><span class="en">Phone, WhatsApp</span></dt><dd><a class="ltr" href="tel:+966533777034">053 377 7034</a></dd></div>
+            <div class="second"><dt><span class="ar">الفرع الثاني</span><span class="en">Second branch</span></dt><dd><span class="ar">حي العقيق، </span><span class="en"><span class="nb">Al-Aqiq</span>, </span><a class="ltr" href="tel:+966533777035">053 377 7035</a></dd></div>
+          </dl>
+          <div class="row-cta places">
+            <a class="btn btn-fill magnetic" href="https://wa.me/966533777034" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+            <a class="btn btn-line magnetic" href="https://www.google.com/maps?cid=6154414591021342606" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+            <a class="btn btn-line magnetic" href="tel:+966533777034"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="tiles" data-tiles="1" aria-hidden="true"></div>
+<footer><div class="wrap">
+  <span><span class="ar">حلويات هاف كيك، الرياض</span><span class="en">Half Cake sweets, Riyadh</span></span>
+  <span><span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية من Pexels.</span><span class="en">Preview concept by Sadu Studio, not the official website. Illustrative photos from Pexels.</span></span>
+</div></footer>
+
+<nav class="dock" aria-label="Contact">
+  <a class="btn btn-fill" href="https://wa.me/966533777034" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+966533777034"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps?cid=6154414591021342606" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  const WA = 'https://wa.me/966533777034';
+  const isAr = () => root.lang === 'ar';
+  const show = () => root.classList.remove('pre');
+  const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
+  let seed = 11; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  /* hero: the lower scene is a recoloured copy of the upper one */
+  const hero = $('#hero');
+  const sceneB = $('#sceneA').cloneNode(true);
+  sceneB.id = 'sceneB'; sceneB.className = 'scene b'; sceneB.setAttribute('aria-hidden', 'true');
+  const h1b = $('h1', sceneB), copy = document.createElement('div'); copy.className = 'word'; copy.dataset.word = ''; copy.innerHTML = h1b.innerHTML; h1b.replaceWith(copy);
+  $('#sceneA').after(sceneB);
+  $$('.sl').forEach(s => { const u = $('.t', s).cloneNode(true); u.className = 'u'; u.setAttribute('aria-hidden', 'true'); s.append(u); });
+
+  /* half-circle tiles */
+  const inks = [['#2b140f', '#cbd9a3'], ['#cbd9a3', '#2b140f'], ['#f8f7ea', '#8da552'], ['#8da552', '#f8f7ea'], ['#3c1f17', '#8da552'], ['#dfe8c6', '#3c1f17']];
+  const bands = $$('[data-tiles]');
+  const lay = () => bands.forEach(b => {
+    const rows = +b.dataset.tiles, cols = Math.round(b.clientWidth / (b.clientWidth < 760 ? 47 : 80));
+    if (b.cols === cols) return; b.cols = cols; b.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; b.textContent = '';
+    for (let i = 0; i < rows * cols; i++) { const t = document.createElement('i'), c = rnd() > .94 ? ['#c4184f', '#f8f7ea'] : inks[rnd() * inks.length | 0]; t.style.setProperty('--a', c[0]); t.style.setProperty('--b', c[1]); t.r = rnd() * 4 | 0; t.style.setProperty('--r', t.r); b.append(t); }
+  });
+  const turn = t => { t.r++; t.style.setProperty('--r', t.r); };
+  lay(); addEventListener('resize', lay);
+  bands.forEach(b => {
+    b.addEventListener('pointerover', e => { if (e.target.tagName === 'I') turn(e.target); });
+    if (!still) { let on = false; new IntersectionObserver(([e]) => on = e.isIntersecting).observe(b); setInterval(() => { if (on && !document.hidden) for (let k = 0; k < 2; k++) turn(b.children[Math.random() * b.children.length | 0]); }, 380); }
+  });
+
+  /* tray builder */
+  const tray = $('#tray'), grip = $('#grip'), T = { p: 50, n: 20, shown: 50 };
+  let touched = false;
+  const paint = () => { const x = isAr() ? 100 - T.shown : T.shown; tray.style.setProperty('--x', clamp(0, 100, x).toFixed(2) + '%'); tray.style.setProperty('--h', Math.sqrt(Math.max(0, 1 - (x / 50 - 1) ** 2)).toFixed(3)); };
+  const words = () => {
+    const p = T.p, q = 100 - p, n = T.n;
+    if (isAr()) { const mix = p === 100 ? 'كلها حلا' : p === 0 ? 'كلها ورق عنب' : p === 50 ? 'نص حلا ونص ورق عنب' : `${p}% حلا و${q}% ورق عنب`; return { mix, text: `السلام عليكم، أبي صينية لـ ${n} ${n <= 10 ? 'أشخاص' : 'شخص'}: ${mix}. كم السعر ومتى تكون جاهزة؟` }; }
+    const mix = p === 100 ? 'all sweets' : p === 0 ? 'all grape leaves' : p === 50 ? 'half sweets, half grape leaves' : `${p}% sweets, ${q}% grape leaves`;
+    return { mix, text: `Hello, I'd like a tray for ${n} people: ${mix}. How much is it, and when can it be ready?` };
+  };
+  const seats = () => {
+    const n = T.n, s = Math.min(6.6, 2 * Math.PI * 91 / n * .4), g = $('#seats'); let h = '';
+    for (let i = 0; i < n; i++) h += `<path d="M${-s} 0A${s} ${s} 0 0 1 ${s} 0Z" transform="rotate(${(i / n * 360).toFixed(2)}) translate(0 -89)"/>`;
+    g.innerHTML = h;
+  };
+  const write = () => {
+    const w = words();
+    $('#pS').textContent = T.p + '%'; $('#pL').textContent = 100 - T.p + '%'; $('#gN').textContent = T.n; $('#msg').textContent = w.text;
+    $('#send').href = WA + '?text=' + encodeURIComponent(w.text);
+    grip.setAttribute('aria-valuenow', T.p); grip.setAttribute('aria-valuetext', w.mix); grip.setAttribute('aria-label', isAr() ? 'نسبة الحلا في الصينية' : 'Share of sweets on the tray');
+    $$('#presets [data-p]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === T.p));
+    $('#less').disabled = T.n <= 5; $('#more').disabled = T.n >= 60;
+  };
+  const settle = p => { touched = true; T.p = p; write(); if (hasGsap && !still) gsap.to(T, { shown: p, duration: .55, ease: 'back.out(1.8)', overwrite: true, onUpdate: paint }); else { T.shown = p; paint(); } };
+  const fromX = cx => { const b = $('.food', tray).getBoundingClientRect(), f = clamp(0, 100, (cx - b.left) / b.width * 100); return isAr() ? 100 - f : f; };
+  let drag = false, was = 50;
+  tray.addEventListener('pointerdown', e => { drag = true; touched = true; was = T.p; if (hasGsap) gsap.killTweensOf(T); try { tray.setPointerCapture(e.pointerId); } catch (_) {} if (e.pointerType !== 'touch' || grip.contains(e.target)) move(e); });
+  const move = e => { if (!drag) return; T.shown = fromX(e.clientX); T.p = Math.round(T.shown / 10) * 10; paint(); write(); };
+  tray.addEventListener('pointermove', move);
+  const drop = () => { if (drag) { drag = false; settle(T.p); } };
+  tray.addEventListener('pointerup', e => { move(e); drop(); });
+  /* a finger that was only scrolling past leaves the tray as it was */
+  tray.addEventListener('pointercancel', () => { if (drag) { T.p = was; drop(); } });
+  grip.addEventListener('keydown', e => {
+    const sign = isAr() ? -1 : 1, d = { ArrowRight: 10 * sign, ArrowLeft: -10 * sign, ArrowUp: 10, ArrowDown: -10 }[e.key];
+    if (d) { e.preventDefault(); settle(clamp(0, 100, T.p + d)); } else if (e.key === 'Home') { e.preventDefault(); settle(0); } else if (e.key === 'End') { e.preventDefault(); settle(100); }
+  });
+  $$('#presets [data-p]').forEach(b => b.addEventListener('click', () => settle(+b.dataset.p)));
+  const guests = d => { T.n = clamp(5, 60, T.n + d); write(); seats(); if (hasGsap && !still) gsap.from('#seats path', { opacity: 0, duration: .25, stagger: { amount: .35 }, ease: 'none' }); };
+  $('#less').addEventListener('click', () => guests(-5)); $('#more').addEventListener('click', () => guests(5));
+  seats();
+
+  /* language */
+  function setLang(lang) {
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'حلويات هاف كيك | نموذج تجريبي' : 'Half Cake sweets | Preview';
+    $$('[data-ask]').forEach(a => { const [ar, en] = a.dataset.ask.split('|'); a.href = WA + '?text=' + encodeURIComponent(lang === 'ar' ? `السلام عليكم، أبي أسأل عن ${ar}. وش المتوفر اليوم؟` : `Hello, I'd like to ask about ${en}. What is available today?`); });
+    $('#less').setAttribute('aria-label', lang === 'ar' ? 'أقل' : 'Fewer'); $('#more').setAttribute('aria-label', lang === 'ar' ? 'أكثر' : 'More');
+    paint(); write();
+    if (hasGsap) ScrollTrigger.refresh();
+  }
+  $('#lang').addEventListener('click', () => setLang(isAr() ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
+
+  if (!hasGsap) { show(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.config({ nullTargetWarn: false });
+
+  /* smooth scroll */
+  let lenis = null;
+  if (window.Lenis && !still) {
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), el = id === '#top' ? document.body : $(id); if (!el) return;
+    e.preventDefault(); const off = id === '#cut' ? 0 : -64; if (lenis) lenis.scrollTo(el, { offset: off }); else el.scrollIntoView();
+  }));
+
+  /* masked words, never letters */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n));
+  }); return out; };
+
+  /* hero: whole, then the knife passes, then everything slips. One master timeline. */
+  const small = matchMedia('(max-width: 760px)').matches;
+  const big = $$('[data-word]').map(el => ({ ar: split($('.ar', el)), en: split($('.en', el)) }));
+  const S = { base: 1, wipe: 0, scroll: 0, px: 0 };
+  const rest = () => (innerWidth <= 760 ? 7 : innerWidth * .016) * (isAr() ? 1 : .55); /* Latin letters are thinner, so they slip less */
+  const slip = t => {
+    const v = rest() * S.base * (1 + (still ? 0 : Math.sin(t * 1.1) * .35)) + S.px * rest() * 1.6 * S.base + S.scroll * innerWidth * .16;
+    hero.style.setProperty('--slip', v.toFixed(2) + 'px');
+  };
+  const wipe = () => { const k = S.wipe * 100; sceneB.style.clipPath = isAr() ? `inset(var(--cut) 0 0 ${k}%)` : `inset(var(--cut) ${k}% 0 0)`; };
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  tl.from('#nav', { y: -20, autoAlpha: 0, duration: .7 }, 0);
+  big.forEach(w => [w.ar, w.en].forEach(x => tl.from(x, { yPercent: 130, duration: 1.1, stagger: .12 }, .1)));
+  tl.from('.hero-cake', { scale: .5, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.3)' }, .2)
+    .fromTo(S, { base: 0 }, { base: 1, duration: 1, ease: 'elastic.out(1, .55)', immediateRender: true }, 1.95)
+    .fromTo(S, { wipe: 1 }, { wipe: 0, duration: .75, ease: 'power3.inOut', immediateRender: true, onUpdate: wipe }, 1.2)
+    .fromTo('#knife', { scaleX: 0 }, { scaleX: 1, duration: .75, ease: 'power3.inOut' }, 1.17)
+    .to('#knife', { scaleX: 0, transformOrigin: () => isAr() ? '0% 50%' : '100% 50%', duration: .5, ease: 'power3.in' }, 1.95)
+    .from('#dome', { yPercent: 60, duration: 1.1, ease: 'power3.out' }, 1.7)
+    .from('[data-hi]', { y: 24, autoAlpha: 0, duration: .8, stagger: .09, ease: 'power3.out' }, 1.75)
+    .from('.dock', { yPercent: 110, duration: .8, ease: 'power3.out' }, 1.9);
+  gsap.set('#knife', { transformOrigin: isAr() ? '100% 50%' : '0% 50%' });
+  if (frozen) tl.seek(parseFloat(params.get('t')) || 0); else if (reduce) tl.progress(1); else tl.progress(0);
+  wipe(); slip(0); show();
+  if (!still) {
+    document.fonts.ready.then(() => tl.play());
+    let on = true; new IntersectionObserver(([e]) => on = e.isIntersecting).observe(hero);
+    gsap.ticker.add(t => { if (on && !document.hidden) slip(t); });
+    gsap.to('[data-spin]', { rotation: 360, duration: 140, ease: 'none', repeat: -1 });
+    ScrollTrigger.create({ trigger: hero, start: 'top top+=100', end: 'bottom top', onUpdate: s => S.scroll = s.progress });
+    if (fine) { const q = gsap.quickTo(S, 'px', { duration: .9, ease: 'power3' }); hero.addEventListener('pointermove', e => q((e.clientX / innerWidth - .5) * 2), { passive: true }); hero.addEventListener('pointerleave', () => q(0)); }
+  }
+  ScrollTrigger.create({ start: 12, end: 'max', toggleClass: { targets: '#nav', className: 'stuck' } });
+
+  /* the cut: sticky stage, scrubbed */
+  if (!still) {
+    $('#cut').classList.add('live');
+    const mm = gsap.matchMedia();
+    mm.add({ wide: '(min-width: 761px)', slim: '(max-width: 760px)' }, c => {
+      const ax = c.conditions.slim ? 'scaleX' : 'scaleY';
+      gsap.timeline({ scrollTrigger: { trigger: '#cut', start: 'top top', end: 'bottom bottom', scrub: .5 } })
+        .fromTo('#blade', { [ax]: 0 }, { [ax]: 1, duration: .2, ease: 'power2.in' }, .02)
+        .to('#blade', { autoAlpha: 0, duration: .05 }, .24)
+        .fromTo('#cutStage', { '--open': 0 }, { '--open': 1, duration: .5, ease: 'power2.inOut', immediateRender: true }, .22)
+        .from('.layer > *', { y: 26, autoAlpha: 0, duration: .16, stagger: .035, ease: 'power2.out' }, .42)
+        .to({}, { duration: .12 });
+    });
+  }
+
+  /* reveals */
+  if (!still) {
+    $$('[data-split]').forEach(el => ['.ar', '.en'].forEach(k => gsap.from(split($(k, el)), { yPercent: 130, duration: 1.1, stagger: .08, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } })));
+    gsap.set('[data-reveal]', { autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 92%', once: true, onEnter: els => gsap.fromTo(els, { x: () => isAr() ? -50 : 50 }, { x: 0, autoAlpha: 1, duration: .75, stagger: .1, ease: 'power3.out', overwrite: true }) });
+    /* discs roll in from the edges */
+    $$('.side').forEach((s, i) => {
+      const dir = (i % 2 ? -1 : 1);
+      gsap.fromTo($('[data-roll]', s), { rotation: -46 * dir }, { rotation: 46 * dir, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+      gsap.fromTo($('.disc span', s), { xPercent: () => 46 * dir * (isAr() ? 1 : -1) }, { xPercent: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 78%' } });
+    });
+    gsap.fromTo('#vPhoto img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#vPhoto', start: 'top bottom', end: 'bottom top', scrub: true } });
+    const bye = $('#bye');
+    gsap.fromTo(bye, { '--s': '16vw' }, { '--s': () => (innerWidth <= 760 ? .8 : 1.4) * (isAr() ? 1 : .55) + 'vw', ease: 'power2.out', scrollTrigger: { trigger: bye, start: 'top 95%', end: 'top 45%', scrub: .6, invalidateOnRefresh: true } });
+    /* the knife on the tray sways until someone takes it */
+    let near = false; new IntersectionObserver(([e]) => near = e.isIntersecting, { threshold: .3 }).observe(tray);
+    gsap.ticker.add(t => { if (near && !touched && !document.hidden) { T.shown = 50 + Math.sin(t * 1.5) * 7; paint(); } });
+  }
+
+  /* cursor: buttons pull toward the pointer */
+  if (fine && !reduce) $$('.magnetic').forEach(b => {
+    const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .2); qy((e.clientY - r.top - r.height / 2) * .3); });
+    b.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
