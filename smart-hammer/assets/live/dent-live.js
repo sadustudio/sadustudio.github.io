@@ -52,8 +52,8 @@ const CSS = `
 .dl>img{object-fit:cover}
 .dl.on canvas,.dl.before>img{opacity:1}
 .dl.act{cursor:pointer}
-.dl-rod{position:absolute;left:0;top:0;background:0 0/100% 100% no-repeat;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity .5s;-webkit-mask-image:linear-gradient(#000 45%,transparent 96%);mask-image:linear-gradient(#000 45%,transparent 96%)}
-.dl.act .dl-rod{opacity:.5}.dl.done .dl-rod{opacity:0}
+.dl-rod{position:absolute;left:0;top:0;background:0 0/100% 100% no-repeat;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity .25s;-webkit-mask-image:radial-gradient(circle 92px at var(--rx) var(--ry),#000 30%,transparent);mask-image:radial-gradient(circle 92px at var(--rx) var(--ry),#000 30%,transparent)}
+.dl.act.push .dl-rod{opacity:.72;transition-duration:.08s}
 .dl-ring{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .3s}
 .dl-ring i,.dl-ring b{position:absolute;inset:0;border-radius:50%;border:2px solid #ec3a2f}
 .dl-ring i{transform:scale(var(--k,1));background:rgba(236,58,47,.10)}
@@ -83,7 +83,7 @@ const sheet = (() => {
   let c = new Float64Array(LEN); for (let k = 0; k < 80; k++) { const n = c.slice(); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) n[j * NX + i] += .3 * (shape(gx(i), gz(j)) - at(c, gx(i), gz(j))); c = n; }
   const R0 = read(c).rough, PEAK = Math.max(...c.map(Math.abs));
   /* one push of the tool: the metal near the tip comes most of the way, its neighbours a little */
-  const push = (c, x, z, n) => c.map((v, k) => { const w = Math.exp(-((gx(k % NX) - x) ** 2 + (gz(k / NX | 0) - z) ** 2) / (2 * (.066 + .003 * n) ** 2)); return v - Math.sign(v) * Math.min(Math.abs(v), w * (.36 * Math.abs(v) + .05 * PEAK)); });
+  const push = (c, x, z, n) => c.map((v, k) => { const w = Math.exp(-((gx(k % NX) - x) ** 2 + (gz(k / NX | 0) - z) ** 2) / (2 * (.056 + .003 * n) ** 2)); return v - Math.sign(v) * Math.min(Math.abs(v), w * (.36 * Math.abs(v) + .04 * PEAK)); });
   return { c0: c, at, read, push, straight: c => clamp(1 - read(c).rough / R0, 0, 1) };
 })();
 
@@ -127,27 +127,27 @@ export function mount(el, opt = {}) {
     gl.uniform1fv(loc.c, now); gl.uniform4f(loc.uTool, tool.x, tool.z, tool.h * .001, 0); gl.uniform1f(loc.uAmt, 1); gl.uniform2f(loc.uSweep, sweep < 0 ? 0 : -.15 + 1.3 * ease(sweep), sweep < 0 ? 0 : Math.min(1, 6 * sweep, 3.5 * (1 - sweep))); gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (active) root.classList.add('on');
   };
-  const mark = () => { if (!set) return; const p = place(tool.x, tool.z); ring.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; ring.style.setProperty('--k', squash.toFixed(3)); tip.style.transform = `translate(${clamp(p[0] - tip.offsetWidth / 2, 8, W - tip.offsetWidth - 8).toFixed(1)}px,${(p[1] + 30).toFixed(1)}px)`;
+  const mark = () => { if (!set) return; const p = place(tool.x, tool.z); ring.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; ring.style.setProperty('--k', squash.toFixed(3)); const t = place(0, .118); tip.style.transform = `translate(${clamp(t[0] - tip.offsetWidth / 2, 8, W - tip.offsetWidth - 8).toFixed(1)}px,${(t[1] - tip.offsetHeight - 26).toFixed(1)}px)`;
     /* the real tool, seen faintly through the skin: it turns on the frame it leans on, and knocks */
-    const r = set.rod; if (!r) return; const k = fit[2] / set.size[0], L = r.l * k, a = Math.atan2(p[0] - place(0, 0)[0], L) * .9; rod.style.cssText = `width:${r.w * k}px;height:${r.h * k}px;transform-origin:${r.x * k}px ${r.y * k}px;background-image:url(${base}${r.src});transform:translate(${(p[0] - r.x * k).toFixed(1)}px,${(p[1] - r.y * k + (1 - squash) * 14).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`; };
+    const r = set.rod; if (!r) return; const k = fit[2] / set.size[0], L = r.l * k, a = Math.atan2(p[0] - place(0, 0)[0], L) * .9; rod.style.cssText = `--rx:${r.x * k}px;--ry:${r.y * k}px;width:${r.w * k}px;height:${r.h * k}px;transform-origin:${r.x * k}px ${r.y * k}px;background-image:url(${base}${r.src});transform:translate(${(p[0] - r.x * k).toFixed(1)}px,${(p[1] - r.y * k + (1 - squash) * 14).toFixed(1)}px) rotate(${a.toFixed(4)}rad)`; };
 
   /* ---------- pressing */
   const measure = () => { straight = sheet.straight(goal); guide = sheet.read(goal); };
-  const say = (k, n) => on.say(k, n);
+  const say = (k, n) => on.say(k, n), read = v => v >= 1 ? 1 : Math.min(.94, v / .72 * .93);
   const press = (x, z, mine) => {
-    if (done || !active) return; if (flat) { finish(); return; } [x, z] = inside(x, z); tool.gx = x; tool.gz = z; kick = clock; squash = Math.min(squash, .62); vsq = 0;
+    if (done || !active) return; if (flat) { finish(); return; } [x, z] = inside(x, z); tool.gx = x; tool.gz = z; kick = clock; squash = Math.min(squash, .62); vsq = 0; if (!calm) { root.classList.add('push'); after(.2, () => root.classList.remove('push')); }
     const before = straight, next = sheet.push(goal, x, z, presses), far = Math.abs(sheet.at(goal, x, z)) < .0006 && sheet.straight(next) - before < .012;
     tool.vh += calm ? 0 : far ? 30 : 95; /* the tip knocks, the metal answers */
     if (mine) { if (!touched) { touched = true; presses = 0; root.classList.remove('ask'); } if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(far ? 6 : 14); }
     if (far) { if (mine) say('off'); return; }
     if (mine) presses++; goal = next; pace = 1; measure(); on.press(before, straight, mine);
-    if (straight > .9 || (presses > 6 && straight > .84) || (presses > 9 && straight > .76)) return finish();
-    if (mine) say(straight > .74 ? 'near' : straight > .48 ? 'half' : presses > 2 ? 'side' : 'go'); if (calm) settle();
+    if (straight > .68 || presses > 5) return finish();
+    if (mine) say(straight > .62 ? 'near' : straight > .5 ? 'half' : presses > 2 ? 'side' : 'go'); if (calm) settle();
   };
-  const finish = () => { goal = FLAT.slice(); straight = 1; done = true; told = false; pace = .8; root.classList.add('done'); root.classList.remove('ask', 'before'); if (calm || flat) { settle(); tell(); } };
-  const tell = () => { if (told) return; told = true; say('done', Math.max(1, presses)); on.done(presses); if (!calm && !flat) sweep = 0; };
+  const finish = () => { goal = FLAT.slice(); straight = 1; done = true; told = false; pace = 1.05; root.classList.add('done'); root.classList.remove('ask', 'before'); if (calm || flat) settle(); tell(); };
+  const tell = () => { if (told) return; told = true; say('done', Math.max(1, presses)); on.done(presses); if (!calm && !flat) after(.16, () => { if (done && active) sweep = 0; }); };
   const reset = () => { demo = null; later.length = 0; done = told = false; touched = true; presses = 0; goal = sheet.c0.slice(); measure(); pace = .62; sweep = -1; tool.vh = calm ? 0 : -60; tool.gx = guide.x; tool.gz = guide.z; root.classList.remove('done'); root.classList.add('ask'); on.reset(); if (flat) root.classList.add('before'); say('start'); if (calm || flat) settle(); wake(); };
-  const settle = () => { now.set(goal); vel.fill(0); shown = straight; tool.x = tool.gx; tool.z = tool.gz; tool.h = 0; squash = 1; on.straight(shown, prof()); draw(); mark(); };
+  const settle = () => { now.set(goal); vel.fill(0); shown = straight; tool.x = tool.gx; tool.z = tool.gz; tool.h = 0; squash = 1; on.straight(read(shown), prof()); draw(); mark(); };
   const prof = () => { const y = []; for (let i = 0; i <= 48; i++) y.push(sheet.at(now, (i / 48 - .5) * .5, .004) / DEPTH); return y; };
 
   /* ---------- the scene arrives: the metal is knocked in again, then one push shows how it goes */
@@ -159,20 +159,20 @@ export function mount(el, opt = {}) {
   const step = dt => {
     clock += dt; for (let i = later.length; i--;) if (later[i][0] <= clock) { const f = later[i][1]; later.splice(i, 1); f(); }
     /* every bump has its own spring: a quick lift, a small ring, then still. Steel, not jelly. */
-    const w = 44 * pace, k = w * w, z = 2 * .32 * w / Math.sqrt(pace), n = Math.ceil(dt * 240), h = dt / n;
+    const w = 44 * pace, k = w * w, z = 2 * (done ? .2 : .32) * w / Math.sqrt(pace), n = Math.ceil(dt * 240), h = dt / n;
     for (let s = 0; s < n; s++) {
       for (let i = 0; i < LEN; i++) { vel[i] += ((goal[i] - now[i]) * k - vel[i] * z) * h; now[i] += vel[i] * h; }
       tool.vh += ((tool.gh - tool.h) * 3600 - tool.vh * 38) * h; tool.h += tool.vh * h; vsq += (((held ? .72 : 1) - squash) * 700 - vsq * 24) * h; squash += vsq * h;
       tool.vx += ((tool.gx - tool.x) * 420 - tool.vx * 36) * h; tool.x += tool.vx * h; tool.vz += ((tool.gz - tool.z) * 420 - tool.vz * 36) * h; tool.z += tool.vz * h;
     }
     if (!held && !hover && !done && clock - kick > 1.1 && demo !== true) { tool.gx = guide.x; tool.gz = guide.z; } tool.gh = held && !done ? .35 : 0;
-    if (active) shown += (straight - shown) * (1 - Math.exp(-dt * 7)); if (Math.abs(straight - shown) < .004) shown = straight; if (active && done && !told && shown === 1 && now.every(v => Math.abs(v) < 6e-5)) tell();
+    if (active) shown += (straight - shown) * (1 - Math.exp(-dt * (done ? 11 : 7))); if (Math.abs(straight - shown) < (done ? .012 : .004)) shown = straight; 
     if (sweep >= 0) { sweep += dt / 1.7; if (sweep >= 1) sweep = -1; }
   };
   /* a slow phone gets fewer pixels, never below one per point. A steady 30 (battery saver) is a cap, not a struggle. */
   let raf = 0, last = 0, slow = 16, fr = 0, trial = 0, lock = false;
   const tune = ms => { if (ms > 200 || lock) return; slow = slow * .94 + ms * .06; if (++fr < 70) return; const r = clamp(devicePixelRatio || 1, 1, 2); if (trial) { if (slow > trial * .9) { q = Math.min(1, q / .8); lock = true; } trial = 0; fr = 0; } else if (slow > 23 && q * r > 1.02) { trial = slow; q = Math.max(1 / r, q * .8); fr = 0; } else if (slow < 13 && q < 1 && fr > 400) { q = Math.min(1, q / .8); fr = 0; } };
-  const loop = t => { raf = 0; if (!active && clock - out > .5) gone(); if (dead || (!active && clock - out > .5) || doc.hidden || lost || flat) return; const ms = last ? t - last : 16; last = t; step(Math.min(ms, 50) / 1000); draw(); mark(); if (active) on.straight(shown, prof()); tune(ms); if (!calm) raf = requestAnimationFrame(loop); };
+  const loop = t => { raf = 0; if (!active && clock - out > .5) gone(); if (dead || (!active && clock - out > .5) || doc.hidden || lost || flat) return; const ms = last ? t - last : 16; last = t; step(Math.min(ms, 50) / 1000); draw(); mark(); if (active) on.straight(read(shown), prof()); tune(ms); if (!calm) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf && active && !dead && !doc.hidden && !lost && !flat) { last = 0; if (calm) settle(); else raf = requestAnimationFrame(loop); } };
 
   /* ---------- fingers, mouse, keys. A press is a tap, so the page always scrolls under a moving finger. */
