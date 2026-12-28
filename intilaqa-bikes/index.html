@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101213">
+<title>انطلاقة | نموذج تجريبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #101213; --road: #1a1d1e; --ink: #edf0e8; --muted: #a3a9a2; --dim: #5d635f;
+  --line: rgba(237, 240, 232, .12); --line-2: rgba(237, 240, 232, .24);
+  --accent: #d2fa3c; --accent-ink: #12150a;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --gutter: clamp(24px, 5vw, 80px); --section: clamp(96px, 12vw, 176px); --max: 1320px;
+  --f: 'Vazirmatn', system-ui, sans-serif; --d: 'Lalezar', 'Vazirmatn', sans-serif;
+  --lean: 7deg; --dock-h: 0px; --ease: cubic-bezier(.2, .8, .2, 1);
+}
+html[dir="ltr"] { --lean: -7deg; }
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; padding-bottom: var(--dock-h); }
+html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+h1, h2, h3, p, figure, ul { margin: 0; font-weight: inherit; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pre .top, .pre .hero { visibility: hidden; }
+section { position: relative; z-index: 1; }
+
+/* display voice: leans in the direction of travel */
+.dsp { font-family: var(--d); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+.dsp > .ar, .dsp > .en { display: block; transform: skewX(var(--lean)); transform-origin: 100% 100%; }
+.dsp > .en { transform-origin: 0 100%; }
+html[lang="en"] .dsp { line-height: .98; letter-spacing: -.01em; }
+h2.dsp { font-size: clamp(46px, 7.6vw, 120px); }
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .1em .08em .16em; margin: -.1em -.08em -.16em; }
+.wi { display: inline-block; will-change: transform; }
+.hl { color: var(--accent); }
+
+.preview-bar { position: relative; z-index: 60; background: #0a0b0c; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; padding: var(--s2) var(--s4); }
+
+/* buttons */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 52px; padding: 0 var(--s5); border: 1px solid var(--line-2); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+.btn-fill { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-fill:hover { background: #e2ff6b; border-color: #e2ff6b; }
+.btn-line:hover { border-color: currentColor; }
+.btn-sm { height: 44px; padding: 0 var(--s4); font-size: 14px; }
+/* sadu-buttons:start */
+/* continuous corners: plain rounded corners everywhere, true squircle where the browser supports it */
+.btn { border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: scale .16s cubic-bezier(.3, .7, .4, 1), box-shadow .16s ease, filter .16s ease, background .2s, color .2s, border-color .2s; }
+@supports (corner-shape: squircle) { .btn { corner-shape: squircle; border-radius: 24px; } }
+/* filled: a lit top edge and a soft drop so it sits above the page */
+.btn-fill, .btn-solid { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .16), 0 1px 2px rgba(0, 0, 0, .22), 0 8px 16px -8px rgba(0, 0, 0, .5); }
+/* outline: a faint tint so it reads as a surface, not a hairline */
+.btn:where(:not(.btn-fill):not(.btn-solid)) { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+/* press: sinks in */
+.btn:active { scale: .96 !important; filter: brightness(.93); }
+.btn-fill:active, .btn-solid:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { scale: 1 !important; } }
+/* sadu-buttons:end */
+
+/* header */
+.top { position: sticky; top: 0; z-index: 50; transition: background .12s; }
+.top.stuck { background: var(--bg); box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; gap: var(--s5); height: 64px; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--d); font-size: 30px; line-height: 1; }
+.brand span { transform: skewX(var(--lean)); }
+.now { margin-inline-start: auto; display: flex; align-items: baseline; gap: var(--s2); font-size: 14px; color: var(--muted); }
+.now b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.now b i { font-style: normal; animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { from { opacity: 1; } to { opacity: .15; } }
+
+/* hero */
+.hero { --x: 60%; --y: 80%; --a: -30deg; overflow: hidden; display: flex; flex-direction: column; min-height: max(620px, calc(100svh - 36px)); margin-top: -64px; padding-top: 72px; }
+.hero .wrap { position: relative; flex: 1; display: grid; grid-template-rows: auto 1fr; }
+.beam { position: absolute; inset: 0; pointer-events: none; background: conic-gradient(from calc(var(--a) - 24deg) at var(--x) var(--y), transparent 0deg, rgba(210, 250, 60, .16) 14deg, rgba(210, 250, 60, .24) 24deg, rgba(210, 250, 60, .16) 34deg, transparent 48deg, transparent 360deg);
+  -webkit-mask-image: radial-gradient(circle max(70vw, 620px) at var(--x) var(--y), #000, rgba(0, 0, 0, .35) 55%, transparent); mask-image: radial-gradient(circle max(70vw, 620px) at var(--x) var(--y), #000, rgba(0, 0, 0, .35) 55%, transparent); }
+.title { position: relative; display: grid; }
+.title > * { grid-area: 1 / 1; font-size: clamp(88px, min(19.5vw, 24.5svh), 300px); line-height: .86; }
+html[lang="en"] .title > * { font-size: clamp(76px, min(15.6vw, 25svh), 260px); line-height: .86; }
+.title .w { padding-bottom: .44em; margin-bottom: -.44em; }
+.title .l { display: block; }
+.title .l2 { padding-inline-start: .55em; }
+h1.dsp { color: #6d736e; }
+.lit { --lx: 50%; --ly: 100%; color: var(--accent); padding: 60px; margin: -60px; pointer-events: none; user-select: none;
+  -webkit-mask-image: conic-gradient(from calc(var(--a) - 24deg) at var(--lx) var(--ly), transparent 0deg, #000 11deg, #000 37deg, transparent 48deg, transparent 360deg); mask-image: conic-gradient(from calc(var(--a) - 24deg) at var(--lx) var(--ly), transparent 0deg, #000 11deg, #000 37deg, transparent 48deg, transparent 360deg); }
+.hero-low { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--s7); align-items: end; }
+.hero-bike { align-self: end; width: min(100%, 560px, 60svh); }
+.bike { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="ltr"] .bike { transform: scaleX(-1); }
+.hero-copy { display: grid; gap: var(--s5); padding-block: var(--s5) var(--s6); }
+.hero-copy > p { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.score { display: inline-flex; align-items: baseline; gap: var(--s2); font-size: 15px; color: var(--muted); padding-block: 8px; margin-block: -8px; }
+.score b { font-family: var(--d); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); }
+.asphalt { position: relative; z-index: 0; height: 64px; background: var(--road); border-top: 2px solid var(--ink); }
+.asphalt::before { content: ''; position: absolute; inset-inline: 0; top: 30px; height: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 44px, transparent 44px 88px) var(--dash, 0px) 0; }
+@media (max-width: 899px) {
+  .hero { min-height: 0; }
+  .hero-low { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { order: -1; padding-block: var(--s5); }
+  .hero-bike { width: min(74vw, 400px); }
+  .hero .wrap { grid-template-rows: auto auto; }
+  .asphalt { height: 48px; } .asphalt::before { top: 22px; }
+}
+@media (max-width: 520px) {
+  .title > * { font-size: clamp(72px, 23.5vw, 124px); }
+  html[lang="en"] .title > * { font-size: clamp(66px, 21.5vw, 112px); }
+  .title .l2 { padding-inline-start: 0; }
+  .cta .btn { flex: 1 1 0; padding-inline: var(--s3); }
+}
+
+/* the road that draws itself */
+main { position: relative; }
+.road { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; fill: none; }
+.road .bed { stroke: var(--road); }
+.road .mark { stroke: var(--accent); stroke-width: 3; }
+.road circle { fill: var(--accent); }
+
+/* 24 hours, pinned */
+.sky { --ink2: var(--ink); --t1: #0d0f10; --t2: #1b1f20; color: var(--ink2); }
+.sky.live { height: 460vh; }
+.sky-in { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: linear-gradient(var(--t1), var(--t2) 78%); }
+.sky.live .sky-in { position: sticky; top: 0; }
+.orb { position: absolute; left: 0; top: 0; width: clamp(88px, 13vw, 190px); aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+.sun { background: var(--accent); }
+.moon { background: var(--ink); -webkit-mask-image: radial-gradient(circle at 24% 38%, transparent 44%, #000 45%); mask-image: radial-gradient(circle at 24% 38%, transparent 44%, #000 45%); }
+.town { position: absolute; left: -40%; bottom: 17%; width: 220%; height: 24%; fill: currentColor; opacity: .16; will-change: transform; }
+.sky-road { position: absolute; inset: auto 0 0; height: calc(17% + 1px); background: var(--road); border-top: 2px solid var(--ink); }
+.sky-road::before { content: ''; position: absolute; inset-inline: 0; top: 46%; height: 5px; background: repeating-linear-gradient(90deg, var(--ink) 0 64px, transparent 64px 128px) var(--dash, 0px) 0; }
+.sky-bike { position: absolute; bottom: calc(17% - 4px); left: 50%; width: clamp(230px, min(36vw, 46svh), 500px); transform: translateX(-50%); }
+.sky-txt { position: absolute; inset-inline: 0; top: clamp(84px, 13svh, 140px); }
+h2.sky-line { font-size: clamp(66px, min(14vw, 21svh), 220px); line-height: 1.15; }
+html[lang="en"] h2.sky-line { font-size: clamp(54px, min(11.4vw, 19svh), 180px); line-height: 1.15; }
+.slot { display: block; height: 1.15em; overflow: hidden; }
+.slot > span { display: block; transform: translateY(calc(var(--i, 4) * -20%)); }
+.slot > span > span { display: block; height: 1.15em; white-space: nowrap; }
+@media (max-width: 760px) {
+  h2.sky-line { font-size: 26vw; } html[lang="en"] h2.sky-line { font-size: 17.5vw; }
+  .sky-bike { width: min(76vw, 420px); } .sky-road::before { top: 20%; height: 4px; }
+}
+.sky-clock { margin-top: var(--s3); font-size: clamp(20px, 2.2vw, 30px); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* rent or keep */
+.deal { padding-block: var(--section); }
+.deal .head, .gears .head { display: grid; gap: var(--s5); margin-bottom: var(--s7); }
+.panels { display: flex; gap: 0; height: clamp(480px, 74svh, 720px); }
+.panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s6); transition: flex-grow .8s var(--ease); isolation: isolate; }
+.panel img { position: absolute; inset: 0; z-index: -2; transition: transform 1.2s var(--ease); }
+.panel::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(16, 18, 19, .1) 24%, rgba(16, 18, 19, .66) 60%, rgba(16, 18, 19, .95)); }
+.panel.p1::after { background: linear-gradient(transparent 60%, rgba(16, 18, 19, .8)); }
+.panel.p1 img { left: auto; right: 0; width: 135%; max-width: none; object-position: 50% 97%; }
+html[dir="ltr"] .panel.p1 img { right: auto; left: 0; width: 150%; object-position: 50% 92%; }
+html[lang="en"] .panel h3 { font-size: clamp(62px, 8vw, 128px); }
+.panel h3 { font-size: clamp(72px, 10vw, 160px); line-height: 1; }
+.panel p { max-width: 34ch; color: var(--ink); }
+.panel .cta { margin-top: var(--s5); }
+.panel .btn { background-color: rgba(16, 18, 19, .72); border-color: rgba(237, 240, 232, .4); }
+.panel .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (min-width: 900px) {
+  .panels { --cut: 72px; }
+  html[dir="rtl"] .p1 { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); margin-left: calc(var(--cut) / -2 + 6px); }
+  html[dir="rtl"] .p2 { clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); margin-right: calc(var(--cut) / -2 + 6px); padding-inline-start: calc(var(--cut) + var(--s6)); }
+  html[dir="ltr"] .p1 { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%); margin-right: calc(var(--cut) / -2 + 6px); }
+  html[dir="ltr"] .p2 { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%); margin-left: calc(var(--cut) / -2 + 6px); padding-inline-start: calc(var(--cut) + var(--s6)); }
+}
+@media (hover: hover) and (min-width: 900px) { .panel:hover { flex-grow: 1.45; } .panel:hover img { transform: scale(1.04); } }
+@media (max-width: 899px) { .panels { flex-direction: column; height: auto; gap: var(--s3); } .panel { flex: none; height: 460px; padding: var(--s5); } .panel.p1 p { max-width: 15ch; } .panel .btn { flex: 1 1 0; padding-inline: var(--s3); } }
+
+/* night photo band */
+.band { height: clamp(520px, 92svh, 900px); overflow: hidden; background: #050505; }
+.band img { position: absolute; inset: -8% 0; height: 116%; object-position: 50% 50%; }
+.band .wrap { position: absolute; inset: auto 0 var(--s7); }
+.band .dsp { font-size: clamp(44px, 8.6vw, 140px); }
+html[lang="en"] .band .dsp { font-size: clamp(42px, 5.5vw, 96px); }
+
+/* film */
+.film { padding-block: var(--section); overflow: hidden; }
+.film-row { display: flex; align-items: flex-start; gap: var(--s5); width: max-content; padding-inline: var(--gutter); }
+.film-clip { background: var(--bg); }
+.shot { flex: none; }
+.shot div { overflow: hidden; background: var(--road); }
+.shot figcaption { margin-top: var(--s3); font-size: 15px; color: var(--muted); max-width: 32ch; }
+.f1 div { width: clamp(300px, 44vw, 680px); aspect-ratio: 3 / 2; }
+.f2 { margin-top: 112px; } .f2 div { width: clamp(260px, 30vw, 460px); aspect-ratio: 4 / 3; }
+.f3 { margin-top: 32px; } .f3 div { width: clamp(260px, 28vw, 440px); aspect-ratio: 1; }
+.f4 { margin-top: 80px; } .f4 div { width: clamp(220px, 21vw, 320px); aspect-ratio: 3 / 4; }
+.f5 div { width: clamp(300px, 44vw, 700px); aspect-ratio: 3 / 2; }
+@media (max-width: 899px) {
+  .film-row { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; gap: var(--s3); }
+  .film-row::-webkit-scrollbar { display: none; }
+  .shot { scroll-snap-align: start; margin-top: 0; }
+  .shot div { width: auto; height: 320px; aspect-ratio: auto; }
+  .shot.f1 div, .shot.f3 div, .shot.f5 div { width: 78vw; } .shot.f2 div { width: 68vw; } .shot.f4 div { width: 58vw; }
+}
+
+/* gears */
+.gears { padding-bottom: var(--section); }
+.gears .head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: var(--s6); }
+.gears .head p { color: var(--muted); }
+.gears .head p b { color: var(--ink); font-weight: 600; }
+#gearbox { display: block; width: 100%; height: auto; overflow: visible; }
+#gearbox .g { fill: var(--road); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+#gearbox .hole { fill: none; stroke: var(--line-2); }
+#gearbox .big .g { fill: var(--accent); stroke: var(--accent); }
+#gearbox .big .hole { stroke: rgba(18, 21, 10, .3); }
+#gearbox .big text { fill: var(--accent-ink); }
+#gearbox text { fill: var(--ink); text-anchor: middle; font-family: var(--f); font-weight: 600; }
+#gearbox text.n { font-family: var(--d); font-weight: 400; }
+@media (max-width: 899px) { .gears .head { grid-template-columns: 1fr; } }
+
+/* planner: the section takes the light of the hour you pick */
+.plan { --pb: #15191a; --pi: #edf0e8; --pm: #a3a9a2; --pl: rgba(237, 240, 232, .2); --ps: #1e2324; padding-block: var(--section); background: var(--pb); color: var(--pi); transition: background .35s, color .1s .1s; }
+.plan.day { --pb: #eef0ea; --pi: #14171a; --pm: #555c57; --pl: rgba(20, 23, 26, .2); --ps: #fff; }
+.plan .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7) var(--s9); align-items: center; margin-top: var(--s7); }
+.fields { display: grid; gap: var(--s6); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .lab { padding: 0; margin-bottom: var(--s3); font-size: 16px; font-weight: 600; color: var(--pm); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.seg label { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 60px; padding: var(--s2) var(--s4); border: 1.5px solid var(--pl); border-radius: 14px; font-weight: 600; cursor: pointer; transition: background .25s, border-color .25s, color .25s; text-align: center; line-height: 1.3; }
+.seg label:hover { border-color: var(--pi); }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { background: var(--pi); border-color: var(--pi); color: var(--pb); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--pi); outline-offset: 3px; }
+.seg svg { width: 52px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.crew { display: flex; align-items: center; gap: var(--s5); }
+.step { display: flex; align-items: center; gap: var(--s2); flex: none; direction: ltr; }
+.step button { width: 52px; height: 52px; border-radius: 14px; border: 1.5px solid var(--pl); background: none; cursor: pointer; display: grid; place-items: center; transition: border-color .2s, scale .15s; touch-action: manipulation; }
+.step button:hover { border-color: var(--pi); } .step button:active { scale: .94; } .step button:disabled { opacity: .35; cursor: default; }
+.step output { min-width: 56px; text-align: center; font-family: var(--d); font-size: 44px; line-height: 1; }
+.pack { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--s2) 6px; align-content: flex-end; min-height: 76px; border-bottom: 2px solid var(--pi); }
+.pack svg { width: 50px; height: 33px; margin-bottom: -1px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="ltr"] .pack svg, html[dir="ltr"] .seg svg { transform: scaleX(-1); }
+.dial { position: relative; width: min(100%, 440px); margin-inline: auto; }
+.dial svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; }
+.dial .ring { fill: none; stroke: var(--pl); stroke-width: 34; }
+.dial .lightarc { fill: none; stroke: var(--pi); stroke-width: 34; opacity: .14; }
+.dial .tick { stroke: var(--pi); stroke-width: 1.5; opacity: .5; }
+.dial text { fill: var(--pm); font: 600 13px var(--f); text-anchor: middle; }
+.dial .knob { cursor: grab; touch-action: none; } .dial .knob:active { cursor: grabbing; }
+.dial .knob .k { fill: var(--accent); stroke: #14171a; stroke-width: 2.5; }
+.dial .hand { stroke: var(--pi); stroke-width: 2; stroke-dasharray: 5 6; opacity: .5; }
+.dial-mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.dial-mid b { font-family: var(--d); font-weight: 400; font-size: clamp(50px, 6vw, 76px); line-height: 1.05; }
+#dPart { font-weight: 600; font-size: 16px; }
+.dial:focus-within .knob .k, .knob:focus-visible .k { stroke-width: 4; } .knob:focus, .knob:focus-visible { outline: none; }
+.send { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5); align-items: center; padding-top: var(--s6); border-top: 1px solid var(--pl); }
+.send p { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.6; }
+.send .btn { height: 60px; font-size: 17px; }
+@media (max-width: 899px) { .plan .grid { grid-template-columns: 1fr; } .send { grid-template-columns: 1fr; } .dial { max-width: 330px; } }
+@media (max-width: 520px) { .crew { flex-direction: column; align-items: stretch; } .step { justify-content: space-between; } .seg label { flex-direction: column; gap: 2px; padding-block: var(--s3); } }
+
+/* finish */
+.end { padding-block: var(--section) var(--s9); }
+.end .num { display: block; width: fit-content; margin-top: var(--s5); font-family: var(--d); font-size: clamp(50px, 15vw, 232px); line-height: 1; direction: ltr; white-space: nowrap; transition: color .3s; }
+.end .num:hover { color: var(--accent); }
+.end h2.dsp { font-size: clamp(36px, 5vw, 76px); }
+.where { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s6); margin-top: var(--s7); padding-top: var(--s6); border-top: 2px solid var(--ink); }
+.where address { font-style: normal; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.5; font-weight: 500; }
+.nb { white-space: nowrap; }
+.where address small { display: block; font-size: 16px; font-weight: 400; color: var(--muted); }
+@media (max-width: 899px) { .where { grid-template-columns: 1fr; } }
+footer { position: relative; z-index: 1; padding-block: var(--s5); border-top: 1px solid var(--line); background: var(--bg); font-size: 13px; color: var(--muted); }
+
+.dock { display: none; }
+@media (max-width: 760px) {
+  :root { --dock-h: calc(74px + env(safe-area-inset-bottom)); }
+  .dock { position: fixed; z-index: 55; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: rgba(16, 18, 19, .96); border-top: 1px solid var(--line); }
+  .dock .btn { height: 48px; padding: 0 var(--s2); font-size: 14px; }
+  .dock svg.i { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .now b i { animation: none; }
+  .panel, .panel img, .plan { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.6 20.4l1.3-4.1A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.1 8.4c.2-.4.5-.5.8-.5h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.1.6-.5.8-.7.3-1.9.3-3.6-.9s-2.6-2.5-3-3.7c-.2-.6-.2-1.2.4-1.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M5.2 4h3l1.5 4-2 1.3a11 11 0 0 0 7 7l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.4 16.4 0 0 1 3.7 5.6 1.5 1.5 0 0 1 5.2 4z"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="M20 4 4 11l7 2 2 7z"/></symbol>
+    <symbol id="m-bike" viewBox="0 0 60 40"><circle cx="13" cy="27" r="11"/><circle cx="47" cy="27" r="11"/><path d="M13 27 19 11h-4M19 14l17 1M20 16l11 12h16L36 15 31 28M37 11l-1 4M33 10h8"/></symbol>
+    <symbol id="m-scooter" viewBox="0 0 60 40"><circle cx="13" cy="32.500" r="5.500"/><circle cx="47" cy="32.500" r="5.500"/><path d="M15 27 21 4M15 5l10-1M17 30h23l3-3"/></symbol>
+  </defs>
+</svg>
+
+<div class="preview-bar">
+  <span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية.</span>
+  <span class="en">Preview concept by Sadu Studio, not the official website. Photos are illustrative.</span>
+</div>
+
+<header class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="ar">انطلاقة</span><span class="en">Intilaqa</span></a>
+    <p class="now"><b id="clock">--:--</b><span class="ar">وفاتحين</span><span class="en">and open</span></p>
+    <button class="btn btn-line btn-sm" type="button" id="lang"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <svg class="road" id="road" aria-hidden="true"><path class="bed"/><path class="mark"/><circle r="7"/></svg>
+
+  <section class="hero" id="hero">
+    <div class="beam" id="beam" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="title" id="title">
+        <h1 class="dsp"><span class="ar"><span class="l">اطلع</span> <span class="l l2">متى ما تبي</span></span><span class="en"><span class="l">Ride any</span> <span class="l l2">hour.</span></span></h1>
+      </div>
+      <div class="hero-low">
+        <div class="hero-bike" id="heroBike" data-bike aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p data-hi><span class="ar">دراجات هوائية وسكوترات كهربائية، تأجير وبيع. في عرقة، 24 ساعة كل يوم.</span><span class="en">Bicycles and electric scooters, to rent or to buy. In Irqah, Riyadh, 24 hours every day.</span></p>
+          <div class="cta" data-hi>
+            <a class="btn btn-fill magnetic" href="#plan"><span class="ar">رتّب طلعتك</span><span class="en">Plan your ride</span></a>
+            <a class="btn btn-line magnetic" href="https://wa.me/966562574326" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+          </div>
+          <a class="score" data-hi href="https://www.google.com/maps?cid=8257974146941689103" target="_blank" rel="noopener"><b>4.9</b><span class="ar">من 1,310 تقييم على خرائط قوقل</span><span class="en">from 1,310 reviews on Google Maps</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="asphalt" data-dash aria-hidden="true"></div>
+  </section>
+
+  <section class="sky" id="sky">
+    <div class="sky-in" id="skyIn">
+      <i class="orb sun" id="sun" aria-hidden="true"></i><i class="orb moon" id="moon" aria-hidden="true"></i>
+      <svg class="town" id="town" viewBox="0 0 2400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path id="townPath"/></svg>
+      <div class="sky-txt"><div class="wrap">
+        <h2 class="dsp sky-line">
+          <span class="ar"><span class="slot"><span><span aria-hidden="true">الفجر؟</span><span aria-hidden="true">الظهر؟</span><span aria-hidden="true">المغرب؟</span><span aria-hidden="true">2 الليل؟</span><span>24 ساعة</span></span></span>فاتحين.</span>
+          <span class="en"><span class="slot"><span><span aria-hidden="true">Dawn?</span><span aria-hidden="true">Noon?</span><span aria-hidden="true">Sunset?</span><span aria-hidden="true">2 AM?</span><span>24 hours.</span></span></span>We're open.</span>
+        </h2>
+        <p class="sky-clock"><span class="ltr" id="skyClock">02:00</span></p>
+      </div></div>
+      <div class="sky-bike" data-bike data-lamp aria-hidden="true"></div>
+      <div class="sky-road" data-dash aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="deal" id="deal" data-road>
+    <div class="wrap">
+      <div class="head"><h2 class="dsp" data-split><span class="ar">استأجرها، أو <span class="hl">خذها لك.</span></span><span class="en">Rent it, or <span class="hl">keep it.</span></span></h2></div>
+      <div class="panels" id="panels">
+        <article class="panel p1">
+          <img loading="lazy" src="https://images.pexels.com/photos/36465220/pexels-photo-36465220.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="سكوتر كهربائي واقف على ممشى في الليل">
+          <h3 class="dsp"><span class="ar">تأجير</span><span class="en">Rent</span></h3>
+          <p><span class="ar">تاخذها، تلف فيها، وترجّعها.</span><span class="en">Take it, ride it, bring it back.</span></p>
+          <div class="cta">
+            <a class="btn" href="#plan" data-pick="bike,rent"><span class="ar">دراجة هوائية</span><span class="en">Bicycle</span></a>
+            <a class="btn" href="#plan" data-pick="scooter,rent"><span class="ar">سكوتر كهربائي</span><span class="en">E-scooter</span></a>
+          </div>
+        </article>
+        <article class="panel p2">
+          <img loading="lazy" src="https://images.pexels.com/photos/11075610/pexels-photo-11075610.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="صفوف دراجات هوائية معروضة داخل محل" style="object-position:50% 70%">
+          <h3 class="dsp"><span class="ar">بيع</span><span class="en">Buy</span></h3>
+          <p><span class="ar">مر المحل، شوفها على الطبيعة، واختر.</span><span class="en">Drop by, see them up close, pick yours.</span></p>
+          <div class="cta">
+            <a class="btn" href="#plan" data-pick="bike,buy"><span class="ar">دراجة هوائية</span><span class="en">Bicycle</span></a>
+            <a class="btn" href="#plan" data-pick="scooter,buy"><span class="ar">سكوتر كهربائي</span><span class="en">E-scooter</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="band">
+    <img loading="lazy" id="bandImg" src="https://images.pexels.com/photos/8648434/pexels-photo-8648434.jpeg?auto=compress&cs=tinysrgb&w=2000" alt="شخص على سكوتر كهربائي يمر قدام جدار مضاء في الليل">
+    <div class="wrap"><p class="dsp" data-split><span class="ar">آخر الليل، الشارع لك.</span><span class="en">Late at night, the road is yours.</span></p></div>
+  </section>
+
+  <section class="film" id="film" data-road>
+    <div class="film-clip"><div class="film-row" id="filmRow" tabindex="0" role="group" aria-label="صور توضيحية">
+      <figure class="shot f1"><div><img loading="lazy" src="https://images.pexels.com/photos/1277034/pexels-photo-1277034.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="يد على مقود دراجة وطريق مفتوح قدامها"></div><figcaption><span class="ar">يدك على المقود، والطريق قدامك.</span><span class="en">Hand on the bar, road ahead.</span></figcaption></figure>
+      <figure class="shot f2"><div><img loading="lazy" src="https://images.pexels.com/photos/38597828/pexels-photo-38597828.jpeg?auto=compress&cs=tinysrgb&w=900" alt="يد تمسح دراجة بفوطة"></div><figcaption><span class="ar">نظافة الدراجات من الأشياء اللي يذكرها الناس في تقييماتهم.</span><span class="en">Clean bikes are one of the things people mention in their reviews.</span></figcaption></figure>
+      <figure class="shot f3"><div><img loading="lazy" src="https://images.pexels.com/photos/16251640/pexels-photo-16251640.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="شخص يسوق دراجة في شارع هادي في الليل" style="object-position:50% 72%"></div><figcaption><span class="ar">شارع هادي، ودراجة.</span><span class="en">A quiet street and a bike.</span></figcaption></figure>
+      <figure class="shot f4"><div><img loading="lazy" src="https://images.pexels.com/photos/5911706/pexels-photo-5911706.jpeg?auto=compress&cs=tinysrgb&w=700" alt="أسلاك عجلة دراجة عن قرب"></div><figcaption><span class="ar">باقي بس تدوس.</span><span class="en">All that's left is to pedal.</span></figcaption></figure>
+      <figure class="shot f5"><div><img loading="lazy" src="https://images.pexels.com/photos/15535625/pexels-photo-15535625.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="دراجة هوائية في الليل وخلفها أنوار المدينة"></div><figcaption><span class="ar">وإذا طوّلت، حنّا فاتحين.</span><span class="en">Stay out late. We're still open.</span></figcaption></figure>
+    </div></div>
+  </section>
+
+  <section class="gears" id="gears" data-road>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="dsp" data-split><span class="ar">عدّ أسنان الترس. كل سنّ <span class="hl">تقييم.</span></span><span class="en">Every tooth is a <span class="hl">review.</span></span></h2>
+        <p data-reveal><span class="ar">هذا اللي يتكرر في تقييمات خرائط قوقل، وعدد التقييمات اللي ذكرته. والتقييم العام <b>4.9 من 1,310 تقييم</b>، وناس تكتب إنها ترجع مرة بعد مرة.</span><span class="en">What reviewers bring up on Google Maps, and how many reviews mention it. Overall <b>4.9 from 1,310 reviews</b>, with people saying they come back again and again.</span></p>
+      </div>
+      <svg id="gearbox" role="img" aria-label="Google Maps: تأجير الدراجات 38، خدمة راقية 24، دراجات جديدة 19، نظافة الدراجات 7"></svg>
+    </div>
+  </section>
+
+  <section class="plan" id="plan">
+    <div class="wrap">
+      <h2 class="dsp" data-split><span class="ar">رتّب طلعتك</span><span class="en">Plan your ride</span></h2>
+      <div class="grid">
+        <div class="fields">
+          <fieldset><legend><span class="ar">وش تبي؟</span><span class="en">What do you want?</span></legend>
+            <div class="seg">
+              <label><input type="radio" name="kind" value="bike" checked><svg aria-hidden="true"><use href="#m-bike"/></svg><span class="ar">دراجة هوائية</span><span class="en">Bicycle</span></label>
+              <label><input type="radio" name="kind" value="scooter"><svg aria-hidden="true"><use href="#m-scooter"/></svg><span class="ar">سكوتر كهربائي</span><span class="en">E-scooter</span></label>
+            </div></fieldset>
+          <fieldset><legend><span class="ar">تأجير أو شراء؟</span><span class="en">Rent or buy?</span></legend>
+            <div class="seg">
+              <label><input type="radio" name="deal" value="rent" checked><span class="ar">تأجير</span><span class="en">Rent</span></label>
+              <label><input type="radio" name="deal" value="buy"><span class="ar">شراء</span><span class="en">Buy</span></label>
+            </div></fieldset>
+          <div><p class="lab" id="crewLab"><span class="ar" id="labA">كم شخص؟</span><span class="en" id="labE">How many people?</span></p>
+            <div class="crew">
+              <div class="step" role="group" aria-labelledby="crewLab">
+                <button type="button" id="less" aria-label="أقل / fewer"><svg class="i" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <output id="count">2</output>
+                <button type="button" id="more" aria-label="أكثر / more"><svg class="i" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <div class="pack" id="pack" aria-hidden="true"></div>
+            </div></div>
+        </div>
+        <div>
+          <p class="lab" style="text-align:center"><span class="ar">أي ساعة؟ حرّك النور.</span><span class="en">What time? Drag the light.</span></p>
+          <div class="dial" id="dial">
+            <svg viewBox="0 0 400 400" id="dialSvg">
+              <circle class="ring" cx="200" cy="200" r="160"/><path class="lightarc" d="M40 200A160 160 0 0 1 360 200"/>
+              <g id="ticks"></g>
+              <line class="hand" id="hand" x1="200" y1="126" x2="200" y2="62"/>
+              <g class="knob" id="knob" role="slider" tabindex="0" aria-label="الوقت / Time" aria-valuemin="0" aria-valuemax="47" aria-valuenow="42"><circle r="34" fill="transparent"/><circle class="k" r="19"/></g>
+            </svg>
+            <div class="dial-mid"><b><span class="ltr" id="dTime">9:00</span></b><span id="dPart">مساءً</span></div>
+          </div>
+        </div>
+        <div class="send">
+          <p id="msg" aria-live="polite"></p>
+          <a class="btn btn-fill magnetic" id="go" href="https://wa.me/966562574326" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسلها واتساب</span><span class="en">Send on WhatsApp</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" id="end" data-road>
+    <div class="wrap">
+      <h2 class="dsp" data-split><span class="ar">دق علينا، فاتحين الحين.</span><span class="en">Call us. We're open now.</span></h2>
+      <a class="num" href="tel:+966562574326" id="num">056 257 4326</a>
+      <div class="where" data-reveal>
+        <address><span class="ar">شارع الخضر بن علي، حي عرقة، <span class="nb">الرياض 12583</span><small>مفتوح 24 ساعة كل يوم</small></span><span class="en">Al Khidr Ibn Ali St, Irqah, <span class="nb">Riyadh 12583</span><small>Open 24 hours, every day</small></span></address>
+        <div class="cta">
+          <a class="btn btn-fill magnetic" href="https://www.google.com/maps?cid=8257974146941689103" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+          <a class="btn btn-line magnetic" href="https://wa.me/966562574326" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="ar">نموذج تجريبي من سدو ستوديو، وليس الموقع الرسمي. الصور توضيحية من Pexels.</span><span class="en">Preview concept by Sadu Studio, not the official website. Illustrative photos from Pexels.</span></div></footer>
+
+<nav class="dock" aria-label="Contact">
+  <a class="btn btn-fill" href="https://wa.me/966562574326" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">واتساب</span><span class="en">WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+966562574326"><svg class="i" aria-hidden="true"><use href="#i-call"/></svg><span class="ar">اتصال</span><span class="en">Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps?cid=8257974146941689103" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-dir"/></svg><span class="ar">الاتجاهات</span><span class="en">Directions</span></a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const params = new URLSearchParams(location.search);
+  const frozen = params.get('t') !== null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = frozen || reduce;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rtl = () => root.dir === 'rtl', ar = () => root.lang === 'ar';
+  const pad = n => String(n).padStart(2, '0');
+  const show = () => root.classList.remove('pre');
+  const PI = Math.PI;
+
+  /* ---------- the bicycle, drawn in line; faces left, mirrored for English ---------- */
+  const wheel = (cx, cy, r) => {
+    let s = ''; for (let i = 0; i < 20; i++) { const a = i / 20 * 2 * PI, b = a + (i % 2 ? .5 : -.5); s += `M${(cx + Math.cos(b) * 11).toFixed(1)} ${(cy + Math.sin(b) * 11).toFixed(1)}L${(cx + Math.cos(a) * (r - 9)).toFixed(1)} ${(cy + Math.sin(a) * (r - 9)).toFixed(1)}`; }
+    const arc = a0 => { const p = a => `${(cx + Math.cos(a) * (r - 22)).toFixed(1)} ${(cy + Math.sin(a) * (r - 22)).toFixed(1)}`; return `M${p(a0)}A${r - 22} ${r - 22} 0 0 1 ${p(a0 + .5)}`; };
+    return `<g data-wheel data-c="${cx} ${cy}"><circle cx="${cx}" cy="${cy}" r="${r}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="${r - 9}" stroke-width="1.500"/><path d="${s}" stroke-width="1.300" opacity=".6"/><path d="${arc(.4)}${arc(.4 + PI)}" stroke="#d2fa3c" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="11" stroke-width="3"/></g>`;
+  };
+  const bike = lamp => `<svg class="bike" viewBox="24 58 588 322">
+    ${lamp ? '<defs><linearGradient id="lg" x1="1" x2="0"><stop stop-color="#d2fa3c" stop-opacity=".6"/><stop offset="1" stop-color="#d2fa3c" stop-opacity="0"/></linearGradient></defs><path id="skyBeam" d="M146 124L-560 30V376H-300L146 142Z" fill="url(#lg)" stroke="none"/>' : ''}
+    ${wheel(135, 270, 105)}${wheel(500, 270, 105)}
+    <g stroke-width="2.500"><path d="M335 249L500 256M335 311L500 284" stroke-dasharray="5 4" data-chain/><circle cx="500" cy="270" r="14"/></g>
+    <g stroke-width="8"><path d="M205 118L385 134M194 150L335 280L394 100M385 134L500 270L335 280"/><path d="M206 100L192 148C184 186 164 236 135 270"/></g>
+    <path d="M206 102L200 84L170 78C148 75 136 86 139 101C142 116 156 118 166 113" stroke-width="7"/>
+    <path d="M350 88Q392 78 440 66Q454 72 442 86Q400 96 350 88Z" fill="currentColor" stroke-width="3"/><path d="M394 100L398 84" stroke-width="6"/>
+    <g data-crank data-c="335 280"><circle cx="335" cy="280" r="31" stroke-width="4"/><path d="M335 280L335 328M335 280L335 232" stroke-width="7"/><path d="M322 330H350M322 230H350" stroke-width="7"/></g>
+    <path d="M404 110L418 113" stroke="#d2fa3c" stroke-width="11"/>
+    <g data-light><path d="M198 124L166 132" stroke-width="4"/><path d="M168 122L148 118V148L168 144Z" fill="currentColor" stroke-width="3"/><path d="M147 119V147" stroke="#d2fa3c" stroke-width="6" data-lamp-pt/></g>
+  </svg>`;
+  $$('[data-bike]').forEach(el => { el.innerHTML = bike(el.hasAttribute('data-lamp')); });
+  const spin = $$('[data-wheel],[data-crank]').map(el => ({ el, c: el.dataset.c, k: el.hasAttribute('data-crank') ? .42 : 1 }));
+  const chains = $$('[data-chain]'), dashes = $$('[data-dash]');
+  let dist = 40;
+  const turn = () => { const a = dist / 105 * 180 / PI; spin.forEach(s => s.el.setAttribute('transform', `rotate(${(-a * s.k).toFixed(2)} ${s.c})`)); chains.forEach(c => c.setAttribute('stroke-dashoffset', (dist * .3 % 9).toFixed(1))); dashes.forEach(d => d.style.setProperty('--dash', (rtl() ? 1 : -1) * (dist % 1408).toFixed(1) + 'px')); };
+  turn();
+
+  /* ---------- a low Riyadh street: roofs, tanks, palms ---------- */
+  (() => {
+    let d = '', x = 0, k = 3; const r = () => (k = (k * 16807) % 2147483647) / 2147483647;
+    while (x < 2400) {
+      const w = 70 + r() * 90, h = 46 + r() * 74, y = 200 - h; d += `M${x | 0} 200V${y | 0}h${w | 0}V200Z`;
+      if (r() > .4) d += `M${(x + w * .3) | 0} ${y | 0}v-14h22v14Z`;
+      if (r() > .55) { const px = x + w + 18, t = 92 - r() * 24; d += `M${px | 0} 200L${(px + 2) | 0} ${t | 0}h5L${(px + 9) | 0} 200Z`; for (let i = 0; i < 7; i++) { const a = PI + i / 6 * PI, ex = px + 4 + Math.cos(a) * 36, ey = t + Math.sin(a) * 20 + 12; d += `M${px + 4 | 0} ${t | 0}Q${(px + 4 + Math.cos(a) * 20) | 0} ${(t + Math.sin(a) * 28 - 6) | 0} ${ex | 0} ${ey | 0}Q${(px + 4 + Math.cos(a) * 16) | 0} ${(t + Math.sin(a) * 18) | 0} ${px + 4 | 0} ${t + 5 | 0}Z`; } x += 44; }
+      x += w + 6;
+    }
+    $('#townPath').setAttribute('d', d);
+  })();
+
+  /* ---------- 24 hours: sky, clock, sun and moon from one progress value ---------- */
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const SKY = [[5, '#4b5358', '#d3a27c'], [7.5, '#9fb0b3', '#f0d9bb'], [12, '#d3e2e3', '#f4f5ee'], [16, '#c3d0d0', '#f1e6d0'], [18.300, '#7d8488', '#e2a06d'], [20, '#23282b', '#4c453f'], [22, '#0d0f10', '#1b1f20'], [27, '#0d0f10', '#1b1f20']].map(([t, a, b]) => [t, hex(a), hex(b)]);
+  const sky = $('#sky'), skyIn = $('#skyIn'), sun = $('#sun'), moon = $('#moon'), town = $('#town'), skyClock = $('#skyClock'), slots = $$('.slot'), skyBeam = $('#skyBeam');
+  /* the clock lingers while a word is on screen and hurries while it changes, so the hour always matches the word */
+  const HRS = [[0, 5], [.120, 6.500], [.190, 11], [.360, 13.500], [.430, 17.200], [.585, 19], [.655, 24.500], [.820, 26]];
+  let skyP = 1, skyI = -1;
+  const drawSky = p => {
+    skyP = p;
+    let g = 0; while (g < HRS.length - 2 && p > HRS[g + 1][0]) g++; const h = lerp(HRS[g][1], HRS[g + 1][1], clamp(0, 1, (p - HRS[g][0]) / (HRS[g + 1][0] - HRS[g][0]))); let i = 0; while (i < SKY.length - 2 && h > SKY[i + 1][0]) i++;
+    const A = SKY[i], B = SKY[i + 1], k = clamp(0, 1, (h - A[0]) / (B[0] - A[0]));
+    const mix = n => A[n].map((v, j) => Math.round(lerp(v, B[n][j], k))); const t1 = mix(1), t2 = mix(2);
+    const mid = t1.map((v, j) => (v * .8 + t2[j] * .2)); const lum = (mid[0] * .3 + mid[1] * .59 + mid[2] * .11);
+    sky.style.setProperty('--t1', `rgb(${t1})`); sky.style.setProperty('--t2', `rgb(${t2})`); sky.style.setProperty('--ink2', lum > 118 ? '#101213' : '#edf0e8');
+    const W = skyIn.clientWidth, H = skyIn.clientHeight, R = sun.offsetWidth, dir = rtl() ? -1 : 1;
+    const arc = (el, q, at) => { const x = W / 2 + dir * at * W - R / 2, y = H * .83 - Math.sin(clamp(-.2, 1.2, q) * PI) * H * (W < 760 ? .4 : .68) - R * .2; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+    const qs = (h - 5) / 13.600, qm = (h - 18.500) / 11; arc(sun, qs, (qs - .5) * .95);
+    arc(moon, qm, W < 760 ? (qm - .5) * .95 : rtl() ? .06 + qm * .42 : .14 + qm * .36); /* wide screens: the moon keeps clear of the words */
+    town.style.transform = `translateX(${(-dir * (p - .5) * 22).toFixed(2)}%)`;
+    const m = Math.round(h * 12) * 5; skyClock.textContent = pad((m / 60 | 0) % 24) + ':' + pad(m % 60);
+    let n = 0; [.150, .400, .620, .850].forEach(q => { const u = clamp(0, 1, (p - q) / .045 + .5); n += u * u * (3 - 2 * u); }); if (n !== skyI) { skyI = n; slots.forEach(s => s.style.setProperty('--i', n.toFixed(4))); }
+    if (skyBeam) skyBeam.style.opacity = clamp(0, 1, (110 - lum) / 60).toFixed(2);
+  };
+
+  /* ---------- gears: one tooth per review, really meshing ---------- */
+  const gbox = $('#gearbox'); let gearEls = [], gearA = 0;
+  const G = [[38, 'تأجير الدراجات', 'Bike rental'], [24, 'خدمة راقية', 'Classy service'], [19, 'دراجات جديدة', 'New bikes'], [7, 'نظافة الدراجات', 'Clean bikes']];
+  const gearPath = (n, m) => { const r = n * m / 2, ro = r + m * .9, ri = r - m * 1.05, st = 2 * PI / n; let d = ''; for (let i = 0; i < n; i++) { const a = i * st; [[ri, -.31], [ro, -.13], [ro, .13], [ri, .31]].forEach(([q, f], j) => { d += `${i || j ? 'L' : 'M'}${(Math.cos(a + f * st) * q).toFixed(2)} ${(Math.sin(a + f * st) * q).toFixed(2)}`; }); } return d + 'Z'; };
+  function buildGears() {
+    const small = innerWidth < 760, W = small ? 340 : 1180, H = small ? 640 : 610, m = small ? 7.700 : 13.200;
+    const link = small ? [0, 112, 42, 128] : [0, 168, 202, 104];
+    let c = small ? [186, 158] : [902, 292]; const list = []; let th = 0;
+    G.forEach(([n, a, e], i) => { if (i) { const D = (G[i - 1][0] + n) * m / 2; th = link[i] * PI / 180; c = [c[0] + Math.cos(th) * D, c[1] + Math.sin(th) * D]; } list.push({ n, a, e, x: c[0], y: c[1], th }); });
+    gbox.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    gbox.innerHTML = list.map((g, i) => { const r = g.n * m / 2, X = rtl() ? g.x : W - g.x, fs = i === 3 ? r * .9 : r * .78, ls = small ? 15 : clamp(18, 30, r * .125);
+      const holes = i === 3 ? '' : `<circle class="hole" r="${(r * .8).toFixed(1)}"/>`; const ly = i === 3 ? r + m + ls * 1.2 : r * .5;
+      return `<g transform="translate(${X.toFixed(1)} ${g.y.toFixed(1)})" class="${i ? '' : 'big'}"><g data-gear><path class="g" d="${gearPath(g.n, m)}"/>${holes}</g><text class="n" y="${(i === 3 ? fs * .34 : fs * .22).toFixed(1)}" font-size="${fs.toFixed(1)}">${g.n}</text><text class="ar" y="${ly.toFixed(1)}" font-size="${ls.toFixed(1)}" direction="rtl">${g.a}</text><text class="en" y="${ly.toFixed(1)}" font-size="${ls.toFixed(1)}">${g.e}</text></g>`; }).join('');
+    gearEls = $$('[data-gear]', gbox).map((el, i) => ({ el, n: list[i].n, th: rtl() ? list[i].th : PI - list[i].th })); drawGears();
+  }
+  function drawGears() { let a = gearA; gearEls.forEach((g, i) => { if (i) { const p = gearEls[i - 1]; a = g.th + PI - PI / g.n + (g.th - a) * p.n / g.n; } g.el.setAttribute('transform', `rotate(${(a * 180 / PI).toFixed(3)})`); }); }
+
+  /* ---------- the road down the page ---------- */
+  const road = $('#road'), bed = $('.bed', road), mark = $('.mark', road), tip = $('circle', road); let table = [], roadLen = 0, dashN = -1;
+  function buildRoad() {
+    const main = $('main'), W = root.clientWidth, H = main.offsetHeight, small = W < 900, w = small ? 12 : 26, e = small ? 10 : Math.max(22, Math.min(36, parseFloat(getComputedStyle($('.deal .wrap')).paddingInlineStart) * .42));
+    const pt = parseFloat(getComputedStyle($('#deal')).paddingTop);
+    let side = rtl() ? W - e : e; const other = x => W - x;
+    let d = `M${side} ${$('#sky').offsetTop + $('#sky').offsetHeight - 40}`;
+    $$('[data-road]').forEach((s, i) => { const t = s.offsetTop, b = t + s.offsetHeight, nx = other(side); const y0 = i === 2 ? t - pt * .92 : t + 6, y1 = i === 2 ? t - pt * .22 : t + pt * .74, m = (y0 + y1) / 2;
+      d += `L${side} ${y0}C${side} ${m} ${side} ${m} ${W / 2} ${m}S${nx} ${m} ${nx} ${y1}`; side = nx; d += `L${side} ${b - (i === 1 ? pt : 0)}`; });
+    road.setAttribute('width', W); road.setAttribute('height', H); road.style.height = H + 'px';
+    bed.setAttribute('d', d); mark.setAttribute('d', d); bed.setAttribute('stroke-width', w); mark.setAttribute('stroke-width', small ? 2 : 3); tip.setAttribute('r', small ? 4 : 7);
+    roadLen = mark.getTotalLength(); table = []; for (let l = 0; l <= roadLen; l += 24) { const p = mark.getPointAtLength(l); table.push([l, p.y, p.x]); } dashN = -1; drawRoad();
+  }
+  function drawRoad() {
+    if (!table.length) return; const y = still ? 1e9 : scrollY - $('main').offsetTop + innerHeight * .68; let lo = 0, hi = table.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (table[m][1] <= y) lo = m; else hi = m - 1; }
+    const n = Math.floor(table[lo][0] / 34); if (n !== dashN) { dashN = n; mark.setAttribute('stroke-dasharray', n ? '16 18 '.repeat(n) + '0 99999' : '0 99999'); }
+    tip.setAttribute('cx', table[lo][2]); tip.setAttribute('cy', table[lo][1]); tip.style.opacity = still ? 0 : 1;
+  }
+
+  /* ---------- planner ---------- */
+  const plan = $('#plan'), knob = $('#knob'), hand = $('#hand'), pack = $('#pack'), go = $('#go'), msg = $('#msg');
+  const S = { kind: 'bike', deal: 'rent', n: 2, slot: 42 };
+  const people = n => n === 1 ? 'شخص واحد' : n === 2 ? 'شخصين' : n <= 10 ? `${n} أشخاص` : `${n} شخص`;
+  const timeOf = s => { const h = s >> 1, h12 = h % 12 || 12; return { t: `${h12}:${s % 2 ? '30' : '00'}`, ar: h < 4 ? 'ليلًا' : h < 12 ? 'صباحًا' : h < 15 ? 'ظهرًا' : h < 18 ? 'عصرًا' : 'مساءً', en: h < 12 ? 'AM' : 'PM', h }; };
+  $('#ticks').innerHTML = Array.from({ length: 24 }, (_, i) => { const a = i / 24 * 2 * PI, big = i % 6 === 0, q = big ? 126 : 134; return `<line class="tick" x1="${200 + Math.sin(a) * q}" y1="${200 - Math.cos(a) * q}" x2="${200 + Math.sin(a) * 140}" y2="${200 - Math.cos(a) * 140}"/>`; }).join('') +
+    [['12 الظهر', '12 PM', 200, 26 - 14], ['6 م', '6 PM', 394, 205], ['12 الليل', '12 AM', 200, 397], ['6 ص', '6 AM', 6, 205]].map(([a, e, x, y]) => `<text class="ar" x="${x}" y="${y}" direction="rtl">${a}</text><text class="en" x="${x}" y="${y}">${e}</text>`).join('');
+  function paintPlan() {
+    const T = timeOf(S.slot), a = (S.slot / 2 - 12) / 24 * 2 * PI, sx = Math.sin(a), cy = -Math.cos(a);
+    knob.setAttribute('transform', `translate(${(200 + sx * 160).toFixed(1)} ${(200 + cy * 160).toFixed(1)})`);
+    hand.setAttribute('x1', 200 + sx * 98); hand.setAttribute('y1', 200 + cy * 98); hand.setAttribute('x2', 200 + sx * 138); hand.setAttribute('y2', 200 + cy * 138);
+    $('#dTime').textContent = T.t; $('#dPart').textContent = ar() ? T.ar : T.en;
+    knob.setAttribute('aria-valuenow', S.slot); knob.setAttribute('aria-valuetext', `${T.t} ${ar() ? T.ar : T.en}`);
+    plan.classList.toggle('day', T.h >= 6 && T.h < 18);
+    $('#count').textContent = S.n; $('#less').disabled = S.n <= 1; $('#more').disabled = S.n >= 12;
+    $('#labA').textContent = S.deal === 'rent' ? 'كم شخص؟' : 'كم العدد؟'; $('#labE').textContent = S.deal === 'rent' ? 'How many people?' : 'How many?';
+    const key = S.kind; if (pack.dataset.k !== key) { pack.innerHTML = ''; pack.dataset.k = key; }
+    while (pack.children.length > S.n) pack.lastElementChild.remove();
+    while (pack.children.length < S.n) { pack.insertAdjacentHTML('beforeend', `<svg><use href="#m-${key}"/></svg>`); if (window.gsap && !still) gsap.from(pack.lastElementChild, { x: rtl() ? -60 : 60, opacity: 0, duration: .5, ease: 'power3.out' }); }
+    const one = S.n === 1, b = S.kind === 'bike';
+    const kA = b ? (one ? 'دراجة هوائية' : 'دراجات هوائية') : (one ? 'سكوتر كهربائي' : 'سكوترات كهربائية');
+    const kE = b ? (one ? 'a bicycle' : 'bicycles') : (one ? 'an electric scooter' : 'electric scooters');
+    const text = ar() ? (S.deal === 'rent' ? `السلام عليكم، أبي أستأجر ${kA} ${S.n > 2 ? 'لـ\u00a0' : 'ل'}${people(S.n)}، الساعة ${T.t} ${T.ar}. متوفر؟` : `السلام عليكم، أبي أشتري ${kA}${one ? '' : `، العدد ${S.n}`}. أقدر أمركم الساعة ${T.t} ${T.ar}؟`)
+      : (S.deal === 'rent' ? `Hi, I'd like to rent ${kE} for ${S.n} ${one ? 'person' : 'people'} at ${T.t} ${T.en}. Is that available?` : `Hi, I'd like to buy ${one ? kE : `${S.n} ${kE}`}. Can I come by at ${T.t} ${T.en}?`);
+    msg.textContent = text; go.href = 'https://wa.me/966562574326?text=' + encodeURIComponent(text);
+  }
+  $$('.seg input').forEach(i => i.addEventListener('change', () => { S[i.name] = i.value; paintPlan(); }));
+  $('#less').addEventListener('click', () => { S.n = Math.max(1, S.n - 1); paintPlan(); });
+  $('#more').addEventListener('click', () => { S.n = Math.min(12, S.n + 1); paintPlan(); });
+  const dsvg = $('#dialSvg'); let drag = false;
+  const aim = e => { const b = dsvg.getBoundingClientRect(), a = Math.atan2(e.clientX - b.left - b.width / 2, -(e.clientY - b.top - b.height / 2)); const s = ((Math.round((a / (2 * PI) * 24 + 12) * 2) % 48) + 48) % 48; if (s !== S.slot) { S.slot = s; paintPlan(); } };
+  knob.addEventListener('pointerdown', e => { drag = true; knob.setPointerCapture(e.pointerId); e.preventDefault(); knob.focus({ preventScroll: true }); });
+  knob.addEventListener('pointermove', e => { if (drag) aim(e); });
+  ['pointerup', 'pointercancel'].forEach(t => knob.addEventListener(t, () => { drag = false; }));
+  dsvg.addEventListener('click', e => { if (!knob.contains(e.target)) aim(e); });
+  knob.addEventListener('keydown', e => { const k = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 6, PageDown: -6 }[e.key]; if (!k) return; e.preventDefault(); S.slot = (S.slot + k + 48) % 48; paintPlan(); });
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { const [k, d] = a.dataset.pick.split(','); S.kind = k; S.deal = d; $(`input[value="${k}"]`).checked = true; $(`input[value="${d}"]`).checked = true; paintPlan(); }));
+
+  /* ---------- Riyadh time ---------- */
+  const riyadh = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()); return [+p.find(x => x.type === 'hour').value % 24, +p.find(x => x.type === 'minute').value]; };
+  const tick = () => { const [h, m] = riyadh(); $('#clock').innerHTML = `${pad(h)}<i>:</i>${pad(m)}`; };
+  tick(); setInterval(tick, 10000);
+  { const [h, m] = riyadh(); S.slot = (h * 2 + (m < 30 ? 1 : 2)) % 48; }
+
+  /* ---------- headlight: beam and lit headline share one lamp and one angle ---------- */
+  const h1 = $('h1'), lit = document.createElement('div'); lit.className = 'dsp lit'; lit.setAttribute('aria-hidden', 'true'); lit.innerHTML = h1.innerHTML; $('#title').append(lit);
+  const hero = $('#hero'), lampPt = $('#heroBike [data-lamp-pt]'), heroLight = $('#heroBike [data-light]');
+  let ang = -24, target = null; /* degrees from straight up, positive = forward */
+  const drawBeam = () => {
+    const l = lampPt.getBoundingClientRect(), b = hero.getBoundingClientRect(), t = lit.getBoundingClientRect(), x = l.left + l.width / 2, y = l.top + l.height / 2, a = rtl() ? -ang : ang;
+    hero.style.setProperty('--x', x - b.left + 'px'); hero.style.setProperty('--y', y - b.top + 'px'); hero.style.setProperty('--a', a + 'deg');
+    lit.style.setProperty('--lx', x - t.left + 'px'); lit.style.setProperty('--ly', y - t.top + 'px');
+    heroLight.setAttribute('transform', `rotate(${clamp(-14, 40, (90 - ang) * .4).toFixed(1)} 198 124)`);
+  };
+  const REST = () => innerWidth < 900 ? -16 : 34;
+  ang = REST();
+
+  /* ---------- language ---------- */
+  const layout = () => { buildGears(); buildRoad(); drawSky(skyP); drawBeam(); turn(); };
+  function setLang(lang) {
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'انطلاقة | نموذج تجريبي' : 'Intilaqa | Preview';
+    paintPlan(); layout(); if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+  setLang(params.get('lang') === 'en' ? 'en' : 'ar');
+  let rz; const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { layout(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 120); };
+  let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth !== lastW || fine) { lastW = innerWidth; relayout(); } });
+  addEventListener('load', relayout); if (document.fonts) document.fonts.ready.then(relayout);
+
+  if (!window.gsap || !window.ScrollTrigger) { show(); drawBeam(); window.__ready = true; return; }
+  gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
+
+  let lenis = null;
+  if (window.Lenis && !still) { lenis = new Lenis({ duration: 1.1, smoothWheel: true }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'), el = id === '#top' ? document.body : $(id); if (!el) return; e.preventDefault(); if (lenis) lenis.scrollTo(el, { offset: id === '#top' ? 0 : 20 }); else el.scrollIntoView(); }));
+
+  /* masked words, never letters */
+  const split = el => { const out = []; [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(tok => { if (!tok) return; if (/^\s+$/.test(tok)) return f.append(' '); const o = document.createElement('span'), i = document.createElement('span'); o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.append(i); f.append(o); out.push(i); }); n.replaceWith(f); }
+    else if (n.nodeType === 1) out.push(...split(n)); }); return out; };
+  const heads = $$('[data-split]').map(el => ({ el, sets: [split($(':scope > .ar', el)), split($(':scope > .en', el))] }));
+
+  /* hero: one master timeline */
+  const words = [h1, lit].flatMap(b => [split($('.ar', b)), split($('.en', b))]);
+  const B = { on: 0 }; const beam = $('#beam');
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
+  words.forEach(w => tl.from(w, { yPercent: 165, duration: 1.1, stagger: .1 }, .1));
+  tl.from('#nav', { autoAlpha: 0, duration: .6 }, 0)
+    .from('#heroBike', { x: () => (rtl() ? 1 : -1) * innerWidth * .7, duration: 1.9, ease: 'power3.out' }, .2)
+    .from('[data-hi]', { y: 20, autoAlpha: 0, duration: .8, stagger: .09, ease: 'power3.out' }, .7)
+    .fromTo([beam, lit], { opacity: 0 }, { keyframes: [{ opacity: 1, duration: .06 }, { opacity: .1, duration: .08 }, { opacity: .1, duration: .1 }, { opacity: 1, duration: .1 }], ease: 'none' }, 1.8)
+    .from('.dock', { yPercent: 110, duration: .7, ease: 'power3.out' }, 1);
+  if (frozen) { tl.seek(Math.min(parseFloat(params.get('t')) || 0, tl.duration())); show(); drawBeam(); }
+  else if (reduce) { tl.progress(1); show(); drawBeam(); }
+  else { tl.progress(0); show(); document.fonts.ready.then(() => tl.play()); }
+
+  ScrollTrigger.create({ start: 30, onUpdate: s => $('#nav').classList.toggle('stuck', s.scroll() > 30) });
+
+  if (!still) {
+    /* everything that rolls, rolls with scroll speed */
+    let seen = { hero: true, sky: false, gears: false };
+    [['hero', hero], ['sky', sky], ['gears', $('#gears')]].forEach(([k, el]) => new IntersectionObserver(([e]) => { seen[k] = e.isIntersecting; }).observe(el));
+    let lastY = scrollY, v = 0;
+    gsap.ticker.add((t, dtms) => {
+      if (document.hidden) return; const dt = Math.min(dtms, 60) / 1000, y = scrollY; v = lerp(v, Math.abs(y - lastY) / Math.max(dt, .008), .14); lastY = y;
+      dist += (90 + v * .8) * dt; gearA += (.05 + v * .0005) * dt;
+      if (seen.hero || seen.sky) turn(); if (seen.gears) drawGears(); drawRoad();
+      if (seen.hero) { const want = target === null ? REST() + Math.sin(t * .7) * (innerWidth < 900 ? 34 : 30) : target; ang += (want - ang) * (1 - Math.exp(-dt * (target === null ? 2 : 9))); drawBeam(); }
+    });
+    if (fine) {
+      hero.addEventListener('pointermove', e => { const l = lampPt.getBoundingClientRect(), dx = (e.clientX - l.left) * (rtl() ? -1 : 1), dy = l.top + l.height / 2 - e.clientY; target = clamp(-50, 104, Math.atan2(dx, dy) * 180 / PI); }, { passive: true });
+      hero.addEventListener('pointerleave', () => { target = null; });
+    }
+    /* scrolling away: the bike rides off, forward */
+    gsap.to('#heroBike .bike', { x: () => (rtl() ? -1 : 1) * (innerWidth < 900 ? innerWidth * .9 : Math.max(0, $('.hero-low').clientWidth - $('#heroBike').offsetWidth - $('.hero-copy').offsetWidth - 24)), ease: 'none', scrollTrigger: { trigger: hero, start: 'top top+=100', end: 'bottom top', scrub: .4, invalidateOnRefresh: true } });
+
+    /* pinned day */
+    sky.classList.add('live'); drawSky(0);
+    ScrollTrigger.create({ trigger: sky, start: 'top top', end: 'bottom bottom', onUpdate: s => drawSky(s.progress), onRefresh: s => drawSky(s.progress) });
+
+    heads.forEach(({ el, sets }) => sets.forEach(w => gsap.from(w, { yPercent: 118, duration: 1, stagger: .07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%' } })));
+    gsap.set('[data-reveal]', { y: 24, autoAlpha: 0 });
+    ScrollTrigger.batch('[data-reveal]', { start: 'top 92%', once: true, onEnter: els => gsap.to(els, { y: 0, autoAlpha: 1, duration: .9, stagger: .09, ease: 'power3.out' }) });
+    gsap.fromTo('#bandImg', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '#band', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('#num', { xPercent: () => rtl() ? 30 : -30, ease: 'none', scrollTrigger: { trigger: '#num', start: 'top bottom', end: 'top 60%', scrub: .5 } });
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      const row = $('#filmRow'); gsap.fromTo(row, { x: 0 }, { x: () => (rtl() ? 1 : -1) * (row.scrollWidth - root.clientWidth), ease: 'none', scrollTrigger: { trigger: '#film', start: 'top 70%', end: 'bottom 40%', scrub: .5, invalidateOnRefresh: true } });
+    });
+    layout(); ScrollTrigger.refresh();
+  }
+
+  if (fine && !reduce) $$('.magnetic').forEach(b => { const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' }); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); }); b.addEventListener('pointerleave', () => { qx(0); qy(0); }); });
+
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
