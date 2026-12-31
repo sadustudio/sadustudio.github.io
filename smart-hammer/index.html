@@ -24,7 +24,7 @@
   --gutter: clamp(20px, 4.6vw, 72px); --sec: clamp(88px, 11vw, 168px);
   --f: 'IBM Plex Sans Arabic', system-ui, sans-serif; --d: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --bar-h: 36px; --head-h: 64px; --dock-h: 0px;
-  --vh: 100vh; --cut: 0px; --hz: 1; --x: .25; /* --x: extra scroll for the note about gluing */
+  --vh: 100vh; --cut: 0px; --hz: 1; --u: 8.84; --t0: 7.79; /* length of the second scene and where your turn starts, on the count used in beats() */
   --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.65, 0, .35, 1);
 }
 @supports (height: 100lvh) { :root { --vh: 100lvh; --cut: calc(100lvh - 100svh); } }
@@ -144,7 +144,10 @@ h1 .l + .l { font-weight: 300; }
 .hero-cta { display: flex; align-items: center; gap: var(--s5); flex: none; }
 .rate { display: inline-flex; align-items: center; gap: var(--s3); font-size: 15px; line-height: 1.45; color: #dde2e7; text-shadow: 0 0 14px rgba(6, 7, 9, .9), 0 1px 2px rgba(6, 7, 9, .7); }
 .rate b { font-family: var(--d); font-size: 34px; line-height: 1; color: var(--w); }
-.jump { display: none; }
+.hero-links { display: none; }
+
+/* a light tube seen in the paint: bright in the middle, gone at both ends */
+.lbeam { position: absolute; left: 0; top: 0; width: 1000px; height: 92px; margin: -46px 0 0 -500px; visibility: hidden; pointer-events: none; mix-blend-mode: screen; will-change: transform, opacity; background: radial-gradient(closest-side, #fff, rgba(255, 255, 255, .8) 40%, transparent) center / 100% 7px no-repeat, radial-gradient(closest-side, rgba(214, 230, 250, .62), rgba(214, 230, 250, .22) 40%, transparent) center / 100% 34px no-repeat, radial-gradient(closest-side, rgba(214, 230, 250, .26), rgba(214, 230, 250, .08) 50%, transparent); }
 
 /* the tube that becomes the room */
 .flood { position: absolute; inset: 0; background: var(--day); color: var(--ink); visibility: hidden; will-change: clip-path; }
@@ -161,7 +164,7 @@ html[lang="en"] .say p { font-size: min(6vw, 12vh, 108px); line-height: 1.14; le
 
 /* explain: layers, then through the skin */
 /* starts while the bright room of the hero is still up: same light, the words leave and the drawings arrive */
-#how { height: calc(var(--vh) * (1.6 + (8.9 + var(--x)) * var(--hz))); margin-top: calc(var(--vh) * -2.79); z-index: 1; pointer-events: none; }
+#how { height: calc(var(--vh) * (1.6 + var(--u) * var(--hz))); margin-top: calc(var(--vh) * -2.99); z-index: 1; pointer-events: none; }
 #how.go { pointer-events: auto; }
 #how .stage { background: none; visibility: hidden; }
 #how.go .stage { visibility: visible; }
@@ -171,6 +174,7 @@ html[lang="en"] .say p { font-size: min(6vw, 12vh, 108px); line-height: 1.14; le
 /* painted once, all but invisible, while the visitor is still at the top */
 #how.warm .stage { position: fixed; inset: 0; visibility: visible; opacity: .004; } #how.warm :is(#slabs, #labs, .two) { opacity: 1 !important; } #how.warm .layers { background: none; }
 .layers { position: absolute; inset: 0; background: var(--day); color: var(--ink); will-change: clip-path; }
+.layers::after { content: ''; position: absolute; inset: 0; background: var(--day); opacity: var(--wash, 0); pointer-events: none; } /* as it closes, the room turns back into plain light */
 .layers canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .two { position: absolute; inset: calc(var(--head-h) + 1vh) 0 calc(var(--dock-h) + var(--cut)); display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
 .way { display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: clamp(16px, 11vh, 140px) var(--gutter) clamp(24px, 9vh, 110px); transition: opacity .5s; }
@@ -234,16 +238,16 @@ html[dir="rtl"] .gnum b { text-align: right; }
 .dl-tip { position: absolute; z-index: 3; left: 0; top: 0; padding: 0 12px; line-height: 34px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
 .dl-tip::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 24px; margin-left: -1px; background: #fff; }
 .dl.ask .dl-tip { opacity: 1; transition: opacity .35s; }
-#try { position: absolute; top: calc(var(--vh) * (.6 + (7.85 + var(--x)) * var(--hz))); }
+#try { position: absolute; top: calc(var(--vh) * (.6 + var(--t0) * var(--hz))); }
 .tube { position: absolute; bottom: clamp(24px, 7vh, 72px); inset-inline: 0; display: flex; gap: 6px; }
 .tube i { flex: var(--seg, 1) 1 0; min-width: 0; height: 4px; border-radius: 4px; background: var(--g2); overflow: hidden; }
 .tube i::after { content: ''; display: block; height: 100%; border-radius: 4px; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: left; box-shadow: 0 0 14px #fff; }
 html[dir="rtl"] .tube i::after { transform-origin: right; }
 
 /* guide: one door, one line of light, five dents. The camera tracks along it */
-.guide { --lap: calc(var(--vh) * (1.45 + .35 * var(--hz))); margin-top: calc(var(--lap) * -1); z-index: 2; background: linear-gradient(transparent var(--lap), var(--k) 0); }
+.guide { --lap: calc(var(--vh) * (1.45 + .57 * var(--hz))); margin-top: calc(var(--lap) * -1); z-index: 2; background: linear-gradient(transparent var(--lap), var(--k) 0); }
 .guide { pointer-events: none; } .guide > * { pointer-events: auto; } /* it lies over the press scene while it waits: presses must go through */
-.gpin { height: calc(var(--vh) * 5.25); } .gpin.shut { visibility: hidden; }
+.gpin { height: calc(var(--vh) * 4.65); } .gpin.shut { visibility: hidden; }
 #gstage { --dark: 1; background: rgba(6, 7, 9, var(--dark)); user-select: none; }
 .gdoor { position: absolute; inset: 0; overflow: hidden; }
 .opening .gdoor { -webkit-mask-image: linear-gradient(transparent calc(var(--gy) - var(--m)), #000 calc(var(--gy) - var(--m) * .3), #000 calc(var(--gy) + var(--m) * .3), transparent calc(var(--gy) + var(--m))); mask-image: linear-gradient(transparent calc(var(--gy) - var(--m)), #000 calc(var(--gy) - var(--m) * .3), #000 calc(var(--gy) + var(--m) * .3), transparent calc(var(--gy) + var(--m))); }
@@ -253,21 +257,23 @@ html[dir="rtl"] .tube i::after { transform-origin: right; }
 .strip canvas { position: absolute; top: 22%; height: 76%; width: 20%; inset-inline-start: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); } .strip canvas:nth-of-type(2) { inset-inline-start: 20%; } .strip canvas:nth-of-type(3) { inset-inline-start: 40%; } .strip canvas:nth-of-type(4) { inset-inline-start: 80%; }
 html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 .glamp { position: absolute; z-index: 1; inset-block: 0; left: -100%; width: 300%; transform: translateX(var(--lx, 0)); background: linear-gradient(90deg, rgba(6, 7, 9, .66) calc(50% - var(--sw) * 1.05), transparent calc(50% - var(--sw) * .46), transparent calc(50% + var(--sw) * .46), rgba(6, 7, 9, .66) calc(50% + var(--sw) * 1.05)); }
-.gbeam { position: absolute; z-index: 2; left: -4%; width: 108%; top: -3px; height: 6px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8), 0 0 34px rgba(214, 230, 250, .5); visibility: hidden; pointer-events: none; }
+.gbeam { position: absolute; z-index: 2; left: -50%; width: 200%; top: -40px; height: 80px; background: linear-gradient(#fff, #fff) center / 100% 6px no-repeat, linear-gradient(transparent, rgba(214, 230, 250, .07) 25%, rgba(214, 230, 250, .2) 40%, rgba(230, 240, 252, .6) 46%, rgba(230, 240, 252, .6) 54%, rgba(214, 230, 250, .2) 60%, rgba(214, 230, 250, .07) 75%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent); visibility: hidden; pointer-events: none; }
 .guide-head { position: absolute; z-index: 3; inset: calc(var(--head-h) + clamp(16px, 5.5vh, 64px)) 0 auto; pointer-events: none; }
 .guide-head h2 { font-size: clamp(34px, 4.6vw, 78px); }
 #guide .guide-head .wi { transform: translateY(165%); transition: transform .28s cubic-bezier(.7, 0, .84, 0); }
 #guide .in .guide-head .wi { transform: none; transition: transform .85s calc(var(--n) * 45ms) var(--out); }
-.dents { position: absolute; z-index: 3; inset-inline-start: 0; bottom: 0; top: calc(var(--gy) + var(--sw) * .41); width: calc(var(--sw) * 5); transform: translateX(var(--x, 0)); opacity: 0; transition: opacity .5s; --pad: min(4.6vw, 72px); }
+/* the row of names runs past the edges of the screen and fades there */
+.dwin { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(4.6vw, 72px), #000 calc(100% - min(4.6vw, 72px)), transparent); mask-image: linear-gradient(90deg, transparent, #000 min(4.6vw, 72px), #000 calc(100% - min(4.6vw, 72px)), transparent); }
+.dents { position: absolute; pointer-events: auto; inset-inline-start: 0; bottom: 0; top: calc(var(--gy) + var(--sw) * .47); width: calc(var(--sw) * 5); transform: translateX(var(--x, 0)); opacity: 0; transition: opacity .3s; --pad: min(4.6vw, 72px); }
 .gcap .dents { opacity: 1; }
 .grp { position: absolute; top: 0; inset-inline-start: calc(var(--sw) * var(--a)); width: calc(var(--sw) * var(--w) - var(--pad)); height: 32px; padding-inline-start: var(--pad); overflow: hidden; }
 .grp b { position: relative; display: inline-block; font-size: 17px; font-weight: 600; line-height: 32px; white-space: nowrap; color: var(--mute); transition: color .5s; will-change: transform; }
 /* the rule grows out of the word and ends with its group: solid where it usually works, broken where it may not */
-.grp b::after { content: ''; position: absolute; top: 15px; inset-inline-start: calc(100% + 14px); width: 400vw; height: 2px; background: #fff; opacity: .3; transition: opacity .5s; } .grp.hard b::after { background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px); }
-.grp.on b { color: #fff; } .grp.on b::after { opacity: .75; }
+.grp b::after { content: ''; position: absolute; top: 15px; inset-inline-start: calc(100% + 14px); width: 400vw; height: 2px; background: #fff; opacity: .16; transition: opacity .5s; } .grp.hard b::after { background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px); }
+.grp.on b { color: #fff; } .grp.on b::after { opacity: .36; }
 .dn { position: absolute; top: 32px; bottom: 0; inset-inline-start: 0; width: var(--sw); padding: var(--s3) var(--pad) 0; } .dn:nth-of-type(2) { inset-inline-start: calc(var(--sw)); } .dn:nth-of-type(3) { inset-inline-start: calc(var(--sw) * 2); } .dn:nth-of-type(4) { inset-inline-start: calc(var(--sw) * 3); } .dn:nth-of-type(5) { inset-inline-start: calc(var(--sw) * 4); }
 .dn:not(:first-of-type) { padding-inline-start: var(--s5); } .dn { padding-inline-end: var(--s4); }
-.dn h3, .dn p { opacity: .42; transition: opacity .45s; } .dn.on h3, .dn.on p { opacity: 1; }
+.dn h3 { opacity: .42; transition: opacity .3s; } .dn p { opacity: 0; transition: opacity .25s; } .dn.on h3, .dn.on p { opacity: 1; } .dn.back h3, .dn.back p { opacity: .6; } /* back in place: the name steps back too */
 .dn h3 { font-size: clamp(24px, 2.3vw, 40px); }
 .dn p { margin-top: 2px; font-size: clamp(16px, 1.22vw, 20px); line-height: 1.65; color: #ccd2d9; max-width: 22em; text-wrap: pretty; }
 .dn :is(.sp, .sg) { display: none; }
@@ -291,7 +297,7 @@ html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 .car .fit > img { width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
 .car .fit > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* the floor gives a little of the car back */
-.car .fit > .mir { position: absolute; left: 0; top: 91.4%; transform: scaleY(-1); opacity: .2; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); } .car .fit > .mir:is(.front, .rear) { top: 93.7%; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); }
+.car .fit > .mir { position: absolute; left: 0; top: 91.4%; transform: scaleY(-1); opacity: .26; filter: blur(1.5px); -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, rgba(0, 0, 0, .3) 10%, transparent 15%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, rgba(0, 0, 0, .3) 10%, transparent 15%); } .car .fit > .mir:is(.front, .rear) { top: 93.7%; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); }
 /* weight: the shadow lies on the line where the tyres meet the floor, darkest right under each one */
 .car .sh { position: absolute; inset-inline: 3%; top: 91.9%; height: 7.6%; background: radial-gradient(closest-side, rgba(12, 14, 17, .62), rgba(12, 14, 17, .34) 62%, transparent); }
 .car .sh i { position: absolute; top: 24%; height: 52%; width: 13%; left: 12.4%; background: radial-gradient(closest-side, #060709, rgba(6, 7, 9, .82) 55%, transparent); } .car .sh i + i { left: auto; right: 12.4%; }
@@ -417,7 +423,7 @@ html[lang="en"] #close h2 { line-height: 1; }
 
 .dock { display: none; }
 @media (max-width: 1100px) and (max-aspect-ratio: 1/1), (max-width: 560px) {
-  :root { --dock-h: calc(73px + env(safe-area-inset-bottom)); --head-h: 58px; --hz: .78; --x: .56; }
+  :root { --dock-h: calc(73px + env(safe-area-inset-bottom)); --head-h: 58px; --hz: .78; --u: 7.98; --t0: 6.93; }
   .nav a { display: none; }
   .dock { position: fixed; z-index: 55; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: rgba(6, 7, 9, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 var(--hair); }
   .dock .btn { height: 48px; padding: 0 var(--s2); font-size: 15px; }
@@ -434,9 +440,12 @@ html[lang="en"] #close h2 { line-height: 1; }
   .hero-cta { justify-content: space-between; gap: var(--s3); }
   .hero-cta .btn { flex: 1; height: 56px; padding: 0 var(--s3); font-size: 16px; }
   .rate { font-size: 14px; gap: var(--s2); } .rate b { font-size: 28px; }
-  /* the section links are hidden here: this is the short way to the car */
-  .jump { display: inline-flex; align-items: center; align-self: center; min-height: 44px; margin-block: -8px -12px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 247, 249, .45); text-decoration-thickness: 1px; text-underline-offset: 7px; }
-  .hero-shade { background: linear-gradient(rgba(6, 7, 9, .6), rgba(6, 7, 9, .2) 26%, transparent 38%, transparent 58%, rgba(6, 7, 9, .82) 76%, var(--k) 94%); }
+  /* the section links are hidden here: these are the short ways to the car and to the hours */
+  .hero-links { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); margin-block: -8px -12px; white-space: nowrap; }
+  .now-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 15px; color: #c3cad2; } .now-link i { flex: none; width: 14px; height: 4px; border-radius: 4px; background: var(--g3); } .now-link.on i { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8); }
+  .jump { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 247, 249, .45); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+  .hero-shade { background: linear-gradient(rgba(6, 7, 9, .6), rgba(6, 7, 9, .2) 26%, transparent 38%, transparent calc(var(--sub, 62%) - 70px), rgba(6, 7, 9, .66) calc(var(--sub, 62%) + 4px), rgba(6, 7, 9, .88) calc(var(--sub, 62%) + 60px), var(--k) 94%); }
+  #hero { height: calc(var(--vh) * 3.9); } #how { margin-top: calc(var(--vh) * -2.9); } .gpin { height: calc(var(--vh) * 4.2); }
 
   .say h2 { font-size: 22px; }
   .say p { font-size: min(8.3vw, 6.4vh); line-height: 1.5; margin-bottom: 1vh; }
@@ -467,7 +476,7 @@ html[lang="en"] #close h2 { line-height: 1; }
   .guide-head { inset-block-start: calc(var(--head-h) + 10px); } .guide-head h2 { font-size: clamp(32px, min(9vw, 4.9vh), 60px); } html[lang="ar"] .guide-head h2 { line-height: 1.46; }
   .dents { bottom: calc(var(--dock-h) + var(--cut)); --pad: 20px; } .dn:not(:first-of-type) { padding-inline-start: 20px; } .dn { padding-inline-end: 20px; }
   .dn h3 { font-size: clamp(25px, 7vw, 40px); } .dn p { font-size: 17px; } .grp b { font-size: 15px; }
-  .glamp { opacity: .6; }
+  .glamp { opacity: .6; } .dwin { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); }
   .verdict { padding-block: 12px 56px; }
 
   .views { width: 100%; } .views button { flex: 1; min-width: 0; padding: 0; }
@@ -480,7 +489,7 @@ html[lang="en"] #close h2 { line-height: 1; }
   .score .n { font-size: 38vw; }
   .visit-grid { grid-template-columns: minmax(0, 1fr); }
   .week { --lab: 5.4rem; font-size: 16px; }
-  .words { padding-block: 72px 40px; } .said { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--s3) var(--s8); padding-inline-end: 32px; } .clean b { font-size: 26vw; } html[lang="en"] .clean b { font-size: 25vw; } .clean, .visit h2, .about { padding-inline-end: 32px; }
+  .words { padding-block: 72px 40px; } .said { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--s3) min(var(--s8), 9vw); padding-inline-end: 32px; } .said dd { white-space: nowrap; } .clean b { font-size: 26vw; } html[lang="en"] .clean b { font-size: 25vw; } .clean, .visit h2, .about { padding-inline-end: 32px; }
   .open-now { margin-bottom: var(--s4); }
   .hours-text { flex-direction: column; } .days { margin-top: 44px; }
   #close { min-height: calc(var(--vh) - var(--cut) - var(--dock-h)); }
@@ -500,13 +509,13 @@ html[lang="en"] #close h2 { line-height: 1; }
 /* a phone on its side */
 @media (max-width: 1000px) and (min-width: 561px) { .nav a { display: none; } }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  :root { --head-h: 52px; --x: 0; }
+  :root { --head-h: 52px; }
   .hero-in { padding-top: calc(var(--bar-h) + var(--head-h)); padding-bottom: calc(var(--s4) + var(--cut)); } .hero-sub { font-size: 16px; } .hero-cta .btn { height: 48px; }
   .step h2, #tryit h2 { font-size: 30px; } .step p, #trySay { margin-top: var(--s1); font-size: 16px; line-height: 1.6; } .gauge { margin-top: 0; } .gauge canvas { height: 48px; } .tube { bottom: 14px; } .tab { display: none; }
   .way { padding-top: 6px; padding-bottom: 6px; } .way h3 { font-size: 21px; } .cap { min-height: 1.6em; font-size: 16px; } .lab { font-size: 13px; }
-  .guide-head { inset-block-start: 56px; } .guide-head h2 { font-size: 28px; } .dn p { font-size: 15px; line-height: 1.5; } #close .btn-xl { height: 60px; }
+  .guide-head { inset-block-start: 56px; } .guide-head h2 { font-size: 28px; } .dents { top: calc(var(--gy) + var(--sw) * .4); } .grp { height: 26px; } .grp b { font-size: 15px; line-height: 26px; } .grp b::after { top: 12px; } .dn { top: 26px; padding-top: 0; } .dn h3 { font-size: 20px; } .dn p { font-size: 14px; line-height: 1.4; } .dn:last-of-type { padding-inline-end: 6px; } .dn:last-of-type p { font-size: 12.5px; line-height: 1.25; } .dn:not(:last-of-type) p { width: calc(var(--sw) * 1.5); max-width: none; } #close .btn-xl { height: 60px; }
 }
-@media (max-width: 380px) { .dock .btn { gap: 6px; font-size: 14px; } .rate span { font-size: 13px; } }
+@media (max-width: 380px) { .dock .btn { gap: 6px; font-size: 14px; } .rate span { font-size: 13px; } .hero-links { gap: var(--s2); } .jump, .now-link { font-size: 14px; } }
 
 /* finished story as stills: reduced motion and the ?t harness */
 .still .scene { height: auto; }
@@ -530,7 +539,7 @@ html[lang="en"] #close h2 { line-height: 1; }
 .still .inside { position: relative; padding: var(--sec) var(--gutter) 0; }
 .still .inside .film, .still .tube, .still .tab svg, .still #try { display: none; }
 .still .steps, html[dir="ltr"].still .inside .steps { position: static; width: auto; height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s6) var(--s4); }
-.still .guide { margin-top: var(--sec); background: none; } .still .verdict { margin-top: 40px; } .still .gpin { height: auto; } .still #gstage { position: relative; height: auto; background: none; } .still :is(.gdoor, .gbeam) { display: none; } .still .guide-head { position: static; } .still #guide .guide-head .wi { transform: none; }
+.still .guide { margin-top: var(--sec); background: none; } .still .verdict { margin-top: 40px; } .still .gpin { height: auto; } .still #gstage { position: relative; height: auto; background: none; } .still :is(.gdoor, .gbeam, .lbeam) { display: none; } .still .dwin { position: static; -webkit-mask-image: none; mask-image: none; } .still .guide-head { position: static; } .still #guide .guide-head .wi { transform: none; }
 .still .dents { position: static; transform: none; width: auto; opacity: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s6) var(--s4); padding: var(--s5) var(--gutter) 0; } .still .dents .grp { display: none; }
 .still .dn { position: static; width: auto; padding: 0; } .still .dn :is(h3, p) { opacity: 1; } .still .dn .sp { display: block; aspect-ratio: 1 / 1.05; border-radius: 18px; margin-bottom: var(--s4); background: url(assets/guide/m/0.webp) calc(var(--i) * 25%) 62% / 500% auto var(--g1); }
 .still .dn .sg { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 600; color: var(--mute); }
@@ -544,7 +553,13 @@ html[lang="en"] #close h2 { line-height: 1; }
 .still .wi, .still .step .wi { transform: none !important; transition: none; }
 .opener { position: absolute; inset: 0; }
 /* a short phone has no room for the second link: the paragraph would climb onto the light lines */
-@media (max-width: 560px) and (max-height: 700px) { .jump { display: none; } }
+.hero-sub .sm { display: none; }
+@media (max-width: 560px) and (max-height: 760px) { .hero-sub .lg { display: none; } .hero-sub .sm { display: inline; } .hero-row { gap: 10px; } .hero-shade { background: linear-gradient(rgba(6, 7, 9, .6), rgba(6, 7, 9, .2) 26%, transparent 38%, transparent calc(var(--sub, 62%) - 40px), rgba(6, 7, 9, .8) calc(var(--sub, 62%) + 2px), rgba(6, 7, 9, .92) calc(var(--sub, 62%) + 50px), var(--k) 94%); } }
+@media (max-width: 560px) and (max-height: 640px) { .hero-links { display: none; } }
+/* leaving the press scene: its label and ring go with its words */
+.hush :is(.dl-tip, .dl-ring) { opacity: 0 !important; transition: opacity .2s !important; }
+/* a phone on its side: the header leaves the closing words alone */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .end::after { background: linear-gradient(var(--k), rgba(6, 7, 9, .55) 40%, rgba(6, 7, 9, .75) 70%, var(--k)); } }
 </style>
 </head>
 <body>
@@ -600,16 +615,17 @@ html[lang="en"] #close h2 { line-height: 1; }
           </div>
           <div class="wrap">
             <div class="hero-row">
-              <p class="hero-sub" data-hi><span class="ar">شفط الصدمات: أداة رفيعة تدفع الحديد من ورا لين يرجع مكانه. لا معجون ولا رش.</span><span class="en">Paintless dent repair: a slim tool pushes the metal back from behind. No filler, no spraying.</span></p>
+              <p class="hero-sub" data-hi><span class="ar"><span class="lg">شفط الصدمات: أداة رفيعة تدفع الحديد من ورا لين يرجع مكانه. لا معجون ولا رش.</span><span class="sm">شفط الصدمات، لا معجون ولا رش.</span></span><span class="en"><span class="lg">Paintless dent repair: a slim tool pushes the metal back from behind. No filler, no spraying.</span><span class="sm">Paintless dent repair. No filler, no spray.</span></span></p>
               <div class="hero-cta" data-hi>
                 <a class="btn btn-fill mag" data-wa href="https://wa.me/966557809155" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسل صورة الصدمة</span><span class="en">Send a photo</span></a>
                 <p class="rate"><b>4.7</b><span><span class="ar">من 626 تقييم<br>على خرائط قوقل</span><span class="en">from 626 reviews<br>on Google Maps</span></span></p>
               </div>
-              <a class="jump" href="#pick" data-hi><span class="ar">حدد مكان الصدمة</span><span class="en">Mark where the dent is</span></a>
+              <div class="hero-links" data-hi><a class="jump" href="#pick"><span class="ar">حدد مكان الصدمة</span><span class="en">Mark where the dent is</span></a><a class="now-link" id="heroNow" href="#visit"><b class="vh"><span class="ar">الموقع والدوام: </span><span class="en">Hours and location: </span></b><i aria-hidden="true"></i><span></span></a></div>
             </div>
           </div>
         </div>
       </div>
+      <i class="lbeam" id="hbeam" aria-hidden="true"></i>
       <div class="flood" id="flood">
         <div class="say wrap">
           <h2><span class="ar">وش يعني شفط الصدمات؟</span><span class="en">What is paintless dent repair?</span></h2>
@@ -647,6 +663,7 @@ html[lang="en"] #close h2 { line-height: 1; }
         </div>
         <div class="steps" aria-hidden="true"><div class="tube" id="tube"><i></i><i style="--seg:1.8"></i><i style="--seg:2"></i><i style="--seg:1.2"></i></div></div>
       </div>
+      <i class="lbeam" id="ibeam" aria-hidden="true"></i>
       <div class="layers" id="layers">
         <canvas id="slabs" role="img" aria-label="مقطعان لصاج السيارة: معجون وطبقات جديدة فوق الحديد المنثني، مقابل حديد يرجع لمكانه بنفس البوية"></canvas>
         <div id="labs" aria-hidden="true"></div>
@@ -671,7 +688,7 @@ html[lang="en"] #close h2 { line-height: 1; }
         <div class="gdoor" id="gdoor" aria-hidden="true"><div class="strip" id="strip"><img alt="" draggable="false"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div><i class="glamp" id="glamp"></i></div>
         <i class="gbeam" id="gbeam" aria-hidden="true"></i>
         <div class="wrap guide-head"><h2 data-words><span class="ar">أي صدمة ينفع لها الشفط؟</span><span class="en">Which dents does it work for?</span></h2></div>
-        <div class="dents" id="dents"></div>
+        <div class="dwin"><div class="dents" id="dents"></div></div>
       </div>
     </div>
     <div class="wrap verdict">
@@ -837,8 +854,8 @@ html[lang="en"] #close h2 { line-height: 1; }
   const cover = (fx, fy) => (w, h, iw, ih) => { const s = Math.max(w / iw, h / ih); return { w: iw * s, h: ih * s, x: (w - iw * s) * fx, y: (h - ih * s) * fy }; };
   /* on phones the frame is held close to the screen width so arch, handle and shut line all stay in view */
   /* on wide screens the roof (a quarter of the way down the frame) is set just under the headline */
-  let headF = .28; const headOf = () => { const e = $('h1'), H = $('#hero .stage').clientHeight || 1; if (e && e.offsetHeight) headF = (e.offsetTop + e.offsetHeight - parseFloat(getComputedStyle(e).fontSize) * -.05) / H; };
-  const heroFit = (w, h, iw, ih) => { if (!tall.matches) { const a = .196, hb = headF * h; let y = clamp(0, h * .2, (hb - a * h) / (1 - a)), s = (h - y) / ih; if (s < w / iw) { s = w / iw; y = clamp(h - ih * s, h * .2, hb - a * ih * s); } return { w: iw * s, h: ih * s, x: (w - iw * s) * .45, y }; } const s = Math.min(Math.max(w / iw, h / ih), w / iw * 1.12); return { w: iw * s, h: ih * s, x: (w - iw * s) * .42, y: Math.max(h * .545 - ih * s * .555, headF * h + h * .02 - ih * s * .275) }; };
+  let headF = .28, subF = 1; const headOf = () => { const e = $('h1'), H = $('.opener').clientHeight || 1, st = $('.opener').getBoundingClientRect(); subF = ($('.hero-row').getBoundingClientRect().top - st.top) / H; $('.hero-shade').style.setProperty('--sub', (subF * H).toFixed(0) + 'px'); if (e && e.offsetHeight) headF = (e.offsetTop + e.offsetHeight - parseFloat(getComputedStyle(e).fontSize) * -.05) / H; };
+  const heroFit = (w, h, iw, ih) => { if (!tall.matches) { const a = .196, hb = headF * h; let y = clamp(0, h * .2, (hb - a * h) / (1 - a)), s = (h - y) / ih; if (s < w / iw) { s = w / iw; y = clamp(h - ih * s, h * .2, hb - a * ih * s); } return { w: iw * s, h: ih * s, x: (w - iw * s) * .45, y }; } const s = clamp(w / iw, w / iw * 1.12, Math.min(Math.max(w / iw, h / ih), ((subF - headF - .02) * h - 12) / (ih * .361))) /* roof under the headline, last line of light above the words */; return { w: iw * s, h: ih * s, x: (w - iw * s) * .42, y: Math.max(Math.min(h * .545 - ih * s * .555, subF * h - 12 - ih * s * .636) /* the last line of light ends above the words */, headF * h + h * .02 - ih * s * .275) }; };
   const pad = i => String(i).padStart(3, '0');
   const heroFilm = new Film($('#heroFilm'), 119, i => `${A}hero/${tall.matches ? 'm' : 'd'}/${pad(i)}.webp`, heroFit); heroFilm.skip = i => tall.matches && i > 92; /* the door is straight by then: every other frame is enough */
   /* the second film is one shot: the whole door, in through the skin, five pushes, and back out to the same door. A list of moments, 0 to 100 */
@@ -1079,37 +1096,42 @@ html[lang="en"] #close h2 { line-height: 1; }
   /* one door seen from one end to the other, with a single line of light running through five dents. On the first three the metal comes back while you
      look and the line runs straight; on the last two it stays bent. Levels are renders of the same door, 1 (first push) to 8 (back in place) */
   const Guide = {
-    N: 8, RX: .6, RY: [.22, .98], LF: .61, AR: 2.5, M: 5, bmp: [], cv: $$('#strip canvas'), at: [-1, -1, -1, -1], sw: 0, h: 0, x: 0, lx: null, hov: -1, now: -1, started: false,
+    N: 8, RX: .6, RY: [.22, .98], LF: .61, AR: 2.5, bmp: [], cv: $$('#strip canvas'), at: [-1, -1, -1], lv: [0, 0, 0], edge: [], sw: 0, h: 0, x: 0, lx: null, hov: -1, now: -1, started: false,
     size() {
       const st = $('#gstage'), W = this.W = st.clientWidth, H = st.clientHeight, vis = small.matches ? H - parseFloat(getComputedStyle($('#dents')).bottom) : H, sw = this.sw = small.matches ? Math.min(W, H * .56) : Math.max(H / 2, W / 5), h = this.h = sw * 5 / this.AR; this.y = Math.round(vis * (small.matches ? .485 : .5));
       const s = st.style; s.setProperty('--sw', sw + 'px'); s.setProperty('--gh', h + 'px'); s.setProperty('--gt', this.y - h * this.LF + 'px'); s.setProperty('--gy', this.y + 'px'); this.go = sw * 5 - W;
-      const r = Math.min(dpr(), small.matches ? 2 : 1.5); this.cv.forEach(c => { c.width = Math.round(sw * r); c.height = Math.round(h * (this.RY[1] - this.RY[0]) * r); }); this.at.fill(-1); this.lab = $$('#dents .grp b').map(b => b.offsetWidth); this.lx = null; this.now = -1;
+      if (small.matches) { const need = Math.max(...$$('#dents .dn').map(e => { const p = $('p', e); return e.offsetTop + p.offsetTop + p.offsetHeight; })) + 12, y = Math.max(vis * .36, Math.min(this.y, vis - sw * .47 - need)); if (y < this.y) { this.y = Math.round(y); s.setProperty('--gt', this.y - h * this.LF + 'px'); s.setProperty('--gy', this.y + 'px'); } }
+      const r = Math.min(dpr(), small.matches ? 2 : 1.5); this.cv.forEach(c => { c.width = Math.round(sw * r); c.height = Math.round(h * (this.RY[1] - this.RY[0]) * r); }); this.at.fill(-1); this.lab = $$('#dents .grp b').map(b => b.offsetWidth); this.lx = null; this.now = -99; this.heads = $$('#dents .dn').map(e => { const h = $('h3', e); return [h.offsetLeft, h.offsetWidth, $('h3 > .' + (isAr() ? 'ar' : 'en'), e).offsetWidth, e.offsetWidth]; }); this.edge = [];
     },
-    load() { if (this.started) return; this.started = true; const d = tall.matches ? 'm' : 'd', im = $('#strip img'); im.src = `${A}guide/${d}/0.webp`; for (let i = 1; i <= this.N + this.M; i++) fetch(`${A}guide/${d}/${i > this.N ? 'c' + (i - this.N) : i}.webp`).then(r => r.blob()).then(b => { this.blob[i] = b; if (this.close) this.decode(i); }).catch(() => {}); },
+    load() { if (this.started) return; this.started = true; const d = tall.matches ? 'm' : 'd', im = $('#strip img'); im.src = `${A}guide/${d}/0.webp`; for (let i = 1; i <= this.N; i++) fetch(`${A}guide/${d}/${i}.webp`).then(r => r.blob()).then(b => { this.blob[i] = b; if (this.close) this.decode(i); }).catch(() => {}); },
     blob: [], close: false,
     decode(i) { if (!this.blob[i] || this.bmp[i]) return; const b = new Image(); b.src = URL.createObjectURL(this.blob[i]); b.decode().then(() => { this.bmp[i] = b; this.at.fill(-1); }).catch(() => {}); },
-    near(on) { if (on === this.close) return; this.close = on; if (on) for (let i = 1; i <= this.N + this.M; i++) this.decode(i); else { this.bmp.forEach(b => b && URL.revokeObjectURL(b.src)); this.bmp = []; } },
-    dent(n, l) { /* station n at level l, a blend of two neighbours. Station 3 is the broken paint: its metal comes back, its cracks stay */
-      if (Math.abs(this.at[n] - l) < .004) return; const c = this.cv[n], x = c.getContext('2d'), i = Math.floor(l), f = l - i, o = n > 2 ? this.N : 0, put = (k, a) => { const b = this.bmp[k + o]; if (!b || a <= 0) return; x.globalAlpha = a; const w = o ? b.naturalWidth : b.naturalWidth / 3; x.drawImage(b, o ? 0 : w * n, 0, w, b.naturalHeight, 0, 0, c.width, c.height); };
-      if ((i && !this.bmp[i + o]) || (f > 0 && !this.bmp[i + 1 + o])) return; this.at[n] = l; x.clearRect(0, 0, c.width, c.height); if (i) put(i, 1); put(i + 1, f); x.globalAlpha = 1;
+    near(on) { if (on === this.close) return; this.close = on; if (on) for (let i = 1; i <= this.N; i++) this.decode(i); else { this.bmp.forEach(b => b && URL.revokeObjectURL(b.src)); this.bmp = []; } },
+    dent(n, l) { /* station n at level l, a blend of two neighbours */
+      if (Math.abs(this.at[n] - l) < .004) return; const c = this.cv[n], x = c.getContext('2d'), i = Math.floor(l), f = l - i, put = (k, a) => { const b = this.bmp[k]; if (!b || a <= 0) return; x.globalAlpha = a; const w = b.naturalWidth / 3; x.drawImage(b, w * n, 0, w, b.naturalHeight, 0, 0, c.width, c.height); };
+      if ((i && !this.bmp[i]) || (f > 0 && !this.bmp[i + 1])) return; this.at[n] = l; x.clearRect(0, 0, c.width, c.height); if (i) put(i, 1); put(i + 1, f); x.globalAlpha = 1;
     },
     /* d: screens of scroll since the door took the stage */
-    IN: .62, SEG: .66, LEAD: .45, /* it, too, waits in place before it is needed, so nothing slides in on the way back */
+    get IN() { return small.matches ? .5 : .58; }, get SEG() { return small.matches ? .53 : .62; }, get D3() { return small.matches ? .86 : .74; }, LEAD: .45, /* D3: the sharp fold is never pushed back, so its stop is shorter. The scene, too, too, waits in place before it is needed, so nothing slides in on the way back */
     apply(d, k, calm) {
-      const o = seg(d, 0, this.IN), q = clamp(0, 4.999, (d - this.IN) / this.SEG), i = Math.floor(q), f = q - i, ph = small.matches, sl = ph ? .74 : .5, cr = ph ? .016 : .06, /* each dent rests in the light, drifting a little, then a short slide to the next. On phones the rest is most of the way */
+      const o = seg(d, 0, this.IN), q = Math.max(0, (d - this.IN) / this.SEG), D3 = this.D3, i = q < 3 ? Math.floor(q) : q < 3 + D3 ? 3 : 4, f = i < 3 ? q - i : i < 4 ? (q - 3) / D3 : seg(q, 3 + D3, 3.55 + D3), ph = small.matches, sl0 = ph ? .7 : .52, sl = i === 3 ? 1 - (1 - sl0) / D3 : sl0, cr = ph ? .016 : .06, /* each dent rests in the light, drifting a little, then a short slide to the next. On phones the rest is most of the way */
+        HOLD = ph ? .4 : .28, /* its name is lit only while it is still a dent; the name goes quiet first, then the metal comes back */
         raw = i > 3 ? 4 - cr * (1 - seg(f, 0, .6)) : f < sl ? i + cr * (i ? 2 * f / sl - 1 : f / sl) : i + cr + io(seg(f, sl, 1)) * (1 - 2 * cr);
       /* the page is at rest and no finger is down: the nearest dent comes to the middle. The page itself is not moved */
-      this.off = lerp(this.off || 0, calm ? Math.round(raw) - raw : 0, k); const pos = raw + this.off, rtl = isAr(), S1 = $('#gstage').style;
-      for (let n = 0; n < 3; n++) { const p = n < i ? 1 : n > i ? 0 : seg(f, .28, ph ? .68 : .62) /* a dent keeps its shape while its name is read, and is straight before the camera leaves */, m = p * this.N, j = Math.min(this.N - 1, Math.floor(m)); this.dent(n, p >= 1 ? this.N : j + ss(.1, .75, m - j)); }
-      this.dent(3, io(seg(d, this.IN + 4 * this.SEG + .04, this.IN + 4 * this.SEG + .4)) * this.M);
+      this.off = lerp(this.off || 0, calm ? (i < 3 && f > sl + (1 - sl) * .3 ? i + 1 : Math.round(raw)) - raw : 0, k); const pos = raw + this.off, rtl = isAr(), S1 = $('#gstage').style;
+      const act = this.hov >= 0 ? this.hov : i < 3 && f >= HOLD && f < (sl + 1) / 2 && this.off > -.2 ? -1 : Math.round(pos);
+      for (let n = 0; n < 3; n++) { const to = n === act ? 0 : n < i ? 1 : n > i ? 0 : seg(f, HOLD + .05, sl), c = this.lv[n], p = this.lv[n] = Math.abs(to - c) < .004 ? to : c + clamp(-.09, .09, (to - c) * Math.min(1, k * 2.2)), m = p * this.N, j = Math.min(this.N - 1, Math.floor(m)); this.dent(n, p >= 1 ? this.N : j + ss(.1, .75, m - j)); }
       const X = this.go * pos / 4; this.x = X; S1.setProperty('--x', (rtl ? X : -X).toFixed(1) + 'px');
-      const act = this.hov >= 0 ? this.hov : Math.round(pos), tx = ((this.hov >= 0 ? act : pos) + .5 + .05 * Math.sin(Math.PI * 2 * f)) * this.sw - X; this.lx = this.lx === null ? tx : lerp(this.lx, tx, k); S1.setProperty('--lx', ((rtl ? this.W - this.lx : this.lx) - this.W / 2).toFixed(1) + 'px');
-      if (act !== this.now) { this.now = act; $$('#dents .dn').forEach((e, n) => e.classList.toggle('on', n === act)); $$('#dents .grp').forEach((e, n) => e.classList.toggle('on', (act > 2) === !!n)); }
+      const tx = ((this.hov >= 0 ? act : pos) + .5 + .05 * Math.sin(Math.PI * 2 * f)) * this.sw - X; this.lx = this.lx === null ? tx : lerp(this.lx, tx, k); S1.setProperty('--lx', ((rtl ? this.W - this.lx : this.lx) - this.W / 2).toFixed(1) + 'px');
+      if (act * 10 + i !== this.now) { this.now = act * 10 + i; $$('#dents .dn').forEach((e, n) => e.classList.toggle('on', n === act)); $$('#dents .dn').forEach((e, n) => e.classList.toggle('back', act < 0 && n === i)); }
+      const hard = Math.round(pos) > 2; if (hard !== this.hard) { this.hard = hard; $$('#dents .grp').forEach((e, n) => e.classList.toggle('on', hard === !!n)); }
+      /* a name is only there while all of it is on the screen: nothing is cut in the middle of a word */
+      if (!ph) $$('#dents .dn').forEach((e, n) => { const [l, w, t, W] = this.heads[n], a = n * this.sw - X + (rtl ? W - l - w : l), v = +(ss(-6, 54, a) * ss(-6, 54, this.W - a - t)).toFixed(3); if (this.edge[n] !== v) { this.edge[n] = v; e.style.opacity = v; } }); else if (this.edge.length !== 1) { this.edge = [1]; $$('#dents .dn').forEach(e => e.style.opacity = ''); }
       /* the group name keeps to the edge of the screen for as long as its dents are passing */
       $$('#dents .grp b').forEach((b, n) => { const a = n ? 3 : 0, w = n ? 2 : 3, g = small.matches ? 20 : Math.min(72, this.W * .046), mv = clamp(0, w * this.sw - this.lab[n] - g * 2, X - a * this.sw); b.style.transform = `translateX(${(rtl ? -mv : mv).toFixed(1)}px)`; });
       /* taking over from the film: its straight tube leaves the door, levels out and becomes the line in this one */
-      const st = $('#gstage'), op = o < 1; st.classList.toggle('opening', op); st.classList.toggle('in', o > .16); st.classList.toggle('gcap', o > .72); S1.setProperty('--dark', op ? ss(0, .42, o).toFixed(3) : 1); $('.guide-head').style.opacity = op ? ss(.2, .38, o).toFixed(3) : ''; /* the headline is only there while the door is dark, both ways */
-      const bm = $('#gbeam'); if (op) { const t = io(seg(o, .10, .66)), y = lerp(st0.y * vh, this.y, t); bm.style.visibility = 'visible'; bm.style.opacity = (ss(0, .09, o) * (1 - ss(.80, 1, o))).toFixed(3); bm.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(Math.atan(st0.a) * (1 - t)).toFixed(4)}rad) scale(${lerp(.35, 1, outC(seg(o, 0, .3))).toFixed(3)}, 1)`; S1.setProperty('--m', (ss(.5, 1, o) ** 1.6 * 130).toFixed(2) + '%'); $('#gdoor').style.opacity = ss(.48, .74, o).toFixed(3); } else { bm.style.visibility = 'hidden'; $('#gdoor').style.opacity = ''; }
+      const st = $('#gstage'), op = o < 1; st.classList.toggle('opening', op); st.classList.toggle('in', o > .14); st.classList.toggle('gcap', o > (ph ? .08 : .5)); S1.setProperty('--dark', op ? ss(0, .42, o).toFixed(3) : 1); $('.guide-head').style.opacity = op ? ss(.16, .32, o).toFixed(3) : ''; /* the headline is only there while the door is dark, both ways */
+      const bm = $('#gbeam'); if (op) { const t = io(seg(o, .10, .66)), y = lerp(st0.y * vh, this.y, t); bm.style.visibility = 'visible'; bm.style.opacity = (ss(0, .09, o) * (1 - ss(.80, 1, o))).toFixed(3); bm.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(Math.atan(st0.a) * (1 - t)).toFixed(4)}rad) scale(${lerp(.26, 1, io(seg(o, .02, .42))).toFixed(3)}, 1)`; S1.setProperty('--m', (ss(.5, 1, o) ** 1.6 * 130).toFixed(2) + '%'); $('#gdoor').style.opacity = ss(.48, .74, o).toFixed(3); } else { bm.style.visibility = 'hidden'; $('#gdoor').style.opacity = ''; }
     }
   };
   if (fine) $('#dents').addEventListener('pointermove', e => { const n = e.target.closest('.dn'); Guide.hov = n ? +n.dataset.i : -1; }, { passive: true }), $('#gstage').addEventListener('pointerleave', () => { Guide.hov = -1; });
@@ -1181,7 +1203,7 @@ html[lang="en"] #close h2 { line-height: 1; }
     $$('.p', carNow).forEach(o => { if (window.gsap) gsap.killTweensOf(o); o.style.cssText = ''; });
     /* a door outline includes its window; the dent belongs on the metal below it */
     if (/^door/.test(p.dataset.k) && pick.view < 2) { const b = p.getBBox(), min = b.y + b.height * .4; if (q.y < min) { const s = p.ownerSVGElement.createSVGPoint(); s.x = q.x; s.y = min + 12; for (let n = 0; n < 14 && !p.isPointInFill(s); n++) s.x += (b.x + b.width / 2 - s.x) * .2; q = { x: s.x, y: s.y }; } }
-    pick.part = p.dataset.k; pick.pv = pick.view; pick.x = q.x; pick.y = q.y; $$('.p', carNow).forEach(o => { o.classList.toggle('on', o === p); o.setAttribute('aria-pressed', o === p); });
+    pick.far = false; pick.part = p.dataset.k; pick.pv = pick.view; pick.x = q.x; pick.y = q.y; $$('.p', carNow).forEach(o => { o.classList.toggle('on', o === p); o.setAttribute('aria-pressed', o === p); });
     const svg = p.ownerSVGElement; svg.classList.add('hush'); clearTimeout(svg._h); svg._h = setTimeout(() => svg.classList.remove('hush'), 1300); $$('.glint', svg).forEach(g => g.remove());
     if (window.gsap && !still) { const g = p.cloneNode(); g.setAttribute('class', 'glint'); g.removeAttribute('tabindex'); g.removeAttribute('role'); g.setAttribute('fill', `url(#gl${pick.view})`); svg.append(g); const lg = $(`#gl${pick.view}`, svg); gsap.fromTo(lg, { attr: { gradientTransform: 'translate(-1 0)' } }, { attr: { gradientTransform: 'translate(1 0)' }, duration: .9, ease: 'power2.inOut', onComplete: () => g.remove() }); }
     pin(true); sync(); say();
@@ -1192,7 +1214,7 @@ html[lang="en"] #close h2 { line-height: 1; }
     const s = cv._s.data, o = x.createImageData(n, n), d = o.data, c = n / 2; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = (i - c + .5) / c, v = (j - c + .5) / c, r2 = u * u + v * v, q = (j * n + i) * 4; if (r2 > 1) continue; const g = Math.exp(-r2 * 5.2) * k, a = clamp(0, n - 1.01, c - .5 + u * c * (1 - 1.05 * g)), b = clamp(0, n - 1.01, c - .5 + (v + .02 * g) * c * (1 - 1.5 * g)), ia = a | 0, ib = b | 0, fa = a - ia, fb = b - ib, p = (ib * n + ia) * 4, sh = 1 - .5 * g * (.55 - v * 1.6); for (let e = 0; e < 3; e++) d[q + e] = ((s[p + e] * (1 - fa) + s[p + 4 + e] * fa) * (1 - fb) + (s[p + n * 4 + e] * (1 - fa) + s[p + n * 4 + 4 + e] * fa) * fb) * sh; d[q + 3] = s[q + 3] * (1 - ss(.72, 1, Math.sqrt(r2))); } x.putImageData(o, 0, 0);
   };
   function zoom() { /* the chosen panel comes closer, as far as its frame allows */
-    if (!carNow) return; const on = pick.part && pick.pv === pick.view, f = $('.fit', carNow), w = f.offsetWidth, room = small.matches ? 1e9 : $('.pick .pick-head').offsetWidth, z = on ? clamp(1, Math.max(1, Math.min(1.55, room / (w * .965))), carbox.clientHeight * (small.matches ? 1.02 : 1.06) / f.offsetHeight) : 1, lim = small.matches ? 1e9 : Math.max(0, (room - w * .965 * z) / 2) /* the whole car stays between the margins */, x = on ? clamp(-lim, lim, -(pick.x * carNow._s - w / 2) * z * .82) : 0; carNow._z = z; carNow._x = x; $('.zoom', carNow).style.transform = z > 1.01 ? `translateX(${x.toFixed(1)}px) scale(${z.toFixed(3)})` : '';
+    if (!carNow) return; const on = pick.part && pick.pv === pick.view && !pick.far, f = $('.fit', carNow), w = f.offsetWidth, room = small.matches ? 1e9 : $('.pick .pick-head').offsetWidth, z = on ? clamp(1, Math.max(1, Math.min(1.55, room / (w * .965))), carbox.clientHeight * (small.matches ? 1.02 : 1.06) / f.offsetHeight) : 1, lim = small.matches ? 1e9 : Math.max(0, (room - w * .965 * z) / 2) /* the whole car stays between the margins */, x = on ? clamp(-lim, lim, -(pick.x * carNow._s - w / 2) * z * .82) : 0; carNow._z = z; carNow._x = x; $('.zoom', carNow).style.transform = z > 1.01 ? `translateX(${x.toFixed(1)}px) scale(${z.toFixed(3)})` : '';
   }
   function pin(fresh) {
     if (!pick.part || !carNow || pick.pv !== pick.view) return; zoom(); const f = $('.fit', carNow), s = carNow._s, z = carNow._z; if (pinEl && fresh) { pinEl.remove(); pinEl = null; } const mm = 1600 / VIEWS[pick.view][4], size = SIZES.find(q => q.k === pick.size), dia = Math.max(12, (size ? size.mm : 60) * mm * s * 1.25), im = $('img', carNow), up = pick.y * s * z - (dia / 2 * z + 34) - 40 > -(carbox.clientHeight - f.offsetHeight * z) / 2 - 14;
@@ -1208,13 +1230,13 @@ html[lang="en"] #close h2 { line-height: 1; }
     } else { art(1); ri.style.width = ri.style.height = r * 2 + 'px'; ri.style.transform = 'translate(-50%,-50%)'; tag.style.transform = `translateX(-50%) scale(${1 / z})`; tag.style.transformOrigin = up ? '50% 100%' : '50% 0'; }
   }
   /* choosing a size changes the dent on the car, so the car has to be on screen: the page moves back just far enough, the sizes stay under the hand */
-  $('#views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i !== pick.view) view(i, i > pick.view === isAr() ? -1 : 1); });
+  $('#views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i === pick.view) { if (pick.part) { pick.far = !pick.far; pin(false); } } else view(i, i > pick.view === isAr() ? -1 : 1); });
 
   /* everyday objects at one true scale, lying on the paint; the light bends to the size you choose */
   const ruler = {
     el: $('#ruler'), amt: SIZES.map(() => 0), hov: -1,
     init() { SIZES.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'size'; b.dataset.k = s.k; b.setAttribute('aria-pressed', 'false'); b.innerHTML = `<span aria-hidden="true">${bi(s.ar, s.en)}</span><span class="vh">${bi(s.al || s.ar, s.el || s.en)}</span>`; this.el.append(b); b.addEventListener('click', () => { pick.size = s.k; $$('.size').forEach(o => o.setAttribute('aria-pressed', o === b)); this.go(); pin(false); sync(); }); if (fine) { b.addEventListener('pointerenter', () => { this.hov = i; this.go(); }); b.addEventListener('pointerleave', () => { this.hov = -1; this.go(); }); } }); this.size(); },
-    go() { this.amt.forEach((_, i) => { const to = pick.size === SIZES[i].k ? 1 : (this.hov === i ? .45 : 0); if (window.gsap && !still) gsap.to(this.amt, { [i]: to, duration: to ? .95 : .4, ease: to ? 'elastic.out(1,.55)' : 'power2.out', overwrite: 'auto', onUpdate: () => this.draw() }); else this.amt[i] = to; }); this.draw(); },
+    go() { const to = {}, down = {}; this.amt.forEach((_, i) => { const v = pick.size === SIZES[i].k ? 1 : (this.hov === i ? .45 : 0); (v ? to : down)[i] = v; }); if (window.gsap && !still) { if (this.tease) { this.tease.kill(); this.tease = null; } (this.tw || []).forEach(w => w.kill()); const up = () => this.draw(); this.tw = [gsap.to(this.amt, { ...down, duration: .4, ease: 'power2.out', overwrite: false, onUpdate: up })]; if (Object.keys(to).length) this.tw.push(gsap.to(this.amt, { ...to, duration: .95, ease: 'elastic.out(1,.55)', overwrite: false, onUpdate: up })); } else Object.assign(this.amt, down, to); this.draw(); },
     size() {
       const c = $('canvas', this.el), r = dpr(), w = this.w = this.el.clientWidth, h = this.h = this.el.clientHeight; c.width = w * r; c.height = h * r; this.x = c.getContext('2d'); this.r = r;
       const ws = SIZES.map(s => s.w || s.mm), sum = ws.reduce((a, b) => a + b), m = 16, gap = Math.max(10, w * .03), need = k => ws.reduce((a, v) => a + Math.max(58, v * k), 0) + gap * (ws.length - 1) + m * 2; let k = Math.min((w - m * 2) / sum, (h - 86) / 222); while (need(k) > w && k > .2) k -= .01; this.k = k;
@@ -1225,7 +1247,7 @@ html[lang="en"] #close h2 { line-height: 1; }
       const { x, w, h, k, r, at, amt } = this; if (!at) return; x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); const base = h - 52, cy = i => base - (SIZES[i].k === 'palm' ? 90 : SIZES[i].k === 'card' ? 27 : SIZES[i].k === 'coin' ? 12.5 : 110) * k;
       /* tubes of light in the paint */
       const L = [.2, .44, .68].map(f => f * h); const Y = (px, y0) => { let y = y0; amt.forEach((a, i) => { if (a < .002) return; const s = SIZES[i].mm * k * .5, dx = px - at[i], dy = y0 - cy(i), g = Math.exp(-(dx * dx) / (2 * s * s)) * Math.exp(-(dy * dy) / (2 * (s * 1.7) ** 2)); y += (dy >= 0 ? 1 : -1) * a * s * .95 * g; }); return y; };
-      L.forEach((y0, n) => { const pts = []; for (let px = -4; px <= w + 4; px += 3) pts.push([px, Y(px, y0)]); const line = () => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); }; x.lineJoin = 'round'; line(); x.strokeStyle = 'rgba(210,226,244,.05)'; x.lineWidth = 22; x.stroke(); line(); x.strokeStyle = 'rgba(210,226,244,.09)'; x.lineWidth = 11; x.stroke(); line(); x.strokeStyle = `rgba(255,255,255,${[.3, .5, .3][n]})`; x.lineWidth = 3.5; x.stroke(); });
+      L.forEach((y0, n) => { const pts = []; for (let px = -4; px <= w + 4; px += 3) pts.push([px, Y(px, y0)]); const line = () => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); }; x.lineJoin = 'round'; line(); for (let q = 26; q > 4; q -= 2) { x.strokeStyle = `rgba(210,226,244,${(.008 + .02 * (1 - q / 26)).toFixed(4)})`; x.lineWidth = q; x.stroke(); } line(); x.strokeStyle = `rgba(255,255,255,${[.3, .5, .3][n]})`; x.lineWidth = 3.5; x.stroke(); });
       SIZES.forEach((s, i) => { const on = pick.size === s.k, a = clamp(0, 1.2, amt[i]), X = at[i], Yc = cy(i);
         if (a > .01) { const R = s.mm * k * .62, g = x.createRadialGradient(X, Yc - R * .2, 0, X, Yc, R); g.addColorStop(0, `rgba(0,0,0,${.72 * a})`); g.addColorStop(.6, `rgba(0,0,0,${.36 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(X, Yc, R, 0, 7); x.fill(); }
         x.save(); x.translate(X, base); x.scale(k, k); x.lineWidth = (on ? 2 : 1.5) / k; x.lineJoin = x.lineCap = 'round'; x.strokeStyle = on ? '#fff' : 'rgba(245,247,249,.62)'; x.fillStyle = on ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.03)'; this[s.k](x); x.restore();
@@ -1283,6 +1305,9 @@ html[lang="en"] #close h2 { line-height: 1; }
       Object.keys(this.len).forEach(k => this.P(k).forEach((p, i) => { const cut = i < GLOW.length ? GLOW[i][0] * 1.6 : 0, from = k === 'b' ? cut : 0, to = k === 'a' ? clamp(0, a, l) - cut : k === 'b' ? clamp(0, b, m - cut) : clamp(0, c, m - cut - b); p.style.strokeDasharray = `0 ${from.toFixed(1)} ${Math.max(0, to - from).toFixed(1)} 99999`; p.style.visibility = to - from < 1 ? 'hidden' : ''; }));
       const join = clamp(0, 1, l / 90); if (join !== comb.join) { comb.join = join; comb.draw(); }
     },
+    /* the last piece fades along its length, and the first time a browser draws such a line it stops to prepare. That happens here, all but invisible, while the visitor is still at the top (or, if they jumped, two screens early) */
+    warm(y) { if (!this.len) return; this.warmed = true; const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'), up = y + vh * .5 - this.yc; g.setAttribute('transform', `translate(0 ${up.toFixed(0)})`); g.style.opacity = .012; const all = []; this.P('c').forEach(p => { const q = p.cloneNode(); q.removeAttribute('data-k'); q.style.visibility = ''; g.append(q); all.push(q); }); this.svg.append(g);
+      let n = 0; const f = () => { n++; all.forEach((q, i) => q.style.strokeDasharray = `0 0 ${(this.len.c * Math.min(1, n / 14)).toFixed(1)} 99999`); n < 20 ? requestAnimationFrame(f) : g.remove(); }; f(); },
     /* the tip keeps to the lower part of the screen, races along the level parts and lands as the page ends */
     step(y, k) {
       if (!this.len) return; const t = y + vh * .74, { a, b, c } = this.len, A = this.yt, B = this.yd + 140, Z = Math.max(B + 1, end.doc - innerHeight + vh * .74 - 40), side = b - (this.yc - this.yd) + 140;
@@ -1301,9 +1326,9 @@ html[lang="en"] #close h2 { line-height: 1; }
     /* open or closed, and what comes next */
     const now = H + M / 60, slots = d => d === 5 ? [] : [[8, d === 0 ? 12.5 : 12], [14, 21]], cur = slots(day).findIndex(([a, b]) => now >= a && now < b);
     $$('.trk i').forEach(i => i.classList.remove('live')); if (cur >= 0) $$(`.dy[data-d="${day}"] .trk i`)[cur].classList.add('live');
-    const say = { 8: ['8&nbsp;الصبح', '8&nbsp;AM'], 12: ['12&nbsp;الظهر', '12&nbsp;noon'], 12.5: ['12:30&nbsp;الظهر', '12:30&nbsp;PM'], 14: ['2&nbsp;الظهر', '2&nbsp;PM'], 21: ['9&nbsp;الليل', '9&nbsp;PM'] }, el = $('#openNow'); el.classList.toggle('on', cur >= 0);
-    if (cur >= 0) { const u = say[slots(day)[cur][1]]; $('span', el).innerHTML = bi(`ضمن وقت الدوام الحين، إلى ${u[0]}.`, `Within opening hours now, until ${u[1]}.`); return; }
-    for (let k = 0; k < 8; k++) { const d = (day + k) % 7, s = slots(d).find(([a]) => k || a > now); if (!s) continue; const u = say[s[0]], nm = DAYS.find(q => q[0] === d); $('span', el).innerHTML = bi(`خارج وقت الدوام الحين. يبدأ ${k === 0 ? '' : k === 1 ? 'بكرة ' : 'يوم ' + nm[1] + ' '}${u[0]}.`, `Outside opening hours now. Opens ${k === 0 ? '' : k === 1 ? 'tomorrow ' : 'on ' + nm[2] + ' '}at ${u[1]}.`); break; }
+    const brief = (a, e) => { const q = $('#heroNow'); q.classList.toggle('on', cur >= 0); $(':scope > span', q).innerHTML = bi(a, e); }, say = { 8: ['8&nbsp;الصبح', '8&nbsp;AM'], 12: ['12&nbsp;الظهر', '12&nbsp;noon'], 12.5: ['12:30&nbsp;الظهر', '12:30&nbsp;PM'], 14: ['2&nbsp;الظهر', '2&nbsp;PM'], 21: ['9&nbsp;الليل', '9&nbsp;PM'] }, el = $('#openNow'); el.classList.toggle('on', cur >= 0);
+    if (cur >= 0) { const u = say[slots(day)[cur][1]]; $('span', el).innerHTML = bi(`ضمن وقت الدوام الحين، إلى ${u[0]}.`, `Within opening hours now, until ${u[1]}.`); brief(`ضمن الدوام إلى&nbsp;${u[0]}`, `Hours: until&nbsp;${u[1]}`); return; }
+    for (let k = 0; k < 8; k++) { const d = (day + k) % 7, s = slots(d).find(([a]) => k || a > now); if (!s) continue; const u = say[s[0]], nm = DAYS.find(q => q[0] === d); $('span', el).innerHTML = bi(`خارج وقت الدوام الحين. يبدأ ${k === 0 ? '' : k === 1 ? 'بكرة ' : 'يوم ' + nm[1] + ' '}${u[0]}.`, `Outside opening hours now. Opens ${k === 0 ? '' : k === 1 ? 'tomorrow ' : 'on ' + nm[2] + ' '}at ${u[1]}.`); brief(`الدوام ${k === 0 ? '' : k === 1 ? 'بكرة ' : nm[1] + ' '}${u[0]}`, `Opens ${k === 0 ? '' : k === 1 ? 'tomorrow ' : nm[2].slice(0, 3) + ' '}${u[1]}`); break; }
   };
   tick(); if (!still) setInterval(tick, 20000);
 
@@ -1339,46 +1364,52 @@ html[lang="en"] #close h2 { line-height: 1; }
   let vh = innerHeight, HZ = 1, tops = []; const LEAD = .6; /* the second stage waits in place, unseen, this many screens before it is needed */
   const abs = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
   function layout() {
-    vh = $('#hero .stage').clientHeight; HZ = parseFloat(getComputedStyle(root).getPropertyValue('--hz')) || 1; beats(parseFloat(getComputedStyle(root).getPropertyValue('--x')) || 0); Object.values(S).forEach(s => { s.top = abs(s.el); s.len = Math.max(1, s.el.offsetHeight - vh); });
+    vh = $('#hero .stage').clientHeight; HZ = parseFloat(getComputedStyle(root).getPropertyValue('--hz')) || 1; beats(); Object.values(S).forEach(s => { s.top = abs(s.el); s.len = Math.max(1, s.el.offsetHeight - vh); });
     tops = [['#guide', 0], ['#pick', 1], ['#words', 0]].map(([q, l]) => [abs($(q)), l]); posterFit(); Guide.size(); lines.forEach(l => l.measure()); Slabs.size(); tubes(); wordAt(); if (carNow) { fitCar(carNow, pick.view); pin(false); } thumb(); ruler.size(); comb.size(); gauge.size(); end.top = abs($('#close')); end.doc = document.body.scrollHeight; Thread.size();
   }
   const sayEl = $('.say'), nav = $('#nav'), flood = $('#flood'), layers = $('#layers'), steps = $$('.step'), tube = $$('#tube i'), end = { top: 1e9 }, logo = $('#logoLine');
   /* the door between two rooms is a tube of light: it starts on a real tube in the picture, at the same slope, then levels out and opens */
-  const slit = (k, y, a = 0) => { const w = outC(seg(k, 0, .34)) / 2, h = io(seg(k, .3, 1)), hh = lerp(.0045, 1, h), t = lerp(y - .0022, 0, h), s = a * innerWidth / vh * (1 - io(seg(k, .2, .72))) * w, P = (x, v) => `${(x * 100).toFixed(2)}% ${(v * 100).toFixed(3)}%`; return `polygon(${P(.5 - w, t - s)},${P(.5 + w, t + s)},${P(.5 + w, t + hh + s)},${P(.5 - w, t + hh - s)})`; };
-  const over = (k, y) => lerp(y - .0022, 0, io(seg(k, .3, 1))) * vh < 32;
+  const lensAt = (k, T) => { const o = io(seg(k, .24, 1)); return { o, W: lerp(lerp(T.w * .3, T.w, outC(seg(k, 0, .34))), 1.95, io(seg(k, .24, .9))), c: lerp(T.c, .5, o), y: T.y, U: lerp(.0024, T.y * 1.06, o), D: lerp(.0024, (1 - T.y) * 1.06, o), a: T.a * innerWidth / vh * (1 - io(seg(k, .24, .72))), e: lerp(1.25, .5, seg(o, 0, .3)) }; };
+  /* a sliver of light with pointed ends, as long as the bodywork it lies on. It passes the wheels only once it is opening */
+  const slit = (k, T) => { const L = lensAt(k, T), up = [], dn = [], n = 40; for (let i = 0; i <= n; i++) { const s = -Math.cos(Math.PI * i / n), p = Math.max(0, 1 - s * s) ** L.e, x = L.c + s * L.W, m = L.y + L.a * (x - T.c), X = (x * 100).toFixed(2) + '% '; up.push(X + ((m - L.U * p) * 100).toFixed(3) + '%'); dn.unshift(X + ((m + L.D * p) * 100).toFixed(3) + '%'); } return `polygon(${up.join()},${dn.join()})`; };
+  /* the glow around it, laid on the paint like one more reflection */
+  const glow = (e, k, T) => { const on = k > 0 && k < 1; e.style.visibility = on ? 'visible' : 'hidden'; if (!on) return; const L = lensAt(k, T), w = innerWidth; e.style.opacity = (ss(0, .16, k) * (1 - ss(.5, .72, k))).toFixed(3); e.style.transform = `translate(${(L.c * w).toFixed(1)}px,${(L.y * vh).toFixed(1)}px) rotate(${Math.atan(L.a * vh / w).toFixed(4)}rad) scale(${(Math.min(L.W, 1.2) * w * 2.3 / 1000).toFixed(4)},${(1 + L.o * vh / 46).toFixed(3)})`; };
+  const veil = k => ss(.1, .24, k); /* first only the glow, then the white */
+  const over = (k, T) => { const L = lensAt(k, T); return k > .3 && (L.y - L.U * (1 - (.42 / L.W) ** 2) ** L.e) * vh < 32; };
   /* where a tube runs in a frame: share of its height at the middle of the picture, and its slope. As a share of the stage */
   const tubeY = (r, iw, ih, f, a, w, top = 0) => clamp(.1, .9, (top + r.y + r.h * (f + a * ((w / 2 - r.x) / r.w - .5) * iw / ih)) / vh);
-  const heroT = { y: .6, a: 0 }, inT = { y: .5, a: 0 };
-  let stepI = -2; const sayKids = [...sayEl.children], two = $('.two'), opener = $('.opener'), inside = $('#inside'), guide = $('#gpin'), tab = $('#tab');
+  const heroT = { y: .6, a: 0, c: .5, w: .25 }, inT = { y: .5, a: 0, c: .3, w: .26 };
+  let stepI = -2; const sayKids = [...sayEl.children], hbeam = $('#hbeam'), ibeam = $('#ibeam'), two = $('.two'), opener = $('.opener'), inside = $('#inside'), guide = $('#gpin'), tab = $('#tab');
   /* the second scene, in screens of scroll. [from, to, film from, film to] */
-  const LAY = [.34, 2.93], CUT = [2.96, 3.32]; let FR = [], TRY = [], TAB = [];
-  const beats = x => { FR = [[3.2, 3.95, 0, 14], [3.95, 5.05 + x, 14, 44], [5.05 + x, 6.55 + x, 44, 76], [6.55 + x, 7.5 + x, 76, 100]]; TRY = [7.56 + x, 8.52 + x]; TAB = [4.68, 5.02 + x]; };
+  let LAY = [.34, 2.93], CUT = [2.96, 3.32], FR = [], TRY = [], TAB = [];
+  /* phones get the same story on a shorter road. --u and --t0 in the style sheet follow from these */
+  const beats = () => { if (small.matches) { LAY = [.34, 2.74]; CUT = [2.77, 3.1]; FR = [[2.98, 3.68, 0, 14], [3.68, 4.8, 14, 44], [4.8, 5.86, 44, 76], [5.86, 6.54, 76, 100]]; TRY = [6.6, 7.6]; TAB = [4.18, 4.76]; } else { LAY = [.34, 2.93]; CUT = [2.96, 3.32]; FR = [[3.2, 3.9, 0, 14], [3.9, 5.12, 14, 44], [5.12, 6.5, 44, 76], [6.5, 7.4, 76, 100]]; TRY = [7.46, 8.46]; TAB = [4.5, 5.08]; } };
   /* the hero, in screens: the film, the bright room, the words, and the bent word that becomes the dent in the drawing */
-  const H = { film: .95, open: [1, 1.5], level: [1.56, 1.8], leave: [1.82, 1.93], fly: [1.86, 2.2], go: 1.935, head: [2.04, 2.15], slab: [2.05, 2.18], names: [2.13, 2.22] }, word = { p: sayKids[1], x: 0, y: 0, w: 1 };
+  const H = { film: .95, open: [1, 1.5], level: [1.56, 1.8], leave: [1.81, 1.89], fly: [1.83, 2.02], go: 1.845, slab: [1.86, 1.98], head: [1.87, 1.96], names: [1.97, 2.06] }, HX = () => small.matches ? 1.1 : 1 /* phones run it a little faster */, word = { p: sayKids[1], x: 0, y: 0, w: 1 };
   const wordAt = () => { const p = word.p, t = p.style.transform; p.style.transform = 'none'; const s = $(isAr() ? '.ar .soft' : '.en .soft', p), b = s.getBoundingClientRect(), f = flood.getBoundingClientRect(), q = p.getBoundingClientRect(); p.style.transform = t; word.x = b.left + b.width / 2 - f.left; word.y = b.top + b.height / 2 - f.top; word.w = b.width || 1; word.l = b.left - q.left - b.width * .06; word.r = b.right - q.left + b.width * .06; p.style.transformOrigin = `${(b.left + b.width / 2 - q.left).toFixed(1)}px ${(b.top + b.height / 2 - q.top).toFixed(1)}px`; };
   function applyHero(p) {
-    const u = p * S.hero.len / vh, a = S.hero.a; /* a: the same count, but it never rushes the word */ st.scroll = seg(u, 0, H.film) * 59; const f = Math.max(st.film, st.scroll); heroFilm.seek(f * 2); bend('hero', 1 - ss(2, 43, f));
+    const u = p * S.hero.len / vh * HX(), a = S.hero.a; /* a: the same count, but it never rushes the word */ st.scroll = seg(u, 0, H.film) * 59; const f = Math.max(st.film, st.scroll); heroFilm.seek(f * 2 + (S.hero.br || 0)); bend('hero', 1 - ss(2, 43, f));
     const k = seg(u, ...H.open), out = ss(...H.leave, a), fp = seg(a, ...H.fly), fl = io(fp), up = a > H.go;
-    [[two, H.head], [Slabs.c, H.slab], [labBox, H.names]].forEach(([el, r]) => { const v = ss(...r, a); if (el._v !== v) { el._v = v; el.style.opacity = v.toFixed(3); if (el === two) el.style.translate = `0 ${((1 - v) * 28).toFixed(1)}px`; } }); S.hero.el.classList.toggle('fly', up && fp < 1 && S.hero.up); flood.classList.toggle('hot', k > 0); flood.style.clipPath = k >= 1 ? 'none' : slit(k, heroT.y, heroT.a); opener.style.visibility = k >= 1 ? 'hidden' : '';
+    [[two, H.head], [Slabs.c, H.slab], [labBox, H.names]].forEach(([el, r]) => { const v = ss(...r, a); if (el._v !== v) { el._v = v; el.style.opacity = v.toFixed(3); if (el === two) el.style.translate = `0 ${((1 - v) * 28).toFixed(1)}px`; } }); S.hero.el.classList.toggle('fly', up && fp < 1 && S.hero.up); flood.classList.toggle('hot', k > 0); flood.style.clipPath = k >= 1 ? 'none' : slit(k, heroT); flood.style.opacity = veil(k).toFixed(3); glow(hbeam, k, heroT); opener.style.visibility = k >= 1 ? 'hidden' : '';
     /* the lines land one after another, then leave upwards; the bent word stays behind, shrinks and lands in the drawing as the dent itself */
-    sayKids.forEach((el, i) => { const sy = ss(.4 + i * .07, .72 + i * .07, k); if (el === word.p) { const o = Slabs.S && Slabs.S.a, tx = o ? o.x - word.x : 0, ty = o ? o.y - 22 * Slabs.S.t - word.y : 0, sc = o ? Math.min(.9, Slabs.S.hw * .62 / word.w) : 1; const rest = 1 - ss(0, .7, out), L = word.l, R = word.r; el.style.webkitMaskImage = el.style.maskImage = rest < 1 ? `linear-gradient(90deg,rgba(0,0,0,${rest.toFixed(3)}) ${L}px,#000 ${L + 6}px,#000 ${R - 6}px,rgba(0,0,0,${rest.toFixed(3)}) ${R}px)` : ''; el.style.opacity = (sy * (1 - ss(.72, 1, fp))).toFixed(3); el.style.transform = `translate(${(tx * fl).toFixed(1)}px,${((1 - sy) * 64 + ty * fl).toFixed(1)}px) scale(${lerp(1, sc, fl).toFixed(4)})`; return; } el.style.opacity = (sy * (1 - out)).toFixed(3); el.style.transform = `translateY(${((1 - sy) * 64 + out * (i ? 44 + i * 8 : -64)).toFixed(1)}px)`; });
+    sayKids.forEach((el, i) => { const sy = ss(.4 + i * .07, .72 + i * .07, k); if (el === word.p) { const o = Slabs.S && Slabs.S.a, tx = o ? o.x - word.x : 0, ty = o ? o.y - 22 * Slabs.S.t - word.y : 0, sc = o ? Math.min(.9, Slabs.S.hw * .62 / word.w) : 1; const rest = 1 - ss(0, .7, out), L = word.l, R = word.r; el.style.webkitMaskImage = el.style.maskImage = rest < 1 ? `linear-gradient(90deg,rgba(0,0,0,${rest.toFixed(3)}) ${L}px,#000 ${L + 6}px,#000 ${R - 6}px,rgba(0,0,0,${rest.toFixed(3)}) ${R}px)` : ''; el.style.opacity = (sy * (1 - ss(.36, .82, fp))).toFixed(3); el.style.transform = `translate(${(tx * fl).toFixed(1)}px,${((1 - sy) * 64 + ty * fl).toFixed(1)}px) scale(${lerp(1, sc, fl).toFixed(4)})`; return; } el.style.opacity = (sy * (1 - out)).toFixed(3); el.style.transform = `translateY(${((1 - sy) * 64 + out * (i ? 44 + i * 8 : -64)).toFixed(1)}px)`; });
     /* "moves it back": the bent word springs level, and sinks again as it turns into the dent */
-    const b = seg(u, ...H.level); bend('say', Math.max(Math.exp(-4.5 * b) * Math.cos(8 * b) * (1 - b * b), ss(H.fly[0], H.fly[0] + .1, a))); S.hero.lit = over(k, heroT.y);
+    const b = seg(u, ...H.level); bend('say', Math.max(Math.exp(-4.5 * b) * Math.cos(8 * b) * (1 - b * b), ss(H.fly[0], H.fly[0] + .1, a))); S.hero.lit = over(k, heroT);
   }
-  const st0 = { y: .5, a: 0 }, tubes = () => { const t = tall.matches, f = $('#heroFilm'), w = f.clientWidth, h = f.clientHeight, v = $('#view'), vw = v.clientWidth; heroT.a = t ? -.0205 : -.0253; heroT.y = tubeY(t ? heroFit(w, h, 780, 1200) : heroFit(w, h, 1600, 900), t ? 780 : 1600, t ? 1200 : 900, t ? .567 : .611, heroT.a, w); inT.a = st0.a = t ? -.0415 : -.0403; const [iw, ih] = t ? [900, 900] : [1600, 900]; inT.y = st0.y = tubeY(viewFit(vw, v.clientHeight, iw, ih), iw, ih, t ? .503 : .4685, inT.a, vw, v.offsetTop); };
+  const st0 = { y: .5, a: 0 }, tubes = () => { const t = tall.matches, f = $('#heroFilm'), w = f.clientWidth, h = f.clientHeight, v = $('#view'), vw = v.clientWidth; heroT.a = t ? -.0205 : -.0253; { const R = t ? heroFit(w, h, 780, 1200) : heroFit(w, h, 1600, 900), X = f => (R.x + R.w * f) / w, l = X(t ? .2 : .31), r = Math.min(t ? .99 : 1, X(t ? 1 : .795)); heroT.c = (l + r) / 2; heroT.w = (r - l) / 2; } inT.c = small.matches ? .5 : t ? .5 : .3; inT.w = small.matches || t ? .44 : .27; heroT.y = tubeY(t ? heroFit(w, h, 780, 1200) : heroFit(w, h, 1600, 900), t ? 780 : 1600, t ? 1200 : 900, t ? .567 : .611, heroT.a, w); inT.a = st0.a = t ? -.0415 : -.0403; const [iw, ih] = t ? [900, 900] : [1600, 900]; inT.y = st0.y = tubeY(viewFit(vw, v.clientHeight, iw, ih), iw, ih, t ? .503 : .4685, inT.a, vw, v.offsetTop); };
   /* the browser lays out and uploads the whole second stage once, unseen, while nothing moves: later it only has to show it */
   const rehearse = () => { const e = S.how.el; if (scrollY > vh * .5 || e.classList.contains('go')) return; e.classList.add('warm'); let n = 6; const f = () => --n ? requestAnimationFrame(f) : e.classList.remove('warm'); requestAnimationFrame(f); };
   function applyHow(p) {
     const u = (p * S.how.len / vh - LEAD) / HZ; Slabs.p = seg(u, ...LAY); if (S.how.near) Slabs.draw();
-    const k = 1 - seg(u, ...CUT); layers.style.clipPath = k >= 1 ? 'none' : slit(k, inT.y, inT.a); layers.style.visibility = k > 0 ? '' : 'hidden'; inside.style.visibility = k >= 1 ? 'hidden' : '';
-    let i = u < CUT[0] ? -1 : 0; FR.forEach((s, j) => { if (u >= s[0]) i = j; }); const s = FR[Math.max(0, i)], f = i === 1 ? (u < 5 ? lerp(14, 41.8, seg(u, 3.95, 4.9)) : lerp(41.8, 44, seg(u, s[1] - .06, s[1]))) /* the tool waits at the metal while the note is read */ : lerp(s[2], s[3], seg(u, s[0], s[1])); inFilm.seek(inAt(f));
-    const t = u > TRY[0] && u < TRY[1], act = t && u < TRY[1] - .13; if (u > TRY[0]) i = 4; /* once your turn has started, step 4 and the bar stay away until you scroll back above it */ { const o = 1 - ss(TRY[1] - .24, TRY[1] - .08, u); T.classList.toggle('out', o < 1); T.style.opacity = o < 1 ? o.toFixed(3) : ''; } if (i !== stepI) { stepI = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); T.classList.toggle('on', t); tube[0].parentNode.style.opacity = i === 4 ? 0 : 1; } else if (T._on !== t) T.classList.toggle('on', t); T._on = t; S.how.act = act;
+    const k = 1 - seg(u, ...CUT); layers.style.clipPath = k >= 1 ? 'none' : slit(k, inT); layers.style.opacity = veil(k).toFixed(3); layers.style.setProperty('--wash', (1 - ss(.45, .85, k)).toFixed(3)); glow(ibeam, k, inT); layers.style.visibility = k > 0 ? '' : 'hidden'; inside.style.visibility = k >= 1 ? 'hidden' : '';
+    let i = u < (small.matches ? CUT[0] : lerp(...CUT, .76)) ? -1 : 0; /* beside the picture the words wait until the light has closed: it never cuts through them */ FR.forEach((s, j) => { if (u >= s[0]) i = j; }); const s = FR[Math.max(0, i)], f = i === 1 ? (u < TAB[0] ? lerp(14, 34, seg(u, s[0], TAB[0])) : lerp(34, 44, seg(u, TAB[0], s[1]))) /* the tool keeps coming, slowly, while the note is read */ : lerp(s[2], s[3], seg(u, s[0], s[1])); inFilm.seek(inAt(f));
+    const t = u > TRY[0] && u < TRY[1], act = t && u < TRY[1] - .2; if (u > TRY[0]) i = 4; /* once your turn has started, step 4 and the bar stay away until you scroll back above it */ /* the words and the gauge are gone before the metal springs back */ { const o = Math.min(1 - ss(TRY[1] - .34, TRY[1] - .22, u), ss(TRY[0] + .02, TRY[0] + .1, u)); T.classList.toggle('out', o < 1); T.style.opacity = o < 1 ? o.toFixed(3) : ''; S.how.el.classList.toggle('hush', u > TRY[1] - .34); } if (i !== stepI) { stepI = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); T.classList.toggle('on', t); tube[0].parentNode.style.opacity = i === 4 ? 0 : 1; } else if (T._on !== t) T.classList.toggle('on', t); T._on = t; S.how.act = act;
     tab.classList.toggle('on', u > TAB[0] && u < TAB[1]); if (live && live.enter) act ? live.enter() : live.leave();
     tube.forEach((e, j) => e.style.setProperty('--p', seg(u, FR[j][0], FR[j][1]).toFixed(3)));
-    S.how.lit = over(k, inT.y);
+    S.how.lit = over(k, inT);
   }
   const dock = $('.dock'); /* one red button per view: the dock steps back while the big one is on screen */
-  const ground = y => { const l = y + 32; let lit = 0; if (S.hero.lit && l > S.hero.top && l < S.hero.top + S.hero.el.offsetHeight) lit = 1; const h = S.how; if (l >= h.top && l < h.top + h.el.offsetHeight) lit = h.lit ? 1 : 0; tops.forEach(([t, v]) => { if (l >= t) lit = v; }); nav.classList.toggle('lit', !!lit); if (still) nav.classList.toggle('past', y > 60); nav.classList.toggle('solid', y > S.guide.top + S.guide.len - 24 && (small.matches || l < end.top + 40)); nav.classList.toggle('gone', small.matches && y > end.top - 150); dock.classList.toggle('calm', reds.size > 0 || (!!h.act && !T.classList.contains('done'))); };
+  const ground = y => { const l = y + 32; let lit = 0; if (S.hero.lit && l > S.hero.top && l < S.hero.top + S.hero.el.offsetHeight) lit = 1; const h = S.how; if (l >= h.top && l < h.top + h.el.offsetHeight && (still || S.hero.a > H.go)) lit = h.lit ? 1 : 0; tops.forEach(([t, v]) => { if (l >= t) lit = v; }); nav.classList.toggle('lit', !!lit); if (still) nav.classList.toggle('past', y > 60); nav.classList.toggle('solid', y > S.guide.top + S.guide.len - 24 && (small.matches || l < end.top + 40)); nav.classList.toggle('gone', (small.matches || innerHeight <= 480) && y > end.top - 150); dock.classList.toggle('calm', reds.size > 0 || (!!h.act && !T.classList.contains('done'))); };
   /* one red action at a time: the dock goes quiet while another red button is on screen */
   const reds = new Set(), ioR = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? reds.add(e.target) : reds.delete(e.target)); }, { rootMargin: '-60px 0px -90px 0px', threshold: .5 }); $$('main .btn-fill').filter(b => !b.closest('.then')).forEach(b => ioR.observe(b));
 
@@ -1390,11 +1421,11 @@ html[lang="en"] #close h2 { line-height: 1; }
     if (still) { const t = frozen ? parseFloat(params.get('t')) || 0 : 99; if (t <= 7) heroFilm.load(); heroFilm.pos = t > 7 ? 118 : t < 1.4 ? 0 : clamp(0, 118, (t - 1.4) * 22); heroFilm.want(); bend('hero', 1 - ss(4, 86, heroFilm.pos)); wireLive(); S.how.lit = 0; heroFilm.draw(true); bend('say', 1); Slabs.p = 1; Slabs.q = -1; Slabs.draw(); if (t > 7) { const im = $('#heroFilm img'), so = $('#heroFilm source'); so.srcset = A + 'hero/clean-m.webp'; im.src = A + 'hero/clean-d.webp'; } addEventListener('scroll', () => ground(scrollY), { passive: true }); ground(scrollY); window.__ready = true; return; }
 
     let lenis = null; if (window.Lenis && fine) { lenis = window.__lenis = new Lenis({ duration: .9, smoothWheel: true }); }
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); const y = el.id === 'top' ? 0 : abs(el) - ({ visit: small.matches ? 84 : 130, guide: -vh * (Guide.IN + Guide.LEAD + .07), how: -vh * .93, pick: 24 }[el.id] || 0); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); const y = el.id === 'top' ? 0 : abs(el) - ({ visit: small.matches ? 84 : 130, guide: -vh * (Guide.IN + Guide.LEAD + .07), how: -vh * (LEAD + .42 * HZ), pick: 24 }[el.id] || 0); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
 
     /* opening: the tubes come on over the dented door, then the film shows the whole idea once by itself */
     let G = window.gsap, loop = null;
-    const play = () => { G = window.gsap; loop = G.timeline({ paused: true, repeat: 2, repeatDelay: 0 }).to(st, { film: 0, duration: 1.500 }).to(st, { film: 45, duration: 3.4, ease: 'sine.inOut' }).to(st, { film: 59, duration: 1.6, ease: 'sine.out' }).to(st, { film: 59, duration: 2.6 }).to('#room', { opacity: .9, duration: .16, ease: 'power2.in' }).set(st, { film: 0 }).to('#room', { opacity: 0, duration: .8, ease: 'power2.out' }, '+=.1'); };
+    const play = () => { G = window.gsap; loop = G.timeline({ paused: true, repeat: -1 }).to(st, { film: 0, duration: 2.3 }).to(st, { film: 45, duration: 2.9, ease: 'sine.inOut' }).to(st, { film: 59, duration: 1.2, ease: 'sine.out' }).to(st, { film: 59, duration: .7 }).to(st, { film: 0, duration: 2.2, ease: 'sine.inOut' }); /* 9.3 s: dented, slowly back in place, and the dent sinks in again. No flash, no cut */ };
     if (G) {
       G.ticker.lagSmoothing(0); if (!seen) G.set('#room', { opacity: .6 }), G.timeline().to('#room', { opacity: .35, duration: .09 }, .1).to('#room', { opacity: .8, duration: .12 }).to('#room', { opacity: 0, duration: .7, ease: 'power2.out' })
         .from('[data-hl]', { y: 46, autoAlpha: 0, duration: 1.1, stagger: .1, ease: 'expo.out' }, .25).from('[data-hi]', { y: 26, autoAlpha: 0, duration: .9, stagger: .1, ease: 'expo.out' }, .55).from('.dock', { yPercent: 110, duration: .8, ease: 'expo.out' }, .7);
@@ -1410,8 +1441,8 @@ html[lang="en"] #close h2 { line-height: 1; }
       const dt = Math.min(.2, (now - last) / 1000); last = now; tm += dt; lenis && lenis.raf(now); const y = window.scrollY, k = 1 - Math.exp(-dt * (lenis ? 15 : 9)); if (y !== lastY) { lastY = y; moved = tm; }
       if (!document.hidden) {
         const h = S.hero, inH = y < h.top + h.el.offsetHeight + 40;
-        if (inH) { h.t = clamp(0, 1, (y - h.top) / h.len); h.p += (h.t - h.p) * k; if (Math.abs(h.t - h.p) < .0002) h.p = h.t; { /* one landing for slow and fast hands: the word follows the scroll, but takes at least half a second over the whole way */ const w = S.how, u = h.p * h.len / vh, to = clamp(1.8, 2.25, u), g = to - h.a; h.up = y >= w.top; h.a = (!h.up || u < 1.52) && h.a > H.go ? to : y - h.top > vh * 3 ? 2.25 : h.a + Math.sign(g) * Math.min(Math.abs(g), dt * (g > 0 ? Math.max(.8, g * 3) : Math.max(1.5, -g * 6))); } if (!ready && heroFilm.half && heroFilm.blob.filter(Boolean).length >= heroFilm.half * .95) { ready = true; if (!lite) Slabs.warm(() => { rehearse(); wireLive(); }); } if (loop) { if (ready && y < 24) loop.paused() && loop.play(); else if (!loop.paused()) { /* scrolling takes over: the light dips while the film runs back, so the repair always plays under the finger */
-          loop.pause(); if (st.film > 6) G.timeline().to('#room', { opacity: .5, duration: .16, ease: 'power2.out' }).to(st, { film: 0, duration: .42, ease: 'power2.inOut', onComplete: () => { if (loop.paused()) loop.pause(0); st.film = 0; } }, 0).to('#room', { opacity: 0, duration: .5, ease: 'power2.out' }, .34); else G.to('#room', { opacity: 0, duration: .3 }); } } applyHero(h.p); if (h.p === 0 && st.film === 0) { /* light breathing in the dent while it waits */ heroFilm.seek(3 + Math.sin(tm * 1.1) * 3); } }
+        if (inH) { h.t = clamp(0, 1, (y - h.top) / h.len); h.p += (h.t - h.p) * k; if (Math.abs(h.t - h.p) < .0002) h.p = h.t; { /* one landing for slow and fast hands: the word follows the scroll, but takes at least half a second over the whole way */ const w = S.how, u = h.p * h.len / vh * HX(), to = clamp(1.8, 2.25, u), g = to - h.a; h.up = y >= w.top; h.a = (!h.up || u < 1.52) && h.a > H.go ? to : y - h.top > vh * 3 ? 2.25 : h.a + Math.sign(g) * Math.min(Math.abs(g), dt * (g > 0 ? Math.max(.8, g * 3) : Math.max(1.5, -g * 6))); } if (!ready && heroFilm.half && heroFilm.blob.filter(Boolean).length >= heroFilm.half * .95) { ready = true; if (!lite) Slabs.warm(() => { rehearse(); wireLive(); if (scrollY < vh * .5) setTimeout(() => Thread.warm(scrollY), 400); }); } if (loop) { if (ready && y < 24) loop.paused() && loop.play(); else if (!loop.paused()) { /* scrolling takes over: the light dips while the film runs back, so the repair always plays under the finger */
+          loop.pause(); if (st.film > 6) G.timeline().to('#room', { opacity: .5, duration: .16, ease: 'power2.out' }).to(st, { film: 0, duration: .42, ease: 'power2.inOut', onComplete: () => { if (loop.paused()) loop.pause(0); st.film = 0; } }, 0).to('#room', { opacity: 0, duration: .5, ease: 'power2.out' }, .34); else G.to('#room', { opacity: 0, duration: .3 }); } } /* light breathing in the dent while it waits */ { const w = h.p === 0 && st.film === 0; h.bw = clamp(0, 1, (h.bw || 0) + (w ? dt * .9 : -dt * 1.6)); h.br = h.bw ? h.bw * h.bw * (3 - 2 * h.bw) * (3 + Math.sin(tm * 1.1) * 3) : 0; } applyHero(h.p); }
         const w = S.how, d = y - w.top; w.near = d > -vh * 1.2 && d < w.len + vh * .9; if (!inH) { if (h.p !== 1) { /* jumped past it: the hero counts as played */ h.p = h.t = 1; h.a = 2.25; if (loop && !loop.paused()) { loop.pause(0); st.film = 0; } applyHero(1); } heroFilm.rest(); } if (!w.near) inFilm.rest(); if (d > -vh * 1.9) inFilm.load(); w.el.classList.toggle('go', d >= 0 && h.a > H.go); if (d > vh * 1.2) wireLive();
         if (w.near) { w.t = clamp(0, 1, d / w.len); w.p += (w.t - w.p) * k; if (Math.abs(w.t - w.p) < .00004) w.p = w.t; applyHow(w.p); w.idle = false; } else if (!w.idle) { w.idle = true; w.p = w.t = d > 0 ? 1 : 0; applyHow(w.p); live && live.leave && live.leave(); }
         const g = S.guide, gd = (y - g.top) / vh; g.near = gd > -1.3 && gd < g.len / vh + 1.1; if (gd > -2.8) Guide.load(); Guide.near(g.near); if (g.near) { g.t = clamp(0, g.len / vh, gd); g.p += (g.t - g.p) * k; if (Math.abs(g.t - g.p) < .0004) g.p = g.t; const go = g.p - Guide.LEAD; guide.classList.toggle('shut', go <= 0); Guide.apply(Math.max(0, go), 1 - Math.exp(-dt * 9), !fingers && tm - moved > .14); }
@@ -1419,9 +1450,11 @@ html[lang="en"] #close h2 { line-height: 1; }
         if (comb.busy) comb.step(Math.min(dt, .04));
         const en = clamp(0, 1, (y + vh - end.top) / vh); if (en !== end.v && (en > 0 || end.v > 0)) { end.v = en; const run = en > .985; if (run !== end.run) { end.run = run; end.t0 = tm + .7; $('#end').classList.toggle('run', run); } const im = $('#end img'); im.style.transform = `scale(${lerp(1.16, 1, outC(en)).toFixed(4)})`; im.style.filter = `brightness(${lerp(.25, 1, ss(.25, .85, en)).toFixed(3)})`; }
         if (end.a) { /* a light passes along the car, slowest over the doors; the pointer carries a second one */
-          const u = end.run ? clamp(-1, 1, Math.max(0, (tm - end.t0) % 8) / 3.2 * 2 - 1) : -1, b = +(50 + 78 * Math.sign(u) * Math.abs(u) ** 1.25).toFixed(2); if (b !== end.b) { end.b = b; end.a.style.setProperty('--b', b); end.a.style.visibility = b > -28 && b < 128 ? 'visible' : 'hidden'; }
+          const u = end.run ? clamp(-1, 1, Math.max(0, (tm - end.t0) % 8) / 3.2 * 2 - 1) : -1, b = +(50 + 78 * Math.sign(u) * Math.abs(u) ** 1.25).toFixed(2); if (b !== end.b) { end.b = b; end.a.style.setProperty('--b', b); } if (end.ready !== end.sv) { end.sv = end.ready; end.a.style.visibility = end.ready ? 'visible' : 'hidden'; } /* the bright print stays in place behind its slot, already painted: switching it on at the last moment cost two long frames */
           const o = end.o, to = end.run ? o.to : 0; if (o.on || to) { o.on = Math.abs(to - o.on) < .004 ? to : lerp(o.on, to, k * .6); o.x = lerp(o.x, o.tx, k); o.y = lerp(o.y, o.ty, k); const s = end.p.style; s.visibility = o.on ? 'visible' : 'hidden'; s.opacity = o.on.toFixed(3); s.setProperty('--tx', o.x.toFixed(1) + 'px'); s.setProperty('--ty', o.y.toFixed(1) + 'px'); }
         }
+        /* two screens early: the closing pictures are fetched and decoded, then laid out unseen */
+        if (!end.wait && y + vh * 3 > end.top) { end.wait = true; if (!Thread.warmed) Thread.warm(y); const im = $$('#end img'); im.forEach(i => i.loading = 'eager'); Promise.all(im.map(i => i.decode().catch(() => {}))).then(() => { end.ready = true; }); }
         const tot = clamp(0, 1, y /Math.max(1, end.doc - innerHeight)), a = (1 - tot) * 8; if (Math.abs(a - (logo._a ?? -9)) > .05) { logo._a = a; logo.setAttribute('d', `M2 8H11C16 8 16 ${(8 + a).toFixed(1)} 20 ${(8 + a).toFixed(1)}S24 8 29 8H38`); }
         ground(y);
       }
@@ -1432,7 +1465,7 @@ html[lang="en"] #close h2 { line-height: 1; }
       const see = (el, fn, m = '-12%') => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(el); };
       heads.filter(h => !h.step).forEach(({ el, ar, en }) => { G.set([...ar, ...en], { yPercent: 125 }); see(el, () => [ar, en].forEach(w => w.length && G.to(w, { yPercent: 0, duration: .95, stagger: .05, ease: 'expo.out' })), '-2%'); });
       see(carbox, () => { if (carNow && !pick.part) { G.from($('.fit', carNow), { x: isAr() ? -90 : 90, duration: 1.5, ease: 'expo.out' }); G.from($('.fit', carNow), { opacity: 0, duration: .3, ease: 'none' }); $$('.p', carNow).forEach((p, i) => G.fromTo(p, { fillOpacity: 0, strokeOpacity: 0 }, { fillOpacity: .16, strokeOpacity: .8, duration: .3, delay: .9 + i * .11, yoyo: true, repeat: 1, repeatDelay: .12, onComplete: () => { p.style.cssText = ''; } })); } });
-      see(ruler.el, () => { if (!pick.size) G.timeline({ onUpdate: () => ruler.draw() }).to(ruler.amt, { 0: .8, duration: .4 }).to(ruler.amt, { 0: 0, 1: .8, duration: .5 }).to(ruler.amt, { 1: 0, 2: .8, duration: .5 }).to(ruler.amt, { 2: 0, 3: .8, duration: .6 }).to(ruler.amt, { 3: 0, duration: .9, ease: 'elastic.out(1,.5)' }); });
+      see(ruler.el, () => { if (!pick.size && ruler.hov < 0) ruler.tease = G.timeline({ onUpdate: () => ruler.draw() }).to(ruler.amt, { 0: .8, duration: .4 }).to(ruler.amt, { 0: 0, 1: .8, duration: .5 }).to(ruler.amt, { 1: 0, 2: .8, duration: .5 }).to(ruler.amt, { 2: 0, 3: .8, duration: .6 }).to(ruler.amt, { 3: 0, duration: .9, ease: 'elastic.out(1,.5)' }); });
       /* the score comes on like the studio tubes: it never shows a wrong number */
       const sc = $('#score'); G.set(sc, { opacity: .1 }); see($('#words'), () => { G.timeline().to(sc, { opacity: .62, duration: .07 }).to(sc, { opacity: .2, duration: .11 }).to(sc, { opacity: .8, duration: .06 }, '+=.07').to(sc, { opacity: .42, duration: .1 }).to(sc, { opacity: 1, duration: .75, ease: 'power2.out' }); G.to(comb, { on: 1, duration: 1.5, delay: .2, ease: 'expo.inOut', onUpdate: () => comb.draw(), onComplete: () => comb.poke(comb.w * .5, comb.h * .4) }); }, '-25%');
       G.set('.trk i', { scaleX: 0 }); G.set('#needle', { autoAlpha: 0 }); see($('#week'), () => { G.to('.trk i', { scaleX: 1, duration: 1.1, stagger: .05, ease: 'expo.out' }); G.to('#needle', { autoAlpha: 1, duration: .7, delay: .7 }); });

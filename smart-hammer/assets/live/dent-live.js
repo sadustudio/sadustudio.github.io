@@ -85,7 +85,8 @@ const sheet = (() => {
   const R0 = read(c).rough, PEAK = Math.max(...c.map(Math.abs));
   /* one push of the tool: the metal near the tip comes most of the way, its neighbours a little */
   const push = (c, x, z, n) => c.map((v, k) => { const w = Math.exp(-((gx(k % NX) - x) ** 2 + (gz(k / NX | 0) - z) ** 2) / (2 * (.056 + .003 * n) ** 2)); return v - Math.sign(v) * Math.min(Math.abs(v), w * (.36 * Math.abs(v) + .04 * PEAK)); });
-  return { c0: c, at, read, push, straight: c => clamp(1 - read(c).rough / R0, 0, 1) };
+  const lean = (c, x, z, e) => c.map((v, k) => { const w = Math.exp(-((gx(k % NX) - x) ** 2 + (gz(k / NX | 0) - z) ** 2) / (2 * .06 ** 2)); return v * (1 - w * e * .5); });
+  return { c0: c, at, read, push, lean, straight: c => clamp(1 - read(c).rough / R0, 0, 1) };
 })();
 
 export function mount(el, opt = {}) {
@@ -141,24 +142,26 @@ export function mount(el, opt = {}) {
     tool.vh += calm ? 0 : far ? 30 : 95; /* the tip knocks, the metal answers */
     if (mine) { if (!touched) { touched = true; presses = 0; root.classList.remove('ask'); } if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(far ? 6 : 14); }
     if (far) { if (mine) say('off'); return; }
-    if (mine) presses++; if (presses > 3) { const k = 1 - Math.min(.5, (presses - 3) * .12); next = next.map(v => v * k); } /* help grows press by press, so the finish is earned */ goal = next; pace = 1; measure(); on.press(before, straight, mine);
+    if (mine) presses++; if (presses > 3) { const k = 1 - Math.min(.5, (presses - 3) * .12); next = next.map(v => v * k); } /* help grows press by press, so the finish is earned */ goal = next; pace = 1; if (mine) ease1 = { x, z, left: .9, wait: .22 }; measure(); on.press(before, straight, mine);
     if (straight > .68 || presses > 8) return finish();
     if (mine) { const r = read(straight); say(r > .66 ? 'near' : r > .44 ? 'half' : presses > 2 ? 'side' : 'go'); } /* the words agree with the number on screen */ if (calm) settle();
   };
-  const finish = () => { goal = FLAT.slice(); straight = 1; done = true; told = false; pace = 1.05; root.classList.add('done'); root.classList.remove('ask', 'before'); if (calm || flat) settle(); tell(); };
+  const finish = () => { ease1 = null; goal = FLAT.slice(); straight = 1; done = true; told = false; pace = 1.05; root.classList.add('done'); root.classList.remove('ask', 'before'); if (calm || flat) settle(); tell(); };
   const tell = () => { if (told) return; told = true; say('done', Math.max(1, presses)); on.done(presses); if (!calm && !flat) after(.16, () => { if (done && active) sweep = 0; }); };
   const reset = () => { demo = null; later.length = 0; done = told = false; touched = true; presses = 0; goal = sheet.c0.slice(); measure(); pace = .62; sweep = -1; tool.vh = calm ? 0 : -60; tool.gx = guide.x; tool.gz = guide.z; root.classList.remove('done'); root.classList.add('ask'); on.reset(); if (flat) root.classList.add('before'); say('start'); if (calm || flat) settle(); wake(); };
+  /* holding on: after the knock the metal keeps giving a little under the tip, for as long as about one more push is worth, then waits for a new press */
+  let ease1 = null; const lean = dt => { if (!ease1 || !held || done || !active) return; if ((ease1.wait -= dt) > 0) return; const e = Math.min(dt / 1.5, ease1.left); if (e <= 0) { ease1 = null; return; } ease1.left -= e; goal = sheet.lean(goal, ease1.x, ease1.z, e); measure(); if (straight > .68) finish(); };
   const settle = () => { now.set(goal); vel.fill(0); shown = straight; tool.x = tool.gx; tool.z = tool.gz; tool.h = 0; squash = 1; on.straight(read(shown), prof()); draw(); mark(); };
   const prof = () => { const y = []; for (let i = 0; i <= 48; i++) y.push(sheet.at(now, (i / 48 - .5) * .5, .004) / DEPTH); return y; };
 
   /* ---------- the scene arrives: the metal is knocked in again, then one push shows how it goes */
   let kept = null, out = -9, from = 0, from2 = 0, peak = 1; const enter = () => { if (active || dead) return; active = true; if (touched && kept) goal = kept; root.tabIndex = 0; if (opt.label) root.setAttribute('aria-label', opt.label()); root.classList.add('act'); if (!touched && !done) { goal = sheet.c0.slice(); measure(); shown = 0; pace = .7; tool.x = tool.gx = guide.x; tool.z = tool.gz = guide.z; root.classList.add('ask'); say('start'); if (flat) root.classList.add('before'); if (calm || flat) settle(); else { tool.vh = -70; if (demo === null) { demo = true; later.length = 0; after(1.5, () => { if (demo === true) { tool.gx = -.03; tool.gz = .012; } }); after(1.9, () => { if (demo === true) press(-.03, .012, false); }); after(3.1, () => { if (demo === true) { demo = 'over'; say('turn'); } }); } } } else if (calm) settle(); wake(); };
-  const leave = () => { if (!active) return; active = false; root.tabIndex = -1; held = hover = false; root.classList.remove('act', 'ask'); if (demo === true) demo = null; later.length = 0; kept = goal; from = from2 = read(shown); peak = 1e-9; for (const v of now) peak = Math.max(peak, Math.abs(v)); goal = FLAT.slice(); pace = .75; out = clock; sweep = -1; if (calm || flat || !ready) gone(); };
+  const leave = () => { if (!active) return; active = false; root.tabIndex = -1; stop(); ease1 = null; held = hover = false; root.classList.remove('act', 'ask'); if (demo === true) demo = null; later.length = 0; kept = goal; from = from2 = read(shown); peak = 1e-9; for (const v of now) peak = Math.max(peak, Math.abs(v)); goal = FLAT.slice(); pace = .75; out = clock; sweep = -1; if (calm || flat || !ready) gone(); };
   /* scrolled on: the metal springs straight, then the film underneath takes over with the same clean door */
   const gone = () => { root.classList.remove('on', 'before'); now.fill(0); vel.fill(0); if (!calm) on.straight(1, prof()); };
 
   const step = dt => {
-    clock += dt; for (let i = later.length; i--;) if (later[i][0] <= clock) { const f = later[i][1]; later.splice(i, 1); f(); }
+    clock += dt; lean(dt); for (let i = later.length; i--;) if (later[i][0] <= clock) { const f = later[i][1]; later.splice(i, 1); f(); }
     /* every bump has its own spring: a quick lift, a small ring, then still. Steel, not jelly. */
     const w = 44 * pace, k = w * w, z = 2 * (done ? .2 : .32) * w / Math.sqrt(pace), n = Math.ceil(dt * 240), h = dt / n;
     for (let s = 0; s < n; s++) {
@@ -176,11 +179,15 @@ export function mount(el, opt = {}) {
   const loop = t => { raf = 0; if (!active && clock - out > .5) gone(); if (dead || (!active && clock - out > .5) || doc.hidden || lost || flat) return; const ms = last ? t - last : 16; last = t; step(Math.min(ms, 50) / 1000); draw(); mark(); if (active) on.straight(read(shown), prof()); else { /* on the way out the number runs home with the metal */ let m = 0; for (const v of now) m = Math.max(m, Math.abs(v)); from2 = Math.max(from2, 1 - (1 - from) * Math.min(1, m / peak)); on.straight(from2, prof()); } tune(ms); if (!calm) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf && active && !dead && !doc.hidden && !lost && !flat) { last = 0; if (calm) settle(); else raf = requestAnimationFrame(loop); } };
 
-  /* ---------- fingers, mouse, keys. A press is a tap, so the page always scrolls under a moving finger. */
+  /* ---------- fingers, mouse, keys. The push starts with the press itself. A finger has to rest for a moment first, so the page still scrolls under a moving one. */
   const off = [], lis = (n, t, f, o) => { n.addEventListener(t, f, o); off.push(() => n.removeEventListener(t, f, o)); }, mine = () => { if (demo === true) { demo = 'over'; later.length = 0; } else if (demo === null) demo = 'over'; };
   lis(root, 'pointermove', e => { if (e.pointerType !== 'mouse' || calm || !active || !set || done) return; if (demo === true && !hover) { hover = true; return; } hover = true; [tool.gx, tool.gz] = inside(...pick(e.clientX, e.clientY)); });
-  lis(root, 'pointerleave', () => { hover = held = false; }); lis(root, 'pointerdown', e => { if (e.button || done || calm || !active || !set) return; mine(); held = true; kick = clock; [tool.gx, tool.gz] = inside(...pick(e.clientX, e.clientY)); }); for (const t of ['pointerup', 'pointercancel']) lis(root, t, () => { held = false; });
-  lis(root, 'click', e => { if (!active || !set) return; mine(); press(...pick(e.clientX, e.clientY), true); });
+  lis(root, 'pointerleave', () => { hover = held = false; }); let wait = 0, did = false, x0 = 0, y0 = 0; const stop = () => { clearTimeout(wait); wait = 0; }, hit = (x, y) => { stop(); if (done || !active || !set) return; mine(); did = true; held = true; hover = false; press(...pick(x, y), true); };
+  lis(root, 'pointerdown', e => { did = false; if (e.button || !e.isPrimary || done || !active || !set) return; x0 = e.clientX; y0 = e.clientY; if (e.pointerType === 'mouse') return hit(x0, y0); mine(); [tool.gx, tool.gz] = inside(...pick(x0, y0)); kick = clock; stop(); wait = setTimeout(hit, 80, x0, y0); });
+  lis(root, 'pointermove', e => { if (wait && Math.hypot(e.clientX - x0, e.clientY - y0) > 7) stop(); }, { passive: true });
+  for (const t of ['pointerup', 'pointercancel']) lis(root, t, e => { if (t === 'pointercancel') stop(); held = false; }); /* a quick tap ends before the wait does: the click that follows makes the push */
+  lis(root, 'contextmenu', e => { if (active && e.pointerType !== 'mouse') e.preventDefault(); });
+  lis(root, 'click', e => { stop(); if (did) { did = false; return; } if (!active || !set) return; mine(); press(...pick(e.clientX, e.clientY), true); });
   lis(root, 'keydown', e => { const k = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, .03], ArrowDown: [0, -.03] }[e.key]; if (!active || e.target !== root) return; if (k && !done) { e.preventDefault(); mine(); hover = true; kick = clock; [tool.gx, tool.gz] = inside(tool.gx + k[0], tool.gz + k[1]); if (calm) settle(); } else if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); mine(); if (done) reset(); else press(tool.gx, tool.gz, true); } });
   lis(root, 'blur', () => { hover = false; }); lis(cv, 'webglcontextlost', e => { e.preventDefault(); lost = true; ready = false; root.classList.remove('on'); }); lis(cv, 'webglcontextrestored', () => { lost = false; go(); }); lis(doc, 'visibilitychange', wake); lis(RM, 'change', () => { calm = RM.matches || !!opt.still; calm ? settle() : wake(); });
 
