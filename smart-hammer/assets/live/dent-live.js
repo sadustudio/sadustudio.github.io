@@ -52,9 +52,10 @@ const CSS = `
 .dl>img{object-fit:cover}
 .dl.on canvas,.dl.before>img{opacity:1}
 .dl.act{cursor:pointer}
-.dl-rod{position:absolute;left:0;top:0;background:0 0/100% 100% no-repeat;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity .25s;-webkit-mask-image:radial-gradient(circle 92px at var(--rx) var(--ry),#000 30%,transparent);mask-image:radial-gradient(circle 92px at var(--rx) var(--ry),#000 30%,transparent)}
-.dl.act.push .dl-rod{opacity:.72;transition-duration:.08s}
-.dl-ring{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .3s}
+.dl-rod{position:absolute;left:0;top:0;background:0 0/100% 100% no-repeat;opacity:0;pointer-events:none;mix-blend-mode:screen;transition:opacity .15s;filter:brightness(1.5) saturate(1.25);-webkit-mask-image:radial-gradient(circle 170px at var(--rx) var(--ry),#000 45%,transparent);mask-image:radial-gradient(circle 170px at var(--rx) var(--ry),#000 45%,transparent)}
+.dl.act.on:not(.done) .dl-rod{opacity:.42}
+.dl.act.on.push .dl-rod{opacity:1;transition-duration:.08s}
+.dl-ring{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .12s}
 .dl-ring i,.dl-ring b{position:absolute;inset:0;border-radius:50%;border:2px solid #ec3a2f}
 .dl-ring i{transform:scale(var(--k,1));background:rgba(236,58,47,.10)}
 .dl-ring b{opacity:0}
@@ -114,7 +115,7 @@ export function mount(el, opt = {}) {
   const setup = async () => {
     gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep }); if (!gl) return false;
     prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(prog, h); }
-    gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { if (!gl.isContextLost()) console.warn('dent-live', gl.getAttachedShaders(prog).map(s => gl.getShaderInfoLog(s)).join('\n')); return false; }
+    gl.bindAttribLocation(prog, 0, 'a'); gl.linkProgram(prog); const par = gl.getExtension('KHR_parallel_shader_compile'); if (par) for (let i = 0; i < 200 && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR); i++) await new Promise(r => setTimeout(r, 16)); /* never hold up a frame */ if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { if (!gl.isContextLost()) console.warn('dent-live', gl.getAttachedShaders(prog).map(s => gl.getShaderInfoLog(s)).join('\n')); return false; }
     UNI.forEach(u => loc[u] = gl.getUniformLocation(prog, u)); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     texP = {}; const lut = await load('lut.png'), t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, lut); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, DATA.nz, 2, 0, gl.RGBA, gl.FLOAT, new Float32Array(DATA.n)); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return true;
@@ -136,13 +137,13 @@ export function mount(el, opt = {}) {
   const say = (k, n) => on.say(k, n), read = v => v >= 1 ? 1 : Math.min(.94, v / .72 * .93);
   const press = (x, z, mine) => {
     if (done || !active) return; if (flat) { finish(); return; } [x, z] = inside(x, z); tool.gx = x; tool.gz = z; kick = clock; squash = Math.min(squash, .62); vsq = 0; if (!calm) { root.classList.add('push'); after(.2, () => root.classList.remove('push')); }
-    const before = straight, next = sheet.push(goal, x, z, presses), far = Math.abs(sheet.at(goal, x, z)) < .0006 && sheet.straight(next) - before < .012;
+    const before = straight; let next = sheet.push(goal, x, z, presses); const far = Math.abs(sheet.at(goal, x, z)) < .0006 && sheet.straight(next) - before < .012;
     tool.vh += calm ? 0 : far ? 30 : 95; /* the tip knocks, the metal answers */
     if (mine) { if (!touched) { touched = true; presses = 0; root.classList.remove('ask'); } if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(far ? 6 : 14); }
     if (far) { if (mine) say('off'); return; }
-    if (mine) presses++; goal = next; pace = 1; measure(); on.press(before, straight, mine);
-    if (straight > .68 || presses > 5) return finish();
-    if (mine) say(straight > .62 ? 'near' : straight > .5 ? 'half' : presses > 2 ? 'side' : 'go'); if (calm) settle();
+    if (mine) presses++; if (presses > 3) { const k = 1 - Math.min(.5, (presses - 3) * .12); next = next.map(v => v * k); } /* help grows press by press, so the finish is earned */ goal = next; pace = 1; measure(); on.press(before, straight, mine);
+    if (straight > .68 || presses > 8) return finish();
+    if (mine) { const r = read(straight); say(r > .66 ? 'near' : r > .44 ? 'half' : presses > 2 ? 'side' : 'go'); } /* the words agree with the number on screen */ if (calm) settle();
   };
   const finish = () => { goal = FLAT.slice(); straight = 1; done = true; told = false; pace = 1.05; root.classList.add('done'); root.classList.remove('ask', 'before'); if (calm || flat) settle(); tell(); };
   const tell = () => { if (told) return; told = true; say('done', Math.max(1, presses)); on.done(presses); if (!calm && !flat) after(.16, () => { if (done && active) sweep = 0; }); };
@@ -151,10 +152,10 @@ export function mount(el, opt = {}) {
   const prof = () => { const y = []; for (let i = 0; i <= 48; i++) y.push(sheet.at(now, (i / 48 - .5) * .5, .004) / DEPTH); return y; };
 
   /* ---------- the scene arrives: the metal is knocked in again, then one push shows how it goes */
-  let kept = null, out = -9; const enter = () => { if (active || dead) return; active = true; if (touched && kept) goal = kept; root.tabIndex = 0; if (opt.label) root.setAttribute('aria-label', opt.label()); root.classList.add('act'); if (!touched && !done) { goal = sheet.c0.slice(); measure(); shown = 0; pace = .7; tool.x = tool.gx = guide.x; tool.z = tool.gz = guide.z; root.classList.add('ask'); say('start'); if (flat) root.classList.add('before'); if (calm || flat) settle(); else { tool.vh = -70; if (demo === null) { demo = true; later.length = 0; after(1.5, () => { if (demo === true) { tool.gx = -.03; tool.gz = .012; } }); after(1.9, () => { if (demo === true) press(-.03, .012, false); }); after(3.1, () => { if (demo === true) { demo = 'over'; say('turn'); } }); } } } else if (calm) settle(); wake(); };
-  const leave = () => { if (!active) return; active = false; root.tabIndex = -1; held = hover = false; root.classList.remove('act', 'ask'); if (demo === true) demo = null; later.length = 0; kept = goal; goal = FLAT.slice(); pace = .75; out = clock; sweep = -1; if (calm || flat || !ready) gone(); };
+  let kept = null, out = -9, from = 0, from2 = 0, peak = 1; const enter = () => { if (active || dead) return; active = true; if (touched && kept) goal = kept; root.tabIndex = 0; if (opt.label) root.setAttribute('aria-label', opt.label()); root.classList.add('act'); if (!touched && !done) { goal = sheet.c0.slice(); measure(); shown = 0; pace = .7; tool.x = tool.gx = guide.x; tool.z = tool.gz = guide.z; root.classList.add('ask'); say('start'); if (flat) root.classList.add('before'); if (calm || flat) settle(); else { tool.vh = -70; if (demo === null) { demo = true; later.length = 0; after(1.5, () => { if (demo === true) { tool.gx = -.03; tool.gz = .012; } }); after(1.9, () => { if (demo === true) press(-.03, .012, false); }); after(3.1, () => { if (demo === true) { demo = 'over'; say('turn'); } }); } } } else if (calm) settle(); wake(); };
+  const leave = () => { if (!active) return; active = false; root.tabIndex = -1; held = hover = false; root.classList.remove('act', 'ask'); if (demo === true) demo = null; later.length = 0; kept = goal; from = from2 = read(shown); peak = 1e-9; for (const v of now) peak = Math.max(peak, Math.abs(v)); goal = FLAT.slice(); pace = .75; out = clock; sweep = -1; if (calm || flat || !ready) gone(); };
   /* scrolled on: the metal springs straight, then the film underneath takes over with the same clean door */
-  const gone = () => { root.classList.remove('on', 'before'); now.fill(0); vel.fill(0); };
+  const gone = () => { root.classList.remove('on', 'before'); now.fill(0); vel.fill(0); if (!calm) on.straight(1, prof()); };
 
   const step = dt => {
     clock += dt; for (let i = later.length; i--;) if (later[i][0] <= clock) { const f = later[i][1]; later.splice(i, 1); f(); }
@@ -172,7 +173,7 @@ export function mount(el, opt = {}) {
   /* a slow phone gets fewer pixels, never below one per point. A steady 30 (battery saver) is a cap, not a struggle. */
   let raf = 0, last = 0, slow = 16, fr = 0, trial = 0, lock = false;
   const tune = ms => { if (ms > 200 || lock) return; slow = slow * .94 + ms * .06; if (++fr < 70) return; const r = clamp(devicePixelRatio || 1, 1, 2); if (trial) { if (slow > trial * .9) { q = Math.min(1, q / .8); lock = true; } trial = 0; fr = 0; } else if (slow > 23 && q * r > 1.02) { trial = slow; q = Math.max(1 / r, q * .8); fr = 0; } else if (slow < 13 && q < 1 && fr > 400) { q = Math.min(1, q / .8); fr = 0; } };
-  const loop = t => { raf = 0; if (!active && clock - out > .5) gone(); if (dead || (!active && clock - out > .5) || doc.hidden || lost || flat) return; const ms = last ? t - last : 16; last = t; step(Math.min(ms, 50) / 1000); draw(); mark(); if (active) on.straight(read(shown), prof()); tune(ms); if (!calm) raf = requestAnimationFrame(loop); };
+  const loop = t => { raf = 0; if (!active && clock - out > .5) gone(); if (dead || (!active && clock - out > .5) || doc.hidden || lost || flat) return; const ms = last ? t - last : 16; last = t; step(Math.min(ms, 50) / 1000); draw(); mark(); if (active) on.straight(read(shown), prof()); else { /* on the way out the number runs home with the metal */ let m = 0; for (const v of now) m = Math.max(m, Math.abs(v)); from2 = Math.max(from2, 1 - (1 - from) * Math.min(1, m / peak)); on.straight(from2, prof()); } tune(ms); if (!calm) raf = requestAnimationFrame(loop); };
   const wake = () => { if (!raf && active && !dead && !doc.hidden && !lost && !flat) { last = 0; if (calm) settle(); else raf = requestAnimationFrame(loop); } };
 
   /* ---------- fingers, mouse, keys. A press is a tap, so the page always scrolls under a moving finger. */

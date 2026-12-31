@@ -7,12 +7,13 @@
 <meta name="theme-color" content="#060709">
 <link rel="icon" href="data:,">
 <title>المطرقة الذكية | نموذج تجريبي</title>
-<script>setTimeout(function () { document.documentElement.classList.remove('pre'); }, 3000);</script>
+<script>setTimeout(function () { var c = document.documentElement.classList; if (c.contains('pre')) { c.remove('pre'); window.__seen = true; } }, 3000);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero/poster-m.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/hero/poster-d.webp" media="(min-aspect-ratio: 1/1)">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet" id="type" media="print" onload="this.media='all'">
+<noscript><style>.pre [data-hl], .pre [data-hi] { opacity: 1 !important; } .pre .dock { translate: none !important; }</style></noscript>
 <style>
 :root {
   --k: #060709; --k2: #0d0f12; --g1: #171a1f; --g2: #262b32; --g3: #59616c;
@@ -23,12 +24,12 @@
   --gutter: clamp(20px, 4.6vw, 72px); --sec: clamp(88px, 11vw, 168px);
   --f: 'IBM Plex Sans Arabic', system-ui, sans-serif; --d: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --bar-h: 36px; --head-h: 64px; --dock-h: 0px;
-  --vh: 100vh; --cut: 0px;
+  --vh: 100vh; --cut: 0px; --hz: 1; --x: .25; /* --x: extra scroll for the note about gluing */
   --out: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.65, 0, .35, 1);
 }
 @supports (height: 100lvh) { :root { --vh: 100lvh; --cut: calc(100lvh - 100svh); } }
 * { box-sizing: border-box; }
-html { background: var(--k); color: var(--w); font-family: var(--f); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+html { background: var(--k); color: var(--w); font-family: var(--f); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; overflow-x: clip; padding-bottom: var(--dock-h); }
 html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
 html[lang="en"] { line-height: 1.6; }
@@ -94,7 +95,7 @@ h3 { font-family: var(--d); font-weight: 700; line-height: 1.45; }
 /* sadu-buttons:end */
 
 /* header */
-.top { position: sticky; top: 0; z-index: 50; height: var(--head-h); margin-bottom: calc(var(--head-h) * -1); color: var(--w); transition: color .35s, background .35s, translate .6s var(--out); }
+.top { position: sticky; top: 0; z-index: 50; height: var(--head-h); margin-bottom: calc(var(--head-h) * -1); color: var(--w); transition: color .16s, background .35s, translate .6s var(--out); }
 .top.gone:not(:focus-within) { translate: 0 -101%; }
 .top::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: rgba(6, 7, 9, .8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); transition: opacity .35s, background .35s; }
 .top.solid::before { opacity: 1; }
@@ -124,6 +125,8 @@ h3 { font-family: var(--d); font-weight: 700; line-height: 1.45; }
 .torch { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: 0; background: radial-gradient(circle at var(--tx, 50%) var(--ty, 60%), rgba(255, 255, 255, .8), rgba(255, 255, 255, .3) 16%, transparent 34%); transition: opacity .5s; }
 .room { position: absolute; inset: 0; background: var(--k); opacity: 0; pointer-events: none; }
 .pre .room { opacity: .6; }
+/* the words enter once: they are not painted before their entrance */
+.pre [data-hl], .pre [data-hi] { opacity: 0; } .pre .dock { translate: 0 110%; }
 .hero-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding-top: calc(var(--bar-h) + var(--head-h) + clamp(8px, 2.4vh, 32px)); padding-bottom: calc(var(--s7) + var(--cut)); }
 .hero-in .wrap { flex: none; }
 h1 { font-size: min(8.2vw, 17vh, 148px); line-height: 1.26; }
@@ -132,15 +135,16 @@ h1 .l { display: block; }
 h1 .l + .l { font-weight: 300; }
 /* wide screens: one line, edge to edge, on the dark above the roof; the car is placed under it (heroFit) */
 @media (min-width: 561px) and (min-aspect-ratio: 1/1) {
-  h1 { font-size: min(6.45vw, 13.5vh, 148px); }
-  html[lang="en"] h1 { font-size: min(6vw, 11.5vh, 132px); }
+  h1 { font-size: min(6.45vw, 13.5vh, 102px); } /* 102 px: the longest line that still fits between the margins of .wrap */
+  html[lang="en"] h1 { font-size: min(6vw, 11.5vh, 102px); }
   h1 > span { display: flex; justify-content: flex-start; gap: .3em; white-space: nowrap; }
 }
 .hero-row { display: flex; align-items: end; justify-content: space-between; gap: var(--s6) var(--s8); }
 .hero-sub { font-size: clamp(18px, 1.55vw, 24px); line-height: 1.65; max-width: 27em; text-wrap: balance; }
 .hero-cta { display: flex; align-items: center; gap: var(--s5); flex: none; }
-.rate { display: inline-flex; align-items: center; gap: var(--s3); font-size: 15px; line-height: 1.45; color: var(--mute); }
+.rate { display: inline-flex; align-items: center; gap: var(--s3); font-size: 15px; line-height: 1.45; color: #dde2e7; text-shadow: 0 0 14px rgba(6, 7, 9, .9), 0 1px 2px rgba(6, 7, 9, .7); }
 .rate b { font-family: var(--d); font-size: 34px; line-height: 1; color: var(--w); }
+.jump { display: none; }
 
 /* the tube that becomes the room */
 .flood { position: absolute; inset: 0; background: var(--day); color: var(--ink); visibility: hidden; will-change: clip-path; }
@@ -150,31 +154,31 @@ h1 .l + .l { font-weight: 300; }
 .say p { font-family: var(--d); font-weight: 700; font-size: min(6.5vw, 12.5vh, 116px); line-height: 1.42; }
 html[lang="en"] .say p { font-size: min(6vw, 12vh, 108px); line-height: 1.14; letter-spacing: -.04em; }
 .say h2 + p { padding-block: .5em; margin-block: -.5em; } /* room for the bend inside its mask */
-.say p + p { color: #8a929c; }
+.say p + p { color: #6b737d; }
 .say p:nth-of-type(3) { color: var(--ink); }
 .say .l { display: block; }
 .say .aside, html[lang="en"] .say .aside { font-family: var(--f); font-weight: 600; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.55; letter-spacing: 0; margin-top: clamp(16px, 3vh, 36px); color: var(--ink); }
 
 /* explain: layers, then through the skin */
 /* starts while the bright room of the hero is still up: same light, the words leave and the drawings arrive */
-#how { height: calc(var(--vh) * 9.9); margin-top: calc(var(--vh) * -2.19); z-index: 1; pointer-events: none; }
+#how { height: calc(var(--vh) * (1.6 + (8.9 + var(--x)) * var(--hz))); margin-top: calc(var(--vh) * -2.79); z-index: 1; pointer-events: none; }
 #how.go { pointer-events: auto; }
 #how .stage { background: none; visibility: hidden; }
 #how.go .stage { visibility: visible; }
-#slabs, #labs, .two { opacity: 0; translate: 0 56px; transition: opacity .3s, translate .4s; }
-#how.go .two { opacity: 1; translate: 0 0; transition: opacity .5s, translate .95s var(--out); }
-#how.go #slabs { opacity: 1; translate: 0 0; transition: opacity .55s .08s, translate 1.1s .08s var(--out); }
-#how.go #labs { opacity: 1; translate: 0 0; transition: opacity .6s .3s, translate 1.1s .16s var(--out); }
+#slabs, #labs, .two { opacity: 0; } /* they come up with the scroll, on the same count as the word that flies in (applyHero) */
+/* while the word is in the air the hero lies over the drawings, with nothing in it but the word */
+#hero.fly { z-index: 2; pointer-events: none; } #hero.fly .flood { background: none; }
+/* painted once, all but invisible, while the visitor is still at the top */
+#how.warm .stage { position: fixed; inset: 0; visibility: visible; opacity: .004; } #how.warm :is(#slabs, #labs, .two) { opacity: 1 !important; } #how.warm .layers { background: none; }
 .layers { position: absolute; inset: 0; background: var(--day); color: var(--ink); will-change: clip-path; }
-.layers.bare { background: none; }
 .layers canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .two { position: absolute; inset: calc(var(--head-h) + 1vh) 0 calc(var(--dock-h) + var(--cut)); display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
 .way { display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: clamp(16px, 11vh, 140px) var(--gutter) clamp(24px, 9vh, 110px); transition: opacity .5s; }
 .way h3 { font-size: clamp(24px, 3.7vw, 62px); line-height: 1.35; }
-.way.dim { opacity: .36; }
+.way.dim { opacity: .6; }
 .cap { position: relative; width: 100%; min-height: 3.2em; font-size: clamp(20px, 1.95vw, 32px); font-weight: 600; line-height: 1.5; }
-.cap span.c { position: absolute; inset: 0; opacity: 0; transform: translateY(14px); transition: opacity .2s, transform .3s; text-wrap: balance; }
-.cap span.c.on { opacity: 1; transform: none; transition: opacity .45s .12s, transform .6s .12s var(--out); }
+.cap span.c { position: absolute; inset: 0; opacity: 0; transform: translateY(6px); text-wrap: balance; } /* the old line is gone at once, the new one is up within a tenth of a second */
+.cap span.c.on { opacity: 1; transform: none; transition: opacity .09s linear, transform .3s var(--out); }
 .cap span.c.last { font-weight: 600; }
 .lab { position: absolute; font-size: 17px; font-weight: 600; line-height: 20px; white-space: nowrap; transform: translate(-50%, -50%); transition: opacity .3s; }
 .lab.start { transform: translate(0, -50%); }
@@ -207,16 +211,16 @@ html[dir="ltr"] .tab { inset-inline: auto var(--gutter); }
 .tab path, .tab rect { vector-effect: non-scaling-stroke; }
 .tab .sk2 { opacity: .22; stroke-dasharray: 3 9; stroke-width: 2; }
 .tab .sk { transform-origin: 110px 66px; } .tab .gl { stroke: var(--red-hi); } .tab .gl rect { fill: var(--red-hi); }
-.tab .sk { transform: scaleY(1); } .tab.on .sk { animation: tabskin 3.6s .35s both; } .tab.on .gl { animation: tabpull 3.6s .35s both; }
-@keyframes tabpull { 0% { transform: translateY(-40px); opacity: 0; animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 20%, 36% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 64%, 76% { transform: translateY(-22px); animation-timing-function: cubic-bezier(.34, 1.3, .6, 1); } 100% { transform: translateY(-38px); opacity: 1; } }
-@keyframes tabskin { 0%, 36% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 64%, 100% { transform: scaleY(0); } }
+.tab .sk { transform: scaleY(1); } .tab.on .sk { animation: tabskin 5.4s .35s infinite both; } .tab.on .gl { animation: tabpull 5.4s .35s infinite both; }
+@keyframes tabpull { 0% { transform: translateY(-40px); opacity: 0; animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 14%, 25% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 45%, 54% { transform: translateY(-22px); animation-timing-function: cubic-bezier(.34, 1.3, .6, 1); } 70%, 88% { transform: translateY(-38px); opacity: 1; } 96%, 100% { transform: translateY(-44px); opacity: 0; } }
+@keyframes tabskin { 0%, 25% { transform: none; animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 45%, 86% { transform: scaleY(0); animation-timing-function: cubic-bezier(.65, 0, .35, 1); } 97%, 100% { transform: none; } }
 
 /* your turn: same door, same place */
 #tryit { display: flex; flex-direction: column; justify-content: center; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; }
-#tryit.on { visibility: visible; opacity: 1; transition: opacity .3s .1s; }
+#tryit.on { visibility: visible; opacity: 1; transition: opacity .3s .18s; } #tryit.on.out { transition: none; }
 #tryit h2 { font-size: clamp(34px, 4.5vw, 76px); }
 #tryit .wi { transform: translateY(165%); transition: transform .28s cubic-bezier(.7, 0, .84, 0); }
-#tryit.on .wi { transform: none; transition: transform .8s calc(.12s + var(--n) * 45ms) var(--out); }
+#tryit.on .wi { transform: none; transition: transform .8s calc(.2s + var(--n) * 45ms) var(--out); }
 #trySay { margin-top: var(--s4); min-height: 3.3em; font-size: clamp(17px, 1.45vw, 21px); max-width: 25em; text-wrap: balance; }
 .gauge { display: flex; align-items: center; gap: var(--s5); margin-top: var(--s4); }
 .gauge canvas { flex: 1; min-width: 0; width: 0; height: 64px; }
@@ -224,30 +228,29 @@ html[dir="ltr"] .tab { inset-inline: auto var(--gutter); }
 .gnum b { font-family: var(--d); font-size: clamp(34px, 3vw, 48px); line-height: 1.15; color: var(--w); font-variant-numeric: tabular-nums; direction: ltr; text-align: end; }
 html[dir="rtl"] .gnum b { text-align: right; }
 .gnum b::after { content: '%'; font-size: .5em; margin-inline-start: .12em; color: var(--mute); }
-#again { flex: none; display: none; pointer-events: auto; }
-#tryit.done #again { display: inline-flex; }
 /* the last beat: the line is straight, the light has passed, and only then the red */
-.then { margin-top: var(--s5); height: 56px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.then { margin-top: var(--s5); height: 60px; display: flex; gap: var(--s3); opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
 #tryit.on.done .then { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .45s 1.1s, transform .8s 1.1s var(--out), visibility 0s 1.1s; }
-.dl-tip { position: absolute; z-index: 3; left: 0; top: 0; padding: 0 12px; line-height: 34px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.dl-tip { position: absolute; z-index: 3; left: 0; top: 0; padding: 0 12px; line-height: 34px; border-radius: 10px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
 .dl-tip::after { content: ''; position: absolute; top: 100%; left: 50%; width: 2px; height: 24px; margin-left: -1px; background: #fff; }
-.dl.ask .dl-tip { opacity: 1; }
-#try { position: absolute; top: calc(var(--vh) * 7.85); }
+.dl.ask .dl-tip { opacity: 1; transition: opacity .35s; }
+#try { position: absolute; top: calc(var(--vh) * (.6 + (7.85 + var(--x)) * var(--hz))); }
 .tube { position: absolute; bottom: clamp(24px, 7vh, 72px); inset-inline: 0; display: flex; gap: 6px; }
 .tube i { flex: var(--seg, 1) 1 0; min-width: 0; height: 4px; border-radius: 4px; background: var(--g2); overflow: hidden; }
 .tube i::after { content: ''; display: block; height: 100%; border-radius: 4px; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: left; box-shadow: 0 0 14px #fff; }
 html[dir="rtl"] .tube i::after { transform-origin: right; }
 
 /* guide: one door, one line of light, five dents. The camera tracks along it */
-.guide { margin-top: calc(var(--vh) * -1.35); z-index: 2; background: linear-gradient(transparent calc(var(--vh) * 1.35), var(--k) 0); }
-.gpin { height: calc(var(--vh) * 4.86); } .gpin.shut { visibility: hidden; }
+.guide { --lap: calc(var(--vh) * (1.45 + .35 * var(--hz))); margin-top: calc(var(--lap) * -1); z-index: 2; background: linear-gradient(transparent var(--lap), var(--k) 0); }
+.guide { pointer-events: none; } .guide > * { pointer-events: auto; } /* it lies over the press scene while it waits: presses must go through */
+.gpin { height: calc(var(--vh) * 5.25); } .gpin.shut { visibility: hidden; }
 #gstage { --dark: 1; background: rgba(6, 7, 9, var(--dark)); user-select: none; }
 .gdoor { position: absolute; inset: 0; overflow: hidden; }
 .opening .gdoor { -webkit-mask-image: linear-gradient(transparent calc(var(--gy) - var(--m)), #000 calc(var(--gy) - var(--m) * .3), #000 calc(var(--gy) + var(--m) * .3), transparent calc(var(--gy) + var(--m))); mask-image: linear-gradient(transparent calc(var(--gy) - var(--m)), #000 calc(var(--gy) - var(--m) * .3), #000 calc(var(--gy) + var(--m) * .3), transparent calc(var(--gy) + var(--m))); }
-.gdoor::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--k) 4%, rgba(6, 7, 9, .82) 16%, rgba(6, 7, 9, .25) 31%, transparent 40%, transparent calc(var(--gy) + var(--sw) * .2), rgba(6, 7, 9, .86) calc(var(--gy) + var(--sw) * .43), var(--k) calc(var(--gy) + var(--sw) * .62)); }
+.gdoor::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--k) 11%, rgba(6, 7, 9, .96) 19%, rgba(6, 7, 9, .66) 26%, rgba(6, 7, 9, .22) 33%, transparent 41%, transparent calc(var(--gy) + var(--sw) * .2), rgba(6, 7, 9, .86) calc(var(--gy) + var(--sw) * .43), var(--k) calc(var(--gy) + var(--sw) * .62)); }
 .strip { position: absolute; top: var(--gt); inset-inline-start: 0; width: calc(var(--sw) * 5); height: var(--gh); transform: translateX(var(--x, 0)); will-change: transform; }
 .strip img { width: 100%; height: 100%; }
-.strip canvas { position: absolute; top: 22%; height: 76%; width: 20%; inset-inline-start: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); } .strip canvas:nth-of-type(2) { inset-inline-start: 20%; } .strip canvas:nth-of-type(3) { inset-inline-start: 40%; }
+.strip canvas { position: absolute; top: 22%; height: 76%; width: 20%; inset-inline-start: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); } .strip canvas:nth-of-type(2) { inset-inline-start: 20%; } .strip canvas:nth-of-type(3) { inset-inline-start: 40%; } .strip canvas:nth-of-type(4) { inset-inline-start: 80%; }
 html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 .glamp { position: absolute; z-index: 1; inset-block: 0; left: -100%; width: 300%; transform: translateX(var(--lx, 0)); background: linear-gradient(90deg, rgba(6, 7, 9, .66) calc(50% - var(--sw) * 1.05), transparent calc(50% - var(--sw) * .46), transparent calc(50% + var(--sw) * .46), rgba(6, 7, 9, .66) calc(50% + var(--sw) * 1.05)); }
 .gbeam { position: absolute; z-index: 2; left: -4%; width: 108%; top: -3px; height: 6px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .8), 0 0 34px rgba(214, 230, 250, .5); visibility: hidden; pointer-events: none; }
@@ -256,7 +259,7 @@ html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 #guide .guide-head .wi { transform: translateY(165%); transition: transform .28s cubic-bezier(.7, 0, .84, 0); }
 #guide .in .guide-head .wi { transform: none; transition: transform .85s calc(var(--n) * 45ms) var(--out); }
 .dents { position: absolute; z-index: 3; inset-inline-start: 0; bottom: 0; top: calc(var(--gy) + var(--sw) * .41); width: calc(var(--sw) * 5); transform: translateX(var(--x, 0)); opacity: 0; transition: opacity .5s; --pad: min(4.6vw, 72px); }
-.in .dents { opacity: 1; }
+.gcap .dents { opacity: 1; }
 .grp { position: absolute; top: 0; inset-inline-start: calc(var(--sw) * var(--a)); width: calc(var(--sw) * var(--w) - var(--pad)); height: 32px; padding-inline-start: var(--pad); overflow: hidden; }
 .grp b { position: relative; display: inline-block; font-size: 17px; font-weight: 600; line-height: 32px; white-space: nowrap; color: var(--mute); transition: color .5s; will-change: transform; }
 /* the rule grows out of the word and ends with its group: solid where it usually works, broken where it may not */
@@ -280,23 +283,26 @@ html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 .views button[aria-pressed="true"] { color: var(--w); }
 .views { position: relative; }
 .views .thumb { position: absolute; z-index: 0; top: 5px; left: 0; height: 46px; border-radius: 12px; background: linear-gradient(#2a3037, #14171b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 14px -6px rgba(0, 0, 0, .6); transition: transform .55s var(--out), width .55s var(--out); }
-.carbox { position: relative; margin: clamp(20px, 3vw, 44px) auto 0; width: min(100%, 1240px); height: clamp(210px, 38vw, 470px); touch-action: manipulation; }
-.carbox + .hint { margin-top: 24px; }
+.carbox { position: relative; margin: clamp(20px, 3vw, 44px) auto 0; width: min(100%, 1240px); height: clamp(210px, min(38vw, 50vh), 470px); touch-action: manipulation; }
+.carbox + .hint { margin-top: 24px; } .carbox:is([data-v="front"], [data-v="rear"]) + .hint { translate: 0 20px; } /* clear of the reflection */
 .car { position: absolute; inset: 0; display: grid; place-items: center; }
 .car .zoom { transition: transform 1.1s var(--out); }
 .car .fit { position: relative; }
 .car .fit > img { width: 100%; height: 100%; -webkit-user-drag: none; user-select: none; }
 .car .fit > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* the floor gives a little of the car back */
-.car .fit > .mir { position: absolute; left: 0; top: 92.4%; transform: scaleY(-1); opacity: .2; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); } .car .fit > .mir:is(.front, .rear) { top: 94.8%; }
-/* weight: a wide soft shadow, and a tight dark one where each tyre meets the floor */
-.car .sh { position: absolute; inset: auto 1% -6%; height: 15%; background: radial-gradient(closest-side, rgba(12, 14, 17, .5), rgba(12, 14, 17, .24) 55%, transparent); }
-.car .sh i { position: absolute; top: 26%; height: 42%; width: 15.5%; left: 12.6%; background: radial-gradient(closest-side, rgba(6, 7, 9, .95), rgba(6, 7, 9, .55) 50%, transparent); } .car .sh i + i { left: auto; right: 12.4%; }
-.car .sh.side-right i { left: 12.4%; } .car .sh.side-right i + i { left: auto; right: 12.6%; }
-.car .sh:is(.front, .rear) { inset: auto 4% -3%; height: 8%; } .car .sh:is(.front, .rear) i { width: 17%; left: 4.6%; top: 14%; height: 56%; } .car .sh:is(.front, .rear) i + i { left: auto; right: 4.6%; }
-.car .p { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill-opacity .35s, stroke-opacity .35s; }
-@media (hover: hover) { .car .p:hover { fill-opacity: .16; stroke-opacity: .85; transition-duration: .1s; } }
-.car .p.on { fill-opacity: .13; stroke-opacity: 1; }
+.car .fit > .mir { position: absolute; left: 0; top: 91.4%; transform: scaleY(-1); opacity: .2; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 24%); } .car .fit > .mir:is(.front, .rear) { top: 93.7%; -webkit-mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); mask-image: linear-gradient(to top, transparent 4%, #000 5%, transparent 15%); }
+/* weight: the shadow lies on the line where the tyres meet the floor, darkest right under each one */
+.car .sh { position: absolute; inset-inline: 3%; top: 91.9%; height: 7.6%; background: radial-gradient(closest-side, rgba(12, 14, 17, .62), rgba(12, 14, 17, .34) 62%, transparent); }
+.car .sh i { position: absolute; top: 24%; height: 52%; width: 13%; left: 12.4%; background: radial-gradient(closest-side, #060709, rgba(6, 7, 9, .82) 55%, transparent); } .car .sh i + i { left: auto; right: 12.4%; }
+.car .sh:is(.front, .rear) { inset-inline: 8%; top: 94.9%; height: 3.9%; } .car .sh:is(.front, .rear) i { width: 15%; left: 2.4%; top: 16%; height: 68%; } .car .sh:is(.front, .rear) i + i { left: auto; right: 2.4%; }
+/* turning the car: a bar of light passes and leaves the next side behind it */
+.pass { position: absolute; z-index: 2; inset-block: -4% -8%; width: 5px; margin-left: -2.5px; border-radius: 5px; background: #fff; box-shadow: 0 0 12px 3px #fff, 0 0 46px 16px rgba(255, 255, 255, .75); pointer-events: none; }
+.car .p { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; outline: none; transition: fill-opacity .35s, stroke-opacity .35s; }
+/* under the pointer: a faint line, and none for a moment after a click, while the car is still moving under it */
+@media (hover: hover) { .car svg:not(.hush) .p:hover:not(.on) { fill-opacity: .06; stroke-opacity: .55; transition-duration: .1s; } }
+.car .p.on { fill-opacity: .16; stroke-opacity: 1; stroke-width: 2; }
+.car .hit { fill: none; stroke: transparent; stroke-width: 32; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; }
 .car .p:focus-visible { stroke-opacity: 1; stroke: var(--red-hi); stroke-width: 3; }
 .car .glint { pointer-events: none; mix-blend-mode: overlay; }
 .pin { position: absolute; width: 0; height: 0; pointer-events: none; }
@@ -305,10 +311,10 @@ html[dir="rtl"] .strip :is(img, canvas) { transform: scaleX(-1); }
 .pin .tag { position: absolute; left: 0; white-space: nowrap; font-weight: 600; font-size: 17px; line-height: 38px; padding: 0 14px; border-radius: 10px; background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(6, 7, 9, .25), 0 10px 22px -8px rgba(6, 7, 9, .55); }
 .pin .stem { position: absolute; left: calc(-1px * var(--z, 1)); width: calc(2px * var(--z, 1)); background: var(--red-hi); transform-origin: bottom; } .pin.under .stem { transform-origin: top; }
 .hint { min-height: 30px; margin-top: var(--s4); text-align: center; color: var(--ink); font-size: 18px; font-weight: 500; }
-.pick-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4.5vw, 80px); margin-top: clamp(32px, 4.4vw, 64px); align-items: stretch; }
+.pick-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4.5vw, 80px); margin-top: clamp(28px, 3vw, 44px); align-items: stretch; }
 .sizes { display: flex; flex-direction: column; }
 .sizes legend, .msg h3 { font-family: var(--d); font-weight: 700; font-size: clamp(22px, 2vw, 30px); line-height: 1.45; margin-bottom: var(--s4); }
-.ruler { position: relative; flex: 1; min-height: clamp(250px, 24vw, 340px); border-radius: 22px; overflow: hidden; background: linear-gradient(#23282f, #0f1215 60%, #0a0c0e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 30px 50px -30px rgba(12, 14, 17, .7); color: var(--w); }
+.ruler { position: relative; flex: 1; min-height: clamp(236px, min(24vw, 32vh), 340px); border-radius: 22px; overflow: hidden; background: linear-gradient(#23282f, #0f1215 60%, #0a0c0e); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 30px 50px -30px rgba(12, 14, 17, .7); color: var(--w); }
 .ruler canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .size { position: absolute; bottom: 0; top: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--mute); transition: color .25s; }
 .size:hover, .size[aria-pressed="true"] { color: #fff; }
@@ -334,21 +340,19 @@ html[dir="ltr"] .bubble { border-radius: 22px 22px 6px 22px; }
 .words .wrap { position: relative; }
 .score { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s5) clamp(24px, 4vw, 72px); }
 .score .n { font-family: var(--d); font-weight: 700; font-size: clamp(104px, 17vw, 270px); line-height: .92; letter-spacing: -.06em; direction: ltr; font-variant-numeric: tabular-nums; }
-.score h2 { font-size: clamp(26px, 3.2vw, 52px); }
+.score h2 { font-size: clamp(26px, 3.2vw, 52px); font-weight: 300; }
 .comb { position: relative; margin-top: clamp(8px, 1.4vw, 24px); height: clamp(72px, 8vw, 130px); }
 .comb canvas { width: 100%; height: 100%; touch-action: pan-y; }
-.clean { margin-top: var(--s5); font-family: var(--d); font-weight: 700; font-size: clamp(30px, 4.4vw, 74px); line-height: 1.4; text-wrap: balance; }
-html[lang="en"] .clean { line-height: 1.1; letter-spacing: -.035em; }
-/* every word is as large as the number of reviews that use it */
-.said { --s: 11.5vw; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5) clamp(24px, 2.4vw, 48px); margin-top: var(--s5); padding-inline-end: 44px; }
-.said dt { font-family: var(--d); font-weight: 700; font-size: max(26px, calc(var(--s) * var(--n))); line-height: 1.3; } .said dd { color: var(--mute); font-size: 16px; }
-.said div:first-child dt { line-height: 1.12; } .said div:first-child dd { color: var(--w); font-size: 18px; font-weight: 600; }
-html[lang="en"] .said { --s: 6.1vw; }
+.clean { margin-top: var(--s4); font-family: var(--d); font-weight: 300; font-size: clamp(22px, 2.5vw, 40px); line-height: 1.4; }
+.clean b { display: block; font-weight: 700; font-size: clamp(88px, 13.5vw, 212px); line-height: 1.24; }
+html[lang="en"] .clean b { line-height: 1.02; letter-spacing: -.05em; }
+/* what the reviews mention, as a quiet row */
+.said { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s4) clamp(32px, 5vw, 88px); margin-top: var(--s6); padding-inline-end: 44px; }
+.said dt { font-family: var(--d); font-weight: 700; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.4; } .said dd { color: var(--mute); font-size: 15px; }
 
 /* the light under the score does not stop: it runs down to the hours, along the page, and lands on the car */
 main { position: relative; }
 .thread { position: absolute; z-index: 3; left: 0; top: 0; width: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #fff; stroke-linecap: butt; }
-.thread .g1 { stroke: rgba(214, 230, 250, .035); stroke-width: 18; } .thread .g2 { stroke: rgba(214, 230, 250, .11); stroke-width: 8; } .thread .g3 { stroke-width: 4; }
 
 /* visit */
 .visit { padding-block: 0 clamp(32px, 4vw, 64px); }
@@ -413,7 +417,7 @@ html[lang="en"] #close h2 { line-height: 1; }
 
 .dock { display: none; }
 @media (max-width: 1100px) and (max-aspect-ratio: 1/1), (max-width: 560px) {
-  :root { --dock-h: calc(73px + env(safe-area-inset-bottom)); --head-h: 58px; }
+  :root { --dock-h: calc(73px + env(safe-area-inset-bottom)); --head-h: 58px; --hz: .78; --x: .56; }
   .nav a { display: none; }
   .dock { position: fixed; z-index: 55; inset-inline: 0; bottom: 0; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: var(--s2); padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); background: rgba(6, 7, 9, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 var(--hair); }
   .dock .btn { height: 48px; padding: 0 var(--s2); font-size: 15px; }
@@ -429,7 +433,9 @@ html[lang="en"] #close h2 { line-height: 1; }
   .hero-sub { font-size: 17px; }
   .hero-cta { justify-content: space-between; gap: var(--s3); }
   .hero-cta .btn { flex: 1; height: 56px; padding: 0 var(--s3); font-size: 16px; }
-  .rate { font-size: 13px; gap: var(--s2); } .rate b { font-size: 28px; }
+  .rate { font-size: 14px; gap: var(--s2); } .rate b { font-size: 28px; }
+  /* the section links are hidden here: this is the short way to the car */
+  .jump { display: inline-flex; align-items: center; align-self: center; min-height: 44px; margin-block: -8px -12px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(245, 247, 249, .45); text-decoration-thickness: 1px; text-underline-offset: 7px; }
   .hero-shade { background: linear-gradient(rgba(6, 7, 9, .6), rgba(6, 7, 9, .2) 26%, transparent 38%, transparent 58%, rgba(6, 7, 9, .82) 76%, var(--k) 94%); }
 
   .say h2 { font-size: 22px; }
@@ -452,12 +458,13 @@ html[lang="en"] #close h2 { line-height: 1; }
   .step p, #trySay { margin-top: var(--s2); }
   .tube { bottom: 22px; }
   .tab, html[dir="ltr"] .tab { flex-direction: column; align-items: start; gap: 2px; inset-inline: auto; right: 20px; top: calc(var(--head-h) * .6 + var(--film-h) - 190px); bottom: auto; width: 46vw; }
+  html[dir="ltr"] .tab { right: 12px; width: calc(46vw - 24px); } /* clear of the bright door edge */ html[dir="rtl"] .tab { width: 42vw; }
   .tab svg { width: 112px; } .tab p { font-size: 15px; line-height: 1.5; color: #c6ccd3; }
-  #tryit { justify-content: flex-start; } .then { display: none; }
+  #tryit { justify-content: flex-start; height: 272px; } .then { margin-top: var(--s2); height: 44px; } .then .btn-fill { display: none; } .then .btn { height: 44px; font-size: 15px; padding: 0 var(--s5); }
   #trySay { min-height: 3.2em; line-height: 1.6; font-size: 17px; }
-  .gauge { margin-top: var(--s1); gap: var(--s4); } .gauge canvas { height: 52px; } .gnum { font-size: 13px; }
+  .gauge { margin-top: var(--s1); gap: var(--s4); } .gauge canvas { height: 52px; } .gnum { font-size: 14px; }
 
-  .guide-head { inset-block-start: calc(var(--head-h) + 10px); } .guide-head h2 { font-size: clamp(32px, min(9vw, 4.9vh), 60px); }
+  .guide-head { inset-block-start: calc(var(--head-h) + 10px); } .guide-head h2 { font-size: clamp(32px, min(9vw, 4.9vh), 60px); } html[lang="ar"] .guide-head h2 { line-height: 1.46; }
   .dents { bottom: calc(var(--dock-h) + var(--cut)); --pad: 20px; } .dn:not(:first-of-type) { padding-inline-start: 20px; } .dn { padding-inline-end: 20px; }
   .dn h3 { font-size: clamp(25px, 7vw, 40px); } .dn p { font-size: 17px; } .grp b { font-size: 15px; }
   .glamp { opacity: .6; }
@@ -473,13 +480,13 @@ html[lang="en"] #close h2 { line-height: 1; }
   .score .n { font-size: 38vw; }
   .visit-grid { grid-template-columns: minmax(0, 1fr); }
   .week { --lab: 5.4rem; font-size: 16px; }
-  .words { padding-block: 72px 40px; } .said, html[lang="en"] .said { --s: 23vw; display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--s3) var(--s7); margin-top: var(--s4); padding-inline-end: 32px; } .said div:first-child { grid-column: 1 / -1; } .said dt { font-size: max(27px, calc(var(--s) * var(--n))); } .said dd { font-size: 14px; } .said div:first-child dd { font-size: 16px; } html[lang="en"] .said { --s: 11vw; } html[lang="en"] .said dt { font-size: max(23px, calc(var(--s) * var(--n))); } .clean, .visit h2, .about { padding-inline-end: 32px; }
+  .words { padding-block: 72px 40px; } .said { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--s3) var(--s8); padding-inline-end: 32px; } .clean b { font-size: 26vw; } html[lang="en"] .clean b { font-size: 25vw; } .clean, .visit h2, .about { padding-inline-end: 32px; }
   .open-now { margin-bottom: var(--s4); }
   .hours-text { flex-direction: column; } .days { margin-top: 44px; }
   #close { min-height: calc(var(--vh) - var(--cut) - var(--dock-h)); }
   /* the whole poster rests in one screen: words, car, call */
   .close-in { gap: 47vw; padding-block: 28px var(--s4); }
-  .foot { margin-top: var(--s4); font-size: 13px; gap: var(--s1); }
+  .foot { margin-top: var(--s4); font-size: 13px; gap: var(--s1); color: #b9c0c8; }
   .close-row { gap: var(--s3); } .close-act { gap: var(--s2); }
   .end img { inset: calc(50% - 88px - 78.4vw) 0 auto; height: auto; aspect-ratio: 780 / 1200; -webkit-mask-image: linear-gradient(#000 66%, transparent 94%); mask-image: linear-gradient(#000 66%, transparent 94%); }
   html[dir="rtl"] .score .n { text-align: right; }
@@ -493,13 +500,13 @@ html[lang="en"] #close h2 { line-height: 1; }
 /* a phone on its side */
 @media (max-width: 1000px) and (min-width: 561px) { .nav a { display: none; } }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  :root { --head-h: 52px; }
+  :root { --head-h: 52px; --x: 0; }
   .hero-in { padding-top: calc(var(--bar-h) + var(--head-h)); padding-bottom: calc(var(--s4) + var(--cut)); } .hero-sub { font-size: 16px; } .hero-cta .btn { height: 48px; }
   .step h2, #tryit h2 { font-size: 30px; } .step p, #trySay { margin-top: var(--s1); font-size: 16px; line-height: 1.6; } .gauge { margin-top: 0; } .gauge canvas { height: 48px; } .tube { bottom: 14px; } .tab { display: none; }
   .way { padding-top: 6px; padding-bottom: 6px; } .way h3 { font-size: 21px; } .cap { min-height: 1.6em; font-size: 16px; } .lab { font-size: 13px; }
   .guide-head { inset-block-start: 56px; } .guide-head h2 { font-size: 28px; } .dn p { font-size: 15px; line-height: 1.5; } #close .btn-xl { height: 60px; }
 }
-@media (max-width: 380px) { .dock .btn { gap: 6px; font-size: 14px; } .rate span { font-size: 12px; } }
+@media (max-width: 380px) { .dock .btn { gap: 6px; font-size: 14px; } .rate span { font-size: 13px; } }
 
 /* finished story as stills: reduced motion and the ?t harness */
 .still .scene { height: auto; }
@@ -523,7 +530,7 @@ html[lang="en"] #close h2 { line-height: 1; }
 .still .inside { position: relative; padding: var(--sec) var(--gutter) 0; }
 .still .inside .film, .still .tube, .still .tab svg, .still #try { display: none; }
 .still .steps, html[dir="ltr"].still .inside .steps { position: static; width: auto; height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s6) var(--s4); }
-.still .guide { margin-top: var(--sec); background: none; } .still .gpin { height: auto; } .still #gstage { position: relative; height: auto; background: none; } .still :is(.gdoor, .gbeam) { display: none; } .still .guide-head { position: static; } .still #guide .guide-head .wi { transform: none; }
+.still .guide { margin-top: var(--sec); background: none; } .still .verdict { margin-top: 40px; } .still .gpin { height: auto; } .still #gstage { position: relative; height: auto; background: none; } .still :is(.gdoor, .gbeam) { display: none; } .still .guide-head { position: static; } .still #guide .guide-head .wi { transform: none; }
 .still .dents { position: static; transform: none; width: auto; opacity: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s6) var(--s4); padding: var(--s5) var(--gutter) 0; } .still .dents .grp { display: none; }
 .still .dn { position: static; width: auto; padding: 0; } .still .dn :is(h3, p) { opacity: 1; } .still .dn .sp { display: block; aspect-ratio: 1 / 1.05; border-radius: 18px; margin-bottom: var(--s4); background: url(assets/guide/m/0.webp) calc(var(--i) * 25%) 62% / 500% auto var(--g1); }
 .still .dn .sg { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 600; color: var(--mute); }
@@ -536,6 +543,8 @@ html[lang="en"] #close h2 { line-height: 1; }
 .still .step p { opacity: 1; }
 .still .wi, .still .step .wi { transform: none !important; transition: none; }
 .opener { position: absolute; inset: 0; }
+/* a short phone has no room for the second link: the paragraph would climb onto the light lines */
+@media (max-width: 560px) and (max-height: 700px) { .jump { display: none; } }
 </style>
 </head>
 <body>
@@ -596,6 +605,7 @@ html[lang="en"] #close h2 { line-height: 1; }
                 <a class="btn btn-fill mag" data-wa href="https://wa.me/966557809155" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسل صورة الصدمة</span><span class="en">Send a photo</span></a>
                 <p class="rate"><b>4.7</b><span><span class="ar">من 626 تقييم<br>على خرائط قوقل</span><span class="en">from 626 reviews<br>on Google Maps</span></span></p>
               </div>
+              <a class="jump" href="#pick" data-hi><span class="ar">حدد مكان الصدمة</span><span class="en">Mark where the dent is</span></a>
             </div>
           </div>
         </div>
@@ -632,11 +642,10 @@ html[lang="en"] #close h2 { line-height: 1; }
           <div class="gauge">
             <canvas id="gauge" aria-hidden="true"></canvas>
             <p class="gnum"><b id="gnum">0</b><span class="ar">استقامة الضوء</span><span class="en">Line straightened</span></p>
-            <button class="btn btn-line btn-sm" type="button" id="again"><span class="ar">من جديد</span><span class="en">Again</span></button>
           </div>
-          <div class="then"><a class="btn btn-fill mag" data-wa href="https://wa.me/966557809155" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسل صورة صدمتك</span><span class="en">Send your dent</span></a></div>
+          <div class="then"><a class="btn btn-fill mag" data-wa href="https://wa.me/966557809155" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span class="ar">أرسل صورة صدمتك</span><span class="en">Send your dent</span></a><button class="btn btn-line" type="button" id="again"><span class="ar">من جديد</span><span class="en">Again</span></button></div>
         </div>
-        <div class="steps" aria-hidden="true"><div class="tube" id="tube"><i></i><i style="--seg:1.4"></i><i style="--seg:2"></i><i style="--seg:1.2"></i></div></div>
+        <div class="steps" aria-hidden="true"><div class="tube" id="tube"><i></i><i style="--seg:1.8"></i><i style="--seg:2"></i><i style="--seg:1.2"></i></div></div>
       </div>
       <div class="layers" id="layers">
         <canvas id="slabs" role="img" aria-label="مقطعان لصاج السيارة: معجون وطبقات جديدة فوق الحديد المنثني، مقابل حديد يرجع لمكانه بنفس البوية"></canvas>
@@ -659,7 +668,7 @@ html[lang="en"] #close h2 { line-height: 1; }
   <section class="guide" id="guide">
     <div class="scene gpin" id="gpin">
       <div class="stage" id="gstage">
-        <div class="gdoor" id="gdoor" aria-hidden="true"><div class="strip" id="strip"><img alt="" draggable="false"><canvas></canvas><canvas></canvas><canvas></canvas></div><i class="glamp" id="glamp"></i></div>
+        <div class="gdoor" id="gdoor" aria-hidden="true"><div class="strip" id="strip"><img alt="" draggable="false"><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas></div><i class="glamp" id="glamp"></i></div>
         <i class="gbeam" id="gbeam" aria-hidden="true"></i>
         <div class="wrap guide-head"><h2 data-words><span class="ar">أي صدمة ينفع لها الشفط؟</span><span class="en">Which dents does it work for?</span></h2></div>
         <div class="dents" id="dents"></div>
@@ -704,13 +713,13 @@ html[lang="en"] #close h2 { line-height: 1; }
         <h2 data-words><span class="ar">من 5، و626 تقييم على خرائط قوقل.</span><span class="en">Out of 5, from 626 reviews on Google Maps.</span></h2>
       </div>
       <div class="comb"><canvas id="comb" aria-hidden="true"></canvas></div>
-      <p class="clean"><span class="ar">العملاء يقولون عن الشغل:&nbsp;نظيف.</span><span class="en">Customers call the work&nbsp;clean.</span></p>
+      <p class="clean"><span class="ar">العملاء يقولون عن الشغل: <b>نظيف.</b></span><span class="en">Customers call the work <b>clean.</b></span></p>
       <dl class="said">
-        <div style="--n:1"><dt><span class="ar">الشغل</span><span class="en">Workmanship</span></dt><dd><span class="ar">في 192 تقييم</span><span class="en">in 192 reviews</span></dd></div>
-        <div style="--n:.36"><dt><span class="ar">الباب</span><span class="en">Doors</span></dt><dd><span class="ar">في 14 تقييم</span><span class="en">in 14 reviews</span></dd></div>
-        <div style="--n:.345"><dt><span class="ar">الوكالة</span><span class="en">Dealership</span></dt><dd><span class="ar">في 13 تقييم</span><span class="en">in 13 reviews</span></dd></div>
-        <div style="--n:.26"><dt><span class="ar">دقيق</span><span class="en">Precise</span></dt><dd><span class="ar">في 7 تقييمات</span><span class="en">in 7 reviews</span></dd></div>
-        <div style="--n:.245"><dt><span class="ar">إتقان</span><span class="en">Mastery</span></dt><dd><span class="ar">في 6 تقييمات</span><span class="en">in 6 reviews</span></dd></div>
+        <div><dt><span class="ar">الشغل</span><span class="en">Workmanship</span></dt><dd><span class="ar">في 192 تقييم</span><span class="en">in 192 reviews</span></dd></div>
+        <div><dt><span class="ar">الباب</span><span class="en">Doors</span></dt><dd><span class="ar">في 14 تقييم</span><span class="en">in 14 reviews</span></dd></div>
+        <div><dt><span class="ar">الوكالة</span><span class="en">Dealership</span></dt><dd><span class="ar">في 13 تقييم</span><span class="en">in 13 reviews</span></dd></div>
+        <div><dt><span class="ar">دقيق</span><span class="en">Precise</span></dt><dd><span class="ar">في 7 تقييمات</span><span class="en">in 7 reviews</span></dd></div>
+        <div><dt><span class="ar">إتقان</span><span class="en">Mastery</span></dt><dd><span class="ar">في 6 تقييمات</span><span class="en">in 6 reviews</span></dd></div>
       </dl>
     </div>
   </section>
@@ -892,7 +901,7 @@ html[lang="en"] #close h2 { line-height: 1; }
         const lw = 92, hw = Math.min((w - 40 - lw) / 2, 250), half = H / 2, way = $('#wayA'), cp = $('#capA'), hd = cp.offsetTop + cp.offsetHeight; S.hw = hw; S.t = clamp(.44, hw > 160 ? 1.2 : .86, (half - hd - 38) / 244); S.mid = false; const cx = rtl ? 20 + hw : w - 20 - hw, y = hd + 24 + 96 * S.t;
         S.a = { x: cx, y: top + y }; S.b = { x: cx, y: top + half + y };
       }
-      this.place(); this.q = -1; this.draw();
+      this.place(); this.q = -1; this.kk = ''; this.draw();
     },
     T: { clear: 12, paint: 17, primer: 13, metal: 40 },
     place() { /* names fan out from the edge of the cut */
@@ -917,10 +926,21 @@ html[lang="en"] #close h2 { line-height: 1; }
       x.lineWidth = 1; x.strokeStyle = 'rgba(12,14,17,.4)'; S.lead.forEach(([ax, ay, bx, by]) => { const b = bx(), m = lerp(ax, b, .42); x.beginPath(); x.moveTo(ax, ay); x.lineTo(m, ay); x.lineTo(lerp(m, b, .8), by); x.lineTo(b, by); x.stroke(); });
       const nn = ss(.62, .72, qa); $$('.lab[data-k=new]', labBox).forEach(l => l.style.opacity = nn);
       if (nn > 0) { const [ax, ay, bx] = S.nl, by = S.a.y - 19 * S.t, m = lerp(ax, bx, .42); x.globalAlpha = nn; x.beginPath(); x.moveTo(ax, ay); x.lineTo(m, ay); x.lineTo(lerp(m, bx, .8), by); x.lineTo(bx, by); x.stroke(); x.globalAlpha = 1; }
-      this.slab(S.a, 0, qa); this.slab(S.b, 1, qb);
+      const mv = qb > 0 ? 1 : 0; /* one of the two always stands still: that one is kept as a picture */
+      this.rest(1 - mv, mv ? qa : qb, !mv); this.slab(mv ? S.b : S.a, mv, mv ? qb : qa); if (!mv) x.drawImage(this.kc, 0, 0, this.w, this.h);
       const pa = p < .06 ? 0 : 1, pb = p > .6;
       if (!still) { $('#wayA').classList.toggle('dim', p > .6 && p < .93); $('#wayB').classList.toggle('dim', p > .06 && p < .58); }
       cap($('#capA'), !pa ? 0 : qa < .17 ? 1 : qa < .38 ? 2 : qa < .56 ? 3 : qa < .96 ? 4 : 5); cap($('#capB'), !pb ? 0 : qb < .45 ? 1 : qb < .86 ? 2 : 3);
+    },
+    /* the slab at rest, drawn once */
+    rest(kind, q, late) {
+      const { S, r } = this, c = this.kc || (this.kc = document.createElement('canvas')), key = [kind, q, c === this.kc && this.c.width, this.c.height, S.a.x, S.a.y].join(); if (this.kk !== key) { this.kk = key; c.width = this.c.width; c.height = this.c.height; const x = this.x; this.x = c.getContext('2d'); this.x.setTransform(r, 0, 0, r, 0, 0); this.slab(kind ? S.b : S.a, kind, q); this.x = x; }
+      if (!late) this.x.drawImage(c, 0, 0, this.w, this.h);
+    },
+    /* every stage is painted once out of sight while the visitor is still at the top, so no step has to wait for its brushes */
+    warm(then) {
+      const L = [.08, .13, .2, .26, .3, .36, .4, .44, .48, .53, .57, .64, .72, .82, .9, .97], c = document.createElement('canvas'), idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 900 }) : f => setTimeout(f, 60);
+      const go = () => { const p = L.shift(); if (p === undefined || !this.S) { c.width = c.height = 0; return then && idle(then); } const { r, S, x } = this; if (c.width !== this.c.width || c.height !== this.c.height) { c.width = this.c.width; c.height = this.c.height; } this.x = c.getContext('2d'); this.x.setTransform(r, 0, 0, r, 0, 0); this.x.clearRect(0, 0, this.w, this.h); this.slab(S.a, 0, seg(p, .06, .57)); this.slab(S.b, 1, seg(p, .6, .92)); this.x = x; if (window.createImageBitmap) createImageBitmap(c).then(b => { b.close(); idle(go); }).catch(() => idle(go)); else idle(go); }; idle(go);
     },
     slab(o, kind, q) {
       const { x, S, T } = this, hw = S.hw, t = S.t, N = 72, Dp = 66 * t, sg = .27, sz = .5, Hc = 270 * t, kz = .55;
@@ -955,7 +975,11 @@ html[lang="en"] #close h2 { line-height: 1; }
       const flatTop = !kind && (fill > .9), dd = kind ? d : (fill > 0 ? 1 - ss(.3, 1, fill) : 1);
       /* the hollow is shaded from the slope of the metal: opaque little facets, so no seams show */
       const FG = [[0, 82, 92, 104], [.34, 42, 48, 56], [.75, 21, 24, 29], [1, 11, 13, 16]], fgAt = y => { const f = clamp(0, 1, (y - sky) / (fr + Dp - sky)); let i = 0; while (i < 2 && FG[i + 1][0] < f) i++; const a = FG[i], b = FG[i + 1], k = (f - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(n => lerp(a[n], b[n], k)); };
-      const hs = kind ? top : H0, shade = amt => { if (amt < .01) return; const M = S.mid ? 72 : 48, Z = S.mid ? 20 : 14, e = .01; for (let j = Z - 1; j >= 0; j--) for (let i = 0; i < M; i++) { const u0 = -.95 + 1.9 * i / M, u1 = u0 + 1.9 / M, z0 = j / Z, z1 = (j + 1) / Z, um = (u0 + u1) / 2, zm = (z0 + z1) / 2, du = (hs(um + e, zm) - hs(um - e, zm)) / (2 * e * Dp), dz = (hs(um, zm + e) - hs(um, Math.max(0, zm - e))) / (2 * e * Dp), v = (du * -.17 + dz * .16 - Math.hypot(du, dz) * .05) * amt; if (Math.abs(v) < .008) continue; const a = P(u0, top(u0, z0), z0), b = P(u1, top(u1, z0), z0), c = P(u1, top(u1, z1), z1), d = P(u0, top(u0, z1), z1); x.beginPath(); x.moveTo(a[0], a[1] + .7); x.lineTo(b[0] + .7, b[1] + .7); x.lineTo(c[0] + .7, c[1]); x.lineTo(d[0], d[1]); x.closePath(); const q = fgAt((a[1] + d[1]) / 2), m = Math.min(.6, v > 0 ? v : -v * 1.7), t = v > 0 ? [176, 194, 214] : [0, 0, 0]; x.fillStyle = `rgb(${q.map((n, i) => Math.round(lerp(n, t[i], m)))})`; x.fill(); } };
+      const hs = kind ? top : H0, shade = amt => { /* one band of light and dark per depth, each a continuous run from side to side: no cells, no seams */
+        if (amt < .01) return; const M = S.mid ? 44 : 34, Z = Math.round(clamp(26, 64, (fr - sky) / 2)), e = .012, row = z => us.map(u => P(u, top(u, z), z)); let far = row(1);
+        for (let j = Z - 1; j >= 0; j--) { const z0 = j / Z, zm = (j + .5) / Z, near = row(z0), l = P(-1, 0, zm)[0], g = x.createLinearGradient(l, 0, P(1, 0, zm)[0], 0);
+          for (let i = 0; i <= M; i++) { const u = -1 + 2 * i / M, du = (hs(u + e, zm) - hs(u - e, zm)) / (2 * e * Dp), dz = (hs(u, zm + e) - hs(u, zm - e)) / (2 * e * Dp), v = (du * -.17 + dz * .16 - Math.hypot(du, dz) * .05) * amt, q = fgAt(P(u, top(u, zm), zm)[1]), m = Math.min(.6, v > 0 ? v : -v * 1.7), t = v > 0 ? [176, 194, 214] : [0, 0, 0]; g.addColorStop(i / M, `rgb(${q.map((n, k) => lerp(n, t[k], m).toFixed(1))})`); }
+          x.fillStyle = g; x.beginPath(); near.forEach((p, i) => i ? x.lineTo(p[0], p[1] + .9) : x.moveTo(p[0], p[1] + .9)); for (let i = N; i >= 0; i--) x.lineTo(far[i][0], far[i][1]); x.closePath(); x.fill(); far = near; } };
       const tubes = (amt, al, from = -2, to = 2) => { [[.13, .045], [.42, .05], [.74, .055]].forEach(([z0, wz], n) => {
         const gs = u => amt * [1, .7, .34][n] * Math.exp(-(u * u) / (2 * (sg * .9) ** 2)), zz = (u, z) => z0 + (z - z0) * (1 - .42 * gs(u)) + .035 * gs(u) - (kind && bump ? bump * .5 * Math.exp(-((u - tipx) ** 2) / .01) * [1, .3, 0][n] : 0);
         const rib = w => { x.beginPath(); us.forEach((u, i) => { const q = P(clamp(from, to, u), top(u, z0 - w), zz(u, z0 - w)); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); for (let i = N; i >= 0; i--) { const u = us[i], q = P(clamp(from, to, u), top(u, z0 + w), zz(u, z0 + w)); x.lineTo(q[0], q[1]); } x.closePath(); x.fill(); };
@@ -989,26 +1013,57 @@ html[lang="en"] #close h2 { line-height: 1; }
 
       if (!kind) this.tools(o, q, P, top, t, { sand, fill, flat, pr, co, cl });
     },
-    rod(o, y, ux, k, P) { /* slim steel tool, the one red thing in the drawing */
-      const { x, S } = this, t = S.t, v = .62, c = P(ux, y, 0), w = 11 * t, sd = S.mid ? Math.sign(o.x - this.w / 2) : isAr() ? -1 : 1, far = Math.max(0, sd > 0 ? this.w - o.x : o.x) + 60 * t, up = io(seg(k, .55, 1)), X = c[0] + sd * far * (1 - outC(seg(k, 0, .72))), Y = c[1] + w * .55 + 30 * t * (1 - up);
-      x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
-      const path = () => { x.beginPath(); x.moveTo(X, Y); x.bezierCurveTo(X, Y + 34 * t * v, X + sd * 14 * t, Y + 46 * t * v, X + sd * 52 * t, Y + 54 * t * v); x.lineTo(X + sd * 250 * t, Y + 92 * t * v); };
-      path(); x.strokeStyle = '#6d0f0a'; x.lineWidth = w + 2.4; x.stroke(); path(); x.strokeStyle = '#d8231b'; x.lineWidth = w; x.stroke(); x.save(); x.translate(-1.6 * t, -2 * t); path(); x.strokeStyle = 'rgba(255,190,180,.75)'; x.lineWidth = w * .2; x.stroke(); x.restore();
-      x.beginPath(); x.moveTo(X + sd * 196 * t, Y + 81.5 * t * v); x.lineTo(X + sd * 268 * t, Y + 95.5 * t * v); x.strokeStyle = '#0c0e11'; x.lineWidth = 24 * t; x.stroke(); x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 2; x.beginPath(); x.moveTo(X + sd * 200 * t, Y + (81.5 * v - 6.5) * t); x.lineTo(X + sd * 264 * t, Y + (95.5 * v - 6.5) * t); x.stroke(); x.restore();
+    /* the same tool as in the film of the door: a chrome rod with a bent tip and a red ribbed grip */
+    rod(o, y, ux, k, P) {
+      const { x, S } = this, t = S.t, v = .62, c = P(ux, y, 0), w = 12 * t, sd = S.mid ? Math.sign(o.x - this.w / 2) : isAr() ? -1 : 1, room = Math.max(0, sd > 0 ? this.w - o.x : o.x), far = room + 60 * t, up = io(seg(k, .55, 1)), fall = S.mid ? .09 : .19, X = c[0] + sd * far * (1 - outC(seg(k, 0, .72))), Y = c[1] + w * .5 + (S.mid ? 16 : 30) * t * (1 - up);
+      /* the centre line, walked in even steps, with the side that faces the light */
+      const raw = []; for (let i = 0; i <= 26; i++) { const a = i / 26, b = 1 - a; raw.push([X + sd * (3 * b * a * a * 14 + a ** 3 * 52) * t, Y + (3 * b * b * a * 30 + 3 * b * a * a * 46 + a ** 3 * 54) * t * v]); } const L = room + far, e = raw[26]; for (let s = 4 * t; s < L; s += 4 * t) raw.push([e[0] + sd * s, e[1] + s * fall * v]);
+      const at = [0]; raw.forEach((p, i) => { if (i) at.push(at[i - 1] + Math.hypot(p[0] - raw[i - 1][0], p[1] - raw[i - 1][1])); }); const nr = raw.map((p, i) => { const a = raw[Math.max(0, i - 1)], b = raw[Math.min(raw.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, tx = (b[0] - a[0]) / d, ty = (b[1] - a[1]) / d; return sd < 0 ? [-ty, tx] : [ty, -tx]; });
+      const run = (a, b, off, lw, col) => { x.beginPath(); let on = 0; raw.forEach((p, i) => { if (at[i] < a || at[i] > b) return; const q = [p[0] + nr[i][0] * off, p[1] + nr[i][1] * off]; on++ ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); }); x.lineWidth = lw; x.strokeStyle = col; x.stroke(); };
+      const chrome = (a, b, w) => [[0, w + 2.2, '#0c0e11'], [0, w, '#343c45'], [.2, w * .6, '#929ca6'], [.24, w * .4, '#dfe4e9'], [.27, w * .2, '#ffffff'], [-.08, w * .17, '#0e1115'], [-.33, w * .15, '#b4bec8']].forEach(([f, lw, col]) => run(a, b, f * w, lw, col));
+      x.save(); x.lineJoin = 'round'; const g0 = 92 * t, g1 = 166 * t; x.lineCap = 'butt'; chrome(g1 - 4, 1e5, w * .62); x.lineCap = 'round'; chrome(0, g0 + 4, w);
+      /* grip: ring after ring, each rounded and lit from above */
+      const gw = 19 * t, n = 13, st = (g1 - g0) / n, ring = s => { let i = at.findIndex(d => d >= s); i = Math.max(1, i); const f = (s - at[i - 1]) / (at[i] - at[i - 1] || 1), p = [lerp(raw[i - 1][0], raw[i][0], f), lerp(raw[i - 1][1], raw[i][1], f)], m = nr[i]; return [p, m]; };
+      const bar = (s, h, lw, col) => { const [p, m] = ring(s); x.beginPath(); x.moveTo(p[0] + m[0] * h, p[1] + m[1] * h); x.lineTo(p[0] - m[0] * h, p[1] - m[1] * h); x.lineWidth = lw; x.strokeStyle = col; x.stroke(); };
+      for (let i = 0; i < n; i++) bar(g0 + (i + .5) * st, gw / 2, st + 2.4, '#2a0503');
+      for (let i = 0; i < n; i++) { const s = g0 + (i + .5) * st, [p, m] = ring(s), h = gw / 2 + st / 2, g = x.createLinearGradient(p[0] + m[0] * h, p[1] + m[1] * h, p[0] - m[0] * h, p[1] - m[1] * h); g.addColorStop(0, '#d8231b'); g.addColorStop(.2, '#ff8d82'); g.addColorStop(.36, '#e22d23'); g.addColorStop(.7, '#b01912'); g.addColorStop(1, '#5a0c07'); bar(s, gw / 2, st * .8, g); }
+      x.restore();
     },
+    /* the tools of the usual way stand in the same space as the slab: same eye point, same light from above */
     tools(o, q, P, top, t, s) {
-      const { x, S } = this; x.save(); x.lineJoin = 'round'; x.lineCap = 'round';
-      const block = (u, al) => { const c = P(u, 0, .14), y = c[1] - 5 * t + (s.flat || s.sand < 1 ? 0 : 0), w = 74 * t, h = 34 * t; x.globalAlpha = al; const g = x.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, '#4b545e'); g.addColorStop(1, '#1b1f24'); x.fillStyle = g; x.strokeStyle = '#0c0e11'; x.lineWidth = 1.6; x.beginPath(); x.roundRect(c[0] - w, y - h, w * 2, h, [16 * t, 16 * t, 2, 2]); x.fill(); x.stroke(); x.fillStyle = '#b08d57'; x.beginPath(); x.rect(c[0] - w - 2, y, w * 2 + 4, 6 * t); x.fill(); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(c[0] - w + 14 * t, y - h + 5 * t); x.lineTo(c[0] + w - 14 * t, y - h + 5 * t); x.stroke();
-        x.fillStyle = 'rgba(75,83,93,.55)'; for (let i = 0; i < 26; i++) { const a = (rnd(i) + q * 9) % 1, dir = i % 2 ? 1 : -1; x.globalAlpha = al * (1 - a) * .8; x.beginPath(); x.arc(c[0] + dir * (w + a * 60 * t), y + 4 * t - Math.sin(a * 2.4) * (12 + rnd(i + 40) * 34) * t, (1 + rnd(i + 7) * 1.500) * t, 0, 7); x.fill(); } };
+      const { x, S } = this, hw = S.hw, INK = '#0c0e11'; x.save(); x.lineJoin = 'round'; x.lineCap = 'round';
+      const poly = p => { x.beginPath(); p.forEach((a, i) => i ? x.lineTo(a[0], a[1]) : x.moveTo(a[0], a[1])); x.closePath(); }, lin = (a, b, c, d, L) => { const g = x.createLinearGradient(a, b, c, d); L.forEach(([k, col]) => g.addColorStop(k, col)); return g; };
+      const hull = p => { p = [...p].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = l => { const r = []; l.forEach(c => { while (r.length > 1) { const a = r[r.length - 2], b = r[r.length - 1]; if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) <= 0) r.pop(); else break; } r.push(c); }); r.pop(); return r; }; return [...half(p), ...half(p.reverse())]; };
+      /* a length of pressed foam: its outline at the front, carried back into the depth of the slab */
+      const bar = (u, w, h0, h1, z0, z1, r, over, front) => { const O = [], R = r / hw; O.push([u - w, h0]); for (let i = 0; i <= 8; i++) { const a = Math.PI / 2 * i / 8; O.push([u - w + R - R * Math.cos(a), h1 - r + r * Math.sin(a)]); } for (let i = 0; i <= 8; i++) { const a = Math.PI / 2 * i / 8; O.push([u + w - R + R * Math.sin(a), h1 - r + r * Math.cos(a)]); } O.push([u + w, h0]); const A = O.map(([a, h]) => P(a, h, z0)), B = O.map(([a, h]) => P(a, h, z1)); poly(hull([...A, ...B])); x.fillStyle = over(A, B); x.fill(); x.strokeStyle = INK; x.lineWidth = 1.6; x.stroke(); poly(A); x.fillStyle = front(A); x.fill(); x.lineWidth = 1; x.strokeStyle = 'rgba(12,14,17,.55)'; x.stroke(); return [A, B]; };
+      const block = (u, al) => { const w = .25, z0 = .14, z1 = .46, h = 3 * t, a = P(u - w, h, z0), b = P(u + w, h, z0), sh = P(u, 0, .3); x.globalAlpha = al;
+        x.save(); x.translate(sh[0], sh[1] + 5 * t); x.scale(1, .34); const g = x.createRadialGradient(0, 0, hw * .08, 0, 0, hw * .36); g.addColorStop(0, 'rgba(6,7,9,.62)'); g.addColorStop(.62, 'rgba(6,7,9,.36)'); g.addColorStop(1, 'rgba(6,7,9,0)'); x.fillStyle = g; x.fillRect(-hw * .4, -hw * .4, hw * .8, hw * .8); x.restore();
+        bar(u, w, h, h + 7 * t, z0, z1, 1, () => '#a5834e', () => lin(0, a[1] - 7 * t, 0, a[1], [[0, '#d9b67c'], [1, '#9a7843']])); x.fillStyle = 'rgba(70,48,18,.5)'; for (let i = 0; i < 34; i++) { x.fillRect(lerp(a[0], b[0], rnd(i + 3)), a[1] - rnd(i + 51) * 6 * t, 1.1, 1.1); }
+        const [A] = bar(u, w * .985, h + 7 * t, h + 34 * t, z0, z1, 12 * t, (A, B) => lin(0, B[9][1], 0, A[9][1], [[0, '#8b96a1'], [.4, '#667079'], [1, '#414a53']]), A => lin(0, A[9][1], 0, a[1] - 7 * t, [[0, '#4d5761'], [.35, '#2c333a'], [1, '#14171b']]));
+        x.beginPath(); A.slice(3, 16).forEach((p, i) => i ? x.lineTo(p[0], p[1] + 1.4) : x.moveTo(p[0], p[1] + 1.4)); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.2; x.stroke(); /* a groove for the fingers */ const gy = lerp(A[9][1], a[1] - 7 * t, .52); x.beginPath(); x.moveTo(a[0] + 12 * t, gy); x.lineTo(b[0] - 12 * t, gy); x.lineWidth = 3.4 * t; x.strokeStyle = '#0e1114'; x.stroke(); x.beginPath(); x.moveTo(a[0] + 12 * t, gy + 2.3 * t); x.lineTo(b[0] - 12 * t, gy + 2.3 * t); x.lineWidth = 1; x.strokeStyle = 'rgba(255,255,255,.22)'; x.stroke();
+        /* dust, thrown out low on both sides */
+        for (let i = 0; i < 30; i++) { const k = (rnd(i) + q * 9) % 1, d = i % 2 ? 1 : -1, z = lerp(z0, z1, rnd(i + 70)), e = P(u + d * w, h, z), R = (2 + 9 * k) * (.6 + rnd(i + 7)) * t, X = e[0] + d * k * (30 + 50 * rnd(i + 20)) * t, Y = e[1] - Math.sin(k * 2.2) * (6 + rnd(i + 40) * 20) * t, m = x.createRadialGradient(X, Y, 0, X, Y, R); m.addColorStop(0, `rgba(120,126,132,${.5 * (1 - k)})`); m.addColorStop(1, 'rgba(120,126,132,0)'); x.fillStyle = m; x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); } };
       const live = (a, b, e = .02) => ss(a - e, a + .015, q) * (1 - ss(b - .005, b + e, q));
-      if (q > 0 && q < .19) block(Math.sin(q * 95) * .3, live(.02, .165)); if (q > .39 && q < .57) block(Math.sin(q * 95) * .34, live(.41, .54));
-      if (q > .19 && q < .4) { const al = live(.205, .375), u = lerp(-.7, .72, clamp(0, 1, s.fill * 1.15)), c = P(u, 14 * t * (1 - s.flat), .08); x.globalAlpha = al; x.translate(c[0], c[1]); x.rotate(.42); if (!S.mid) x.scale(.78, .78); x.fillStyle = '#c4ccd4'; x.strokeStyle = '#0c0e11'; x.lineWidth = 1.600; x.beginPath(); x.moveTo(-34 * t, 0); x.lineTo(34 * t, 0); x.lineTo(20 * t, -56 * t); x.lineTo(-20 * t, -56 * t); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#23282e'; x.beginPath(); x.roundRect(-11 * t, -124 * t, 22 * t, 72 * t, 10 * t); x.fill(); x.stroke(); }
-      const gun = (f, al, col) => { const c = P(clamp(-1.05, 1.05, f - .1), 0, .1), gk = S.mid ? 1 : .62; x.save(); x.globalAlpha = al; x.translate(c[0], c[1]); x.scale(gk, gk); x.translate(0, -92 * t);
-        const g = x.createLinearGradient(0, 0, 0, 92 * t); g.addColorStop(0, col + 'cc'); g.addColorStop(1, col + '18'); x.fillStyle = g; x.beginPath(); x.moveTo(-3 * t, 6 * t); x.lineTo(3 * t, 6 * t); x.lineTo(58 * t, 92 * t); x.lineTo(-58 * t, 92 * t); x.closePath(); x.fill(); x.fillStyle = col; for (let i = 0; i < 46; i++) { const a = (rnd(i) + q * 14) % 1, b = (rnd(i + 60) - .5) * 2; x.globalAlpha = al * .75 * (1 - a * .6); x.beginPath(); x.arc(b * 58 * t * a, 8 * t + a * 84 * t, (.8 + rnd(i + 9)) * t, 0, 7); x.fill(); }
-        x.globalAlpha = al; x.scale(t, t); x.lineWidth = 1.6 / t; x.strokeStyle = '#0c0e11'; const b = x.createLinearGradient(-20, 0, 30, 0); b.addColorStop(0, '#eef1f4'); b.addColorStop(1, '#8b949e'); x.fillStyle = b;
-        x.beginPath(); x.moveTo(-8, 4); x.lineTo(8, 4); x.lineTo(12, -8); x.lineTo(12, -48); x.quadraticCurveTo(12, -58, 22, -60); x.lineTo(66, -72); x.quadraticCurveTo(74, -73, 73, -64); x.lineTo(72, -58); x.lineTo(30, -44); x.lineTo(24, -20); x.lineTo(12, -14); x.lineTo(-12, -8); x.closePath(); x.fill(); x.stroke();
-        x.beginPath(); x.roundRect(-40, -46, 44, 40, 7); x.fillStyle = '#2a3037'; x.fill(); x.stroke(); x.beginPath(); x.rect(-34, -28, 32, 18); x.fillStyle = col; x.fill(); x.beginPath(); x.moveTo(22, -52); x.quadraticCurveTo(36, -36, 44, -40); x.stroke(); x.restore(); };
-      if (q > .56 && q < .71) gun(s.pr, live(.575, .685), '#8f979f'); if (q >= .7 && q < .85) gun(s.co, live(.715, .825), '#23282f'); if (q > .84) gun(s.cl, live(.855, .965), '#a9c4da'); x.restore();
+      if (q > 0 && q < .19) block(Math.sin(q * 95) * .26, live(.02, .165)); if (q > .39 && q < .57) block(Math.sin(q * 95) * .3, live(.41, .54));
+      if (q > .19 && q < .4) { const al = live(.205, .375), u = lerp(-.7, .72, clamp(0, 1, s.fill * 1.15)), c = P(u, 14 * t * (1 - s.flat), .08); x.globalAlpha = al; x.translate(c[0], c[1]); x.rotate(.42); if (!S.mid) x.scale(.78, .78); x.strokeStyle = INK; x.lineWidth = 1.6;
+        poly([[-36 * t, 0], [36 * t, 0], [17 * t, -58 * t], [-17 * t, -58 * t]]); x.fillStyle = lin(-34 * t, -20 * t, 34 * t, -34 * t, [[0, '#8f99a3'], [.3, '#f4f6f8'], [.46, '#c3cad1'], [.72, '#7e8892'], [1, '#dbe0e5']]); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-33 * t, -4 * t); x.lineTo(33 * t, -4 * t); x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 1.2; x.stroke(); x.strokeStyle = INK; x.lineWidth = 1.6;
+        x.beginPath(); x.roundRect(-14 * t, -68 * t, 28 * t, 14 * t, 3 * t); x.fillStyle = lin(-14 * t, 0, 14 * t, 0, [[0, '#6d7680'], [.35, '#eef1f4'], [1, '#5b646e']]); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-10 * t, -68 * t); x.bezierCurveTo(-15 * t, -92 * t, -14 * t, -112 * t, -11 * t, -126 * t); x.quadraticCurveTo(0, -140 * t, 11 * t, -126 * t); x.bezierCurveTo(14 * t, -112 * t, 15 * t, -92 * t, 10 * t, -68 * t); x.closePath(); x.fillStyle = lin(-14 * t, 0, 14 * t, 0, [[0, '#15181c'], [.3, '#5b656f'], [.5, '#2d343b'], [1, '#0f1215']]); x.fill(); x.stroke(); }
+      /* spray gun: aimed down at the panel, its fan landing as an oval on the painted face */
+      const gun = (f, al, col, rgb) => { const u = clamp(-1.05, 1.05, f - .1), C = P(u, 0, .44), gk = S.mid ? t : Math.min(.62 * t, (24 + 43 * t) / 150) /* clear of the caption above it */, rx = .23 * hw / (1 + .55 * .44), ry = (P(u, 0, .12)[1] - P(u, 0, .82)[1]) / 2, NX = C[0] + 34 * gk, NY = C[1] - (S.mid ? 80 : 66) * gk; x.save(); x.globalAlpha = al;
+        x.save(); x.translate(C[0], C[1]); x.scale(1, ry / rx); const w = x.createRadialGradient(0, 0, 0, 0, 0, rx); w.addColorStop(0, `rgba(${rgb},.62)`); w.addColorStop(.55, `rgba(${rgb},.3)`); w.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = w; x.fillRect(-rx * 1.2, -rx * 1.2, rx * 2.4, rx * 2.4); x.restore();
+        [[1, .1], [.8, .11], [.6, .13], [.4, .16], [.22, .2]].forEach(([k, a]) => { const E = []; for (let i = 0; i < 28; i++) { const b = i / 28 * Math.PI * 2; E.push([C[0] + Math.cos(b) * rx * k, C[1] + Math.sin(b) * ry * k]); } poly(hull([[NX, NY], ...E])); x.fillStyle = lin(NX, NY, C[0], C[1] + ry * k, [[0, `rgba(${rgb},${Math.min(1, a * 3.4)})`], [.45, `rgba(${rgb},${a * 1.1})`], [1, `rgba(${rgb},0)`]]); x.fill(); });
+        x.fillStyle = col; for (let i = 0; i < 90; i++) { const a = (rnd(i) + q * 14) % 1, b = rnd(i + 60) * Math.PI * 2, r = Math.sqrt(rnd(i + 130)); x.globalAlpha = al * .55 * (1 - a * .75); x.beginPath(); x.arc(lerp(NX, C[0] + Math.cos(b) * rx * r, a), lerp(NY, C[1] + Math.sin(b) * ry * r, a), (.5 + .8 * rnd(i + 9)) * Math.max(.8, gk), 0, 7); x.fill(); }
+        x.globalAlpha = al; x.translate(NX, NY); x.scale(gk, gk); x.rotate(-.98); const lw = 1.5 / gk; x.lineWidth = lw; x.strokeStyle = INK; const steel = (a, b) => lin(0, a, 0, b, [[0, '#cfd6dc'], [.16, '#ffffff'], [.4, '#a4aeb8'], [.62, '#4d565f'], [.8, '#39414a'], [1, '#a9b3bd']]), fs = () => { x.fill(); x.stroke(); };
+        /* hose and handle */
+        x.beginPath(); x.moveTo(66, 84); x.bezierCurveTo(72, 108, 98, 104, 122, 92); x.lineWidth = 9; x.stroke(); x.lineWidth = 9 - lw * 2; x.strokeStyle = '#3a434c'; x.stroke(); x.lineWidth = 1.6; x.strokeStyle = 'rgba(255,255,255,.4)'; x.stroke(); x.strokeStyle = INK; x.lineWidth = lw;
+        x.beginPath(); x.roundRect(59, 74, 13, 14, 2); x.fillStyle = lin(59, 0, 72, 0, [[0, '#8a949e'], [.35, '#fff'], [1, '#59626b']]); fs();
+        x.beginPath(); x.moveTo(44, 6); x.lineTo(72, 4); x.bezierCurveTo(72, 26, 76, 50, 77, 72); x.quadraticCurveTo(76, 78, 70, 78); x.lineTo(60, 78); x.quadraticCurveTo(54, 77, 54, 71); x.bezierCurveTo(54, 48, 52, 30, 44, 6); x.closePath(); x.fillStyle = lin(48, 0, 76, -4, [[0, '#6f7983'], [.28, '#f3f5f7'], [.5, '#aab4bd'], [1, '#4a535c']]); fs();
+        /* trigger */ x.beginPath(); x.moveTo(33, 8); x.bezierCurveTo(28, 24, 36, 34, 40, 52); x.lineTo(45, 50); x.bezierCurveTo(42, 34, 36, 24, 41, 8); x.closePath(); x.fillStyle = '#d5dbe0'; fs();
+        /* cup with the paint in it */ x.beginPath(); x.rect(25, -20, 12, 12); x.fillStyle = lin(25, 0, 37, 0, [[0, '#7f8993'], [.4, '#fff'], [1, '#666f79']]); fs(); x.beginPath(); x.moveTo(24, -20); x.lineTo(38, -20); x.lineTo(50, -36); x.lineTo(51, -70); x.lineTo(11, -70); x.lineTo(12, -36); x.closePath(); x.fillStyle = '#eef1f4'; x.fill(); x.save(); x.clip(); x.fillStyle = col; x.fillRect(8, -58, 48, 40); x.fillStyle = lin(11, 0, 51, 0, [[0, 'rgba(6,7,9,.42)'], [.2, 'rgba(255,255,255,.55)'], [.34, 'rgba(255,255,255,.05)'], [.8, 'rgba(6,7,9,.12)'], [1, 'rgba(6,7,9,.5)']]); x.fillRect(8, -72, 48, 54); x.restore(); x.stroke(); x.beginPath(); x.roundRect(8, -78, 46, 9, 3); x.fillStyle = lin(8, 0, 54, 0, [[0, '#14171b'], [.25, '#56606a'], [1, '#101316']]); fs();
+        /* body, from the tail knobs to the air cap */ x.beginPath(); x.roundRect(72, -5, 15, 10, 3); x.fillStyle = steel(-5, 5); fs(); for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(75 + i * 3, -4); x.lineTo(75 + i * 3, 4); x.lineWidth = .7; x.stroke(); } x.lineWidth = lw; x.beginPath(); x.moveTo(17, -9); x.lineTo(60, -10); x.quadraticCurveTo(73, -10, 74, 0); x.quadraticCurveTo(74, 9, 62, 10); x.lineTo(17, 9); x.closePath(); x.fillStyle = steel(-10, 10); fs();
+        x.beginPath(); x.roundRect(8, -12, 11, 24, 2.5); x.fillStyle = steel(-12, 12); fs(); for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(8 + i * 2.75, -11); x.lineTo(8 + i * 2.75, 11); x.lineWidth = .7; x.stroke(); } x.lineWidth = lw;
+        poly([[0, -4], [9, -9], [9, 9], [0, 4]]); x.fillStyle = steel(-9, 9); fs(); [[-1], [1]].forEach(([d]) => { poly([[7, d * 7], [-4, d * 10], [-4, d * 7.4], [3, d * 5]]); x.fillStyle = '#c4ccd3'; fs(); }); x.restore(); };
+      if (q > .56 && q < .71) gun(s.pr, live(.575, .685), '#79828b', '121,130,139'); if (q >= .7 && q < .85) gun(s.co, live(.715, .825), '#1d2127', '29,33,39'); if (q > .84) gun(s.cl, live(.855, .965), '#9dbdd8', '176,206,230'); x.restore();
     }
   };
 
@@ -1024,32 +1079,36 @@ html[lang="en"] #close h2 { line-height: 1; }
   /* one door seen from one end to the other, with a single line of light running through five dents. On the first three the metal comes back while you
      look and the line runs straight; on the last two it stays bent. Levels are renders of the same door, 1 (first push) to 8 (back in place) */
   const Guide = {
-    N: 8, RX: .6, RY: [.22, .98], LF: .61, AR: 2.5, bmp: [], cv: $$('#strip canvas'), at: [-1, -1, -1], sw: 0, h: 0, x: 0, lx: null, hov: -1, now: -1, started: false,
+    N: 8, RX: .6, RY: [.22, .98], LF: .61, AR: 2.5, M: 5, bmp: [], cv: $$('#strip canvas'), at: [-1, -1, -1, -1], sw: 0, h: 0, x: 0, lx: null, hov: -1, now: -1, started: false,
     size() {
       const st = $('#gstage'), W = this.W = st.clientWidth, H = st.clientHeight, vis = small.matches ? H - parseFloat(getComputedStyle($('#dents')).bottom) : H, sw = this.sw = small.matches ? Math.min(W, H * .56) : Math.max(H / 2, W / 5), h = this.h = sw * 5 / this.AR; this.y = Math.round(vis * (small.matches ? .485 : .5));
       const s = st.style; s.setProperty('--sw', sw + 'px'); s.setProperty('--gh', h + 'px'); s.setProperty('--gt', this.y - h * this.LF + 'px'); s.setProperty('--gy', this.y + 'px'); this.go = sw * 5 - W;
       const r = Math.min(dpr(), small.matches ? 2 : 1.5); this.cv.forEach(c => { c.width = Math.round(sw * r); c.height = Math.round(h * (this.RY[1] - this.RY[0]) * r); }); this.at.fill(-1); this.lab = $$('#dents .grp b').map(b => b.offsetWidth); this.lx = null; this.now = -1;
     },
-    load() { if (this.started) return; this.started = true; const d = tall.matches ? 'm' : 'd', im = $('#strip img'); im.src = `${A}guide/${d}/0.webp`; for (let i = 1; i <= this.N; i++) fetch(`${A}guide/${d}/${i}.webp`).then(r => r.blob()).then(b => { this.blob[i] = b; if (this.close) this.decode(i); }).catch(() => {}); },
+    load() { if (this.started) return; this.started = true; const d = tall.matches ? 'm' : 'd', im = $('#strip img'); im.src = `${A}guide/${d}/0.webp`; for (let i = 1; i <= this.N + this.M; i++) fetch(`${A}guide/${d}/${i > this.N ? 'c' + (i - this.N) : i}.webp`).then(r => r.blob()).then(b => { this.blob[i] = b; if (this.close) this.decode(i); }).catch(() => {}); },
     blob: [], close: false,
     decode(i) { if (!this.blob[i] || this.bmp[i]) return; const b = new Image(); b.src = URL.createObjectURL(this.blob[i]); b.decode().then(() => { this.bmp[i] = b; this.at.fill(-1); }).catch(() => {}); },
-    near(on) { if (on === this.close) return; this.close = on; if (on) for (let i = 1; i <= this.N; i++) this.decode(i); else { this.bmp.forEach(b => b && URL.revokeObjectURL(b.src)); this.bmp = []; } },
-    dent(n, l) { /* station n at level l, a blend of two neighbours */
-      if (Math.abs(this.at[n] - l) < .004) return; const c = this.cv[n], x = c.getContext('2d'), i = Math.floor(l), f = l - i, put = (k, a) => { const b = this.bmp[k]; if (!b || a <= 0) return; x.globalAlpha = a; const w = b.naturalWidth / 3; x.drawImage(b, w * n, 0, w, b.naturalHeight, 0, 0, c.width, c.height); };
-      if ((i && !this.bmp[i]) || (f > 0 && !this.bmp[i + 1])) return; this.at[n] = l; x.clearRect(0, 0, c.width, c.height); if (i) put(i, 1); put(i + 1, f); x.globalAlpha = 1;
+    near(on) { if (on === this.close) return; this.close = on; if (on) for (let i = 1; i <= this.N + this.M; i++) this.decode(i); else { this.bmp.forEach(b => b && URL.revokeObjectURL(b.src)); this.bmp = []; } },
+    dent(n, l) { /* station n at level l, a blend of two neighbours. Station 3 is the broken paint: its metal comes back, its cracks stay */
+      if (Math.abs(this.at[n] - l) < .004) return; const c = this.cv[n], x = c.getContext('2d'), i = Math.floor(l), f = l - i, o = n > 2 ? this.N : 0, put = (k, a) => { const b = this.bmp[k + o]; if (!b || a <= 0) return; x.globalAlpha = a; const w = o ? b.naturalWidth : b.naturalWidth / 3; x.drawImage(b, o ? 0 : w * n, 0, w, b.naturalHeight, 0, 0, c.width, c.height); };
+      if ((i && !this.bmp[i + o]) || (f > 0 && !this.bmp[i + 1 + o])) return; this.at[n] = l; x.clearRect(0, 0, c.width, c.height); if (i) put(i, 1); put(i + 1, f); x.globalAlpha = 1;
     },
     /* d: screens of scroll since the door took the stage */
-    IN: .62, SEG: .66,
-    apply(d, k) {
-      const o = seg(d, 0, this.IN), q = clamp(0, 4.999, (d - this.IN) / this.SEG), i = Math.floor(q), f = q - i, pos = i < 4 ? i + io(seg(f, .56, 1)) : 4, rtl = isAr(), S1 = $('#gstage').style;
-      for (let n = 0; n < 3; n++) { const p = n < i ? 1 : n > i ? 0 : seg(f, .08, .54), m = p * this.N, j = Math.min(this.N - 1, Math.floor(m)); this.dent(n, p >= 1 ? this.N : j + ss(.1, .75, m - j)); }
+    IN: .62, SEG: .66, LEAD: .45, /* it, too, waits in place before it is needed, so nothing slides in on the way back */
+    apply(d, k, calm) {
+      const o = seg(d, 0, this.IN), q = clamp(0, 4.999, (d - this.IN) / this.SEG), i = Math.floor(q), f = q - i, ph = small.matches, sl = ph ? .74 : .5, cr = ph ? .016 : .06, /* each dent rests in the light, drifting a little, then a short slide to the next. On phones the rest is most of the way */
+        raw = i > 3 ? 4 - cr * (1 - seg(f, 0, .6)) : f < sl ? i + cr * (i ? 2 * f / sl - 1 : f / sl) : i + cr + io(seg(f, sl, 1)) * (1 - 2 * cr);
+      /* the page is at rest and no finger is down: the nearest dent comes to the middle. The page itself is not moved */
+      this.off = lerp(this.off || 0, calm ? Math.round(raw) - raw : 0, k); const pos = raw + this.off, rtl = isAr(), S1 = $('#gstage').style;
+      for (let n = 0; n < 3; n++) { const p = n < i ? 1 : n > i ? 0 : seg(f, .28, ph ? .68 : .62) /* a dent keeps its shape while its name is read, and is straight before the camera leaves */, m = p * this.N, j = Math.min(this.N - 1, Math.floor(m)); this.dent(n, p >= 1 ? this.N : j + ss(.1, .75, m - j)); }
+      this.dent(3, io(seg(d, this.IN + 4 * this.SEG + .04, this.IN + 4 * this.SEG + .4)) * this.M);
       const X = this.go * pos / 4; this.x = X; S1.setProperty('--x', (rtl ? X : -X).toFixed(1) + 'px');
-      const act = this.hov >= 0 ? this.hov : Math.round(pos), tx = ((this.hov >= 0 ? act : pos) + .5) * this.sw - X; this.lx = this.lx === null ? tx : lerp(this.lx, tx, k); S1.setProperty('--lx', ((rtl ? this.W - this.lx : this.lx) - this.W / 2).toFixed(1) + 'px');
+      const act = this.hov >= 0 ? this.hov : Math.round(pos), tx = ((this.hov >= 0 ? act : pos) + .5 + .05 * Math.sin(Math.PI * 2 * f)) * this.sw - X; this.lx = this.lx === null ? tx : lerp(this.lx, tx, k); S1.setProperty('--lx', ((rtl ? this.W - this.lx : this.lx) - this.W / 2).toFixed(1) + 'px');
       if (act !== this.now) { this.now = act; $$('#dents .dn').forEach((e, n) => e.classList.toggle('on', n === act)); $$('#dents .grp').forEach((e, n) => e.classList.toggle('on', (act > 2) === !!n)); }
       /* the group name keeps to the edge of the screen for as long as its dents are passing */
       $$('#dents .grp b').forEach((b, n) => { const a = n ? 3 : 0, w = n ? 2 : 3, g = small.matches ? 20 : Math.min(72, this.W * .046), mv = clamp(0, w * this.sw - this.lab[n] - g * 2, X - a * this.sw); b.style.transform = `translateX(${(rtl ? -mv : mv).toFixed(1)}px)`; });
       /* taking over from the film: its straight tube leaves the door, levels out and becomes the line in this one */
-      const st = $('#gstage'), op = o < 1; st.classList.toggle('opening', op); st.classList.toggle('in', o > .72); S1.setProperty('--dark', op ? ss(0, .42, o).toFixed(3) : 1);
+      const st = $('#gstage'), op = o < 1; st.classList.toggle('opening', op); st.classList.toggle('in', o > .16); st.classList.toggle('gcap', o > .72); S1.setProperty('--dark', op ? ss(0, .42, o).toFixed(3) : 1); $('.guide-head').style.opacity = op ? ss(.2, .38, o).toFixed(3) : ''; /* the headline is only there while the door is dark, both ways */
       const bm = $('#gbeam'); if (op) { const t = io(seg(o, .10, .66)), y = lerp(st0.y * vh, this.y, t); bm.style.visibility = 'visible'; bm.style.opacity = (ss(0, .09, o) * (1 - ss(.80, 1, o))).toFixed(3); bm.style.transform = `translateY(${y.toFixed(1)}px) rotate(${(Math.atan(st0.a) * (1 - t)).toFixed(4)}rad) scale(${lerp(.35, 1, outC(seg(o, 0, .3))).toFixed(3)}, 1)`; S1.setProperty('--m', (ss(.5, 1, o) ** 1.6 * 130).toFixed(2) + '%'); $('#gdoor').style.opacity = ss(.48, .74, o).toFixed(3); } else { bm.style.visibility = 'hidden'; $('#gdoor').style.opacity = ''; }
     }
   };
@@ -1081,6 +1140,9 @@ html[lang="en"] #close h2 { line-height: 1; }
   $('#views').innerHTML = '<i class="thumb"></i>' + VIEWS.map((v, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${bi(v[1], v[2])}</button>`).join('');
   const thumb = () => { const b = $('#views button[aria-pressed="true"]'), t = $('.thumb'); t.style.width = b.offsetWidth + 'px'; t.style.transform = `translateX(${b.offsetLeft}px)`; };
   const carbox = $('#carbox');
+  /* seen from the front, a fender ends at its headlight; the nose between and above the lamps belongs to the bumper */
+  const flip = p => p.map(([x, y]) => [1 - x, y]), FEN = [[.1631, .3856], [.1669, .3913], [.1794, .3875], [.1906, .4106], [.1894, .4125], [.1981, .4317], [.1981, .4375], [.2119, .4625], [.2319, .4856], [.254, .499], [.259, .5352], [.2106, .526], [.1356, .5183], [.1269, .5337], [.1269, .5548], [.1194, .5894], [.1156, .6279], [.1131, .5933], [.1106, .5894], [.1106, .5702], [.1131, .5663], [.1119, .5413], [.1144, .5087], [.1381, .4221], [.1519, .3952]], NOSE = [[.1175, .6], [.13, .578], [.355, .578], [.361, .548], [.31, .5435], [.2635, .5352], [.2585, .501], [.2706, .505], [.3131, .5125], [.5, .513]];
+  BUMP.front.bumper_f = [...NOSE, ...flip(NOSE.slice(0, -1)).reverse(), [.885, .7], [.88, .8], [.86, .84], [.14, .84], [.12, .8], [.115, .7]]; BUMP.front.fender_fr = FEN; BUMP.front.fender_fl = flip(FEN);
   function carEl(i) {
     const k = VIEWS[i][0], H = tallOf(i), el = document.createElement('div'); el.className = 'car'; el.innerHTML = `<div class="zoom"><div class="fit"><img class="mir ${k}" src="${A}car/${k}.webp" alt="" draggable="false"><div class="sh ${k}"><i></i><i></i></div><img src="${A}car/${k}.webp" alt="" draggable="false"><svg viewBox="0 0 1600 ${H}" role="group"></svg></div></div>`;
     if (k === 'top') { $('.sh', el).remove(); $('.mir', el).remove(); } const svg = $('svg', el), polys = { ...(MAP && MAP[k]), ...(MAP && BUMP[k]) }; if (k === 'front') ['door_fl', 'door_fr', 'door_rl', 'door_rr'].forEach(d => delete polys[d]); /* only slivers from there */
@@ -1091,22 +1153,25 @@ html[lang="en"] #close h2 { line-height: 1; }
       p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(p, mid()); } });
       if (fine) p.addEventListener('pointerenter', () => { if (!pick.part) say(PARTS[pk][isAr() ? 0 : 2]); });
     });
+    /* from the side the roof and the hood are thin slivers: a finger gets a wider strip, mostly on the free side above them */
+    if (i < 2 && !fine) ['trunk', 'hood', 'roof'].forEach(n => { const p = $(`.p[data-k="${n}"]`, svg); if (!p) return; const c = document.createElementNS(NS, 'path'); c.setAttribute('class', 'hit'); c.dataset.k = n; c.setAttribute('d', p.getAttribute('d')); svg.append(c); });
     /* the closest place that is really on the panel, a little in from its edge */
     const inside = (p, q) => { const pt = (x, y) => { const s = svg.createSVGPoint(); s.x = x; s.y = y; return s; }; if (p.isPointInFill(pt(q.x, q.y))) return pt(q.x, q.y); const L = p.getTotalLength(); let r = q, m = 1e9; for (let n = 0; n < 160; n++) { const a = p.getPointAtLength(L * n / 160), d = Math.hypot(a.x - q.x, a.y - q.y); if (d < m) { m = d; r = a; } } let x = 0, y = 0, c = 0; for (let n = 0; n < 16; n++) { const s = pt(r.x + Math.cos(n * Math.PI / 8) * 26, r.y + Math.sin(n * Math.PI / 8) * 26); if (p.isPointInFill(s)) { x += s.x; y += s.y; c++; } } return c ? pt(x / c, y / c) : pt(r.x, r.y); };
     const at = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     $('.fit', el).addEventListener('click', e => { /* a tap on glass, a wheel or just outside goes to the nearest panel */
-      if (el !== carNow) return; const q = at(e), all = $$('.p', svg); let hit = e.target.closest('.p'); if (!hit) { let m = 1e9; all.forEach(p => { const L = p.getTotalLength(); for (let n = 0; n < 90; n++) { const a = p.getPointAtLength(L * n / 90), d = Math.hypot(a.x - q.x, a.y - q.y) + (i < 2 && /^bump/.test(p.dataset.k) ? 120 : 0); if (d < m) { m = d; hit = p; } } }); if (!hit || m > 220) return say(isAr() ? 'اضغط على جسم السيارة نفسه.' : 'Tap on the car itself.'); if (i < 2 && /^fender/.test(hit.dataset.k)) { const b = hit.getBBox(); q.y = b.y + b.height * (/_f/.test(hit.dataset.k) ? .2 : .35); } /* a wheel means the metal above it */ const s = inside(hit, q); q.x = s.x; q.y = s.y; }
+      if (el !== carNow) return; const q = at(e), all = $$('.p', svg); let hit = e.target.closest('.p'); const wide = e.target.closest('.hit'); if (wide) { hit = $(`.p[data-k="${wide.dataset.k}"]`, svg); const s = inside(hit, q); q.x = s.x; q.y = s.y; } if (!hit) { let m = 1e9; all.forEach(p => { const L = p.getTotalLength(); for (let n = 0; n < 90; n++) { const a = p.getPointAtLength(L * n / 90), d = Math.hypot(a.x - q.x, a.y - q.y) + (i < 2 && /^bump/.test(p.dataset.k) ? 120 : 0); if (d < m) { m = d; hit = p; } } }); if (!hit || m > 220) return say(isAr() ? 'اضغط على جسم السيارة نفسه.' : 'Tap on the car itself.'); if (i < 2 && /^fender/.test(hit.dataset.k)) { const b = hit.getBBox(); q.y = b.y + b.height * (/_f/.test(hit.dataset.k) ? .2 : .35); } /* a wheel means the metal above it */ const s = inside(hit, q); q.x = s.x; q.y = s.y; }
       choose(hit, q);
     }); return el;
   }
   /* corners of the outline get a small radius, like pressed metal */
   const smooth = pts => { const n = pts.length; let d = ''; pts.forEach((p, i) => { const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), r = Math.min(9, la / 2, lb / 2), s = [p[0] + (a[0] - p[0]) / (la || 1) * r, p[1] + (a[1] - p[1]) / (la || 1) * r], e = [p[0] + (b[0] - p[0]) / (lb || 1) * r, p[1] + (b[1] - p[1]) / (lb || 1) * r]; d += `${i ? 'L' : 'M'}${s[0].toFixed(1)} ${s[1].toFixed(1)}Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`; }); return d + 'Z'; };
-  let carNow = null, pinEl = null;
-  function fitCar(el, i) { const H = tallOf(i), W = carbox.clientWidth, h = carbox.clientHeight, s = Math.min(W / 1600, h / H), f = $('.fit', el); f.style.width = 1600 * s + 'px'; f.style.height = H * s + 'px'; el._s = s; }
+  let carNow = null, pinEl = null, turn = null;
+  function fitCar(el, i) { const H = tallOf(i), W = carbox.clientWidth, h = carbox.clientHeight, s = Math.min(W / 1600, h / H), f = $('.fit', el); f.style.width = 1600 * s + 'px'; f.style.height = H * s + 'px'; el._s = s; $$('.hit', el).forEach(c => c.setAttribute('transform', `translate(0 ${(-6 / s).toFixed(1)})`)); }
   function view(i, dir = 0) {
-    const el = carEl(i), old = carNow; carNow = el; pick.view = i; carbox.append(el); fitCar(el, i); pinEl = null; if (old) { old.style.pointerEvents = 'none'; }
+    const el = carEl(i), old = carNow; carNow = el; pick.view = i; carbox.dataset.v = VIEWS[i][0]; carbox.append(el); fitCar(el, i); pinEl = null; if (old) { old.style.pointerEvents = 'none'; }
     $$('#views button').forEach((b, j) => b.setAttribute('aria-pressed', i === j)); thumb();
-    if (window.gsap && !still && old) { gsap.to(old, { xPercent: -14 * dir, autoAlpha: 0, duration: .28, ease: 'power2.in', onComplete: () => old.remove() }); gsap.fromTo(el, { xPercent: 16 * dir, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: .75, delay: .16, ease: 'expo.out' }); } else if (old) old.remove();
+    if (turn) { turn.kill(); turn = null; } $$('.pass', carbox).forEach(e => e.remove()); $$('.car', carbox).forEach(e => { if (e !== el && e !== old) e.remove(); }); if (old) old.style.clipPath = '';
+    if (window.gsap && !still && old) { const bar = document.createElement('i'), o = { t: 0 }, put = () => { const x = (dir > 0 ? 100 - o.t * 104 + 2 : o.t * 104 - 2), L = `inset(-40% ${(100 - x).toFixed(2)}% -40% -10%)`, R = `inset(-40% -10% -40% ${x.toFixed(2)}%)`; bar.style.left = x + '%'; bar.style.opacity = Math.min(1, o.t * 9, (1 - o.t) * 9); el.style.clipPath = dir > 0 ? R : L; old.style.clipPath = dir > 0 ? L : R; }; bar.className = 'pass'; carbox.append(bar); put(); turn = gsap.to(o, { t: 1, duration: .85, ease: 'power2.inOut', onUpdate: put, onComplete: () => { turn = null; old.remove(); bar.remove(); el.style.clipPath = ''; } }); } else if (old) old.remove();
     /* the mark stays on its own side of the car while you look around */
     const same = pick.part && pick.pv === i && $(`.p[data-k="${pick.part}"]`, el); if (same) choose(same, pick);
     say();
@@ -1117,7 +1182,7 @@ html[lang="en"] #close h2 { line-height: 1; }
     /* a door outline includes its window; the dent belongs on the metal below it */
     if (/^door/.test(p.dataset.k) && pick.view < 2) { const b = p.getBBox(), min = b.y + b.height * .4; if (q.y < min) { const s = p.ownerSVGElement.createSVGPoint(); s.x = q.x; s.y = min + 12; for (let n = 0; n < 14 && !p.isPointInFill(s); n++) s.x += (b.x + b.width / 2 - s.x) * .2; q = { x: s.x, y: s.y }; } }
     pick.part = p.dataset.k; pick.pv = pick.view; pick.x = q.x; pick.y = q.y; $$('.p', carNow).forEach(o => { o.classList.toggle('on', o === p); o.setAttribute('aria-pressed', o === p); });
-    const svg = p.ownerSVGElement; $$('.glint', svg).forEach(g => g.remove());
+    const svg = p.ownerSVGElement; svg.classList.add('hush'); clearTimeout(svg._h); svg._h = setTimeout(() => svg.classList.remove('hush'), 1300); $$('.glint', svg).forEach(g => g.remove());
     if (window.gsap && !still) { const g = p.cloneNode(); g.setAttribute('class', 'glint'); g.removeAttribute('tabindex'); g.removeAttribute('role'); g.setAttribute('fill', `url(#gl${pick.view})`); svg.append(g); const lg = $(`#gl${pick.view}`, svg); gsap.fromTo(lg, { attr: { gradientTransform: 'translate(-1 0)' } }, { attr: { gradientTransform: 'translate(1 0)' }, duration: .9, ease: 'power2.inOut', onComplete: () => g.remove() }); }
     pin(true); sync(); say();
   }
@@ -1127,7 +1192,7 @@ html[lang="en"] #close h2 { line-height: 1; }
     const s = cv._s.data, o = x.createImageData(n, n), d = o.data, c = n / 2; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = (i - c + .5) / c, v = (j - c + .5) / c, r2 = u * u + v * v, q = (j * n + i) * 4; if (r2 > 1) continue; const g = Math.exp(-r2 * 5.2) * k, a = clamp(0, n - 1.01, c - .5 + u * c * (1 - 1.05 * g)), b = clamp(0, n - 1.01, c - .5 + (v + .02 * g) * c * (1 - 1.5 * g)), ia = a | 0, ib = b | 0, fa = a - ia, fb = b - ib, p = (ib * n + ia) * 4, sh = 1 - .5 * g * (.55 - v * 1.6); for (let e = 0; e < 3; e++) d[q + e] = ((s[p + e] * (1 - fa) + s[p + 4 + e] * fa) * (1 - fb) + (s[p + n * 4 + e] * (1 - fa) + s[p + n * 4 + 4 + e] * fa) * fb) * sh; d[q + 3] = s[q + 3] * (1 - ss(.72, 1, Math.sqrt(r2))); } x.putImageData(o, 0, 0);
   };
   function zoom() { /* the chosen panel comes closer, as far as its frame allows */
-    if (!carNow) return; const on = pick.part && pick.pv === pick.view, f = $('.fit', carNow), z = on ? clamp(1, 1.55, carbox.clientHeight * (small.matches ? 1.02 : 1.06) / f.offsetHeight) : 1, w = f.offsetWidth, x = on ? -(pick.x * carNow._s - w / 2) * z * .82 : 0; carNow._z = z; carNow._x = x; $('.zoom', carNow).style.transform = z > 1.01 ? `translateX(${x.toFixed(1)}px) scale(${z.toFixed(3)})` : '';
+    if (!carNow) return; const on = pick.part && pick.pv === pick.view, f = $('.fit', carNow), w = f.offsetWidth, room = small.matches ? 1e9 : $('.pick .pick-head').offsetWidth, z = on ? clamp(1, Math.max(1, Math.min(1.55, room / (w * .965))), carbox.clientHeight * (small.matches ? 1.02 : 1.06) / f.offsetHeight) : 1, lim = small.matches ? 1e9 : Math.max(0, (room - w * .965 * z) / 2) /* the whole car stays between the margins */, x = on ? clamp(-lim, lim, -(pick.x * carNow._s - w / 2) * z * .82) : 0; carNow._z = z; carNow._x = x; $('.zoom', carNow).style.transform = z > 1.01 ? `translateX(${x.toFixed(1)}px) scale(${z.toFixed(3)})` : '';
   }
   function pin(fresh) {
     if (!pick.part || !carNow || pick.pv !== pick.view) return; zoom(); const f = $('.fit', carNow), s = carNow._s, z = carNow._z; if (pinEl && fresh) { pinEl.remove(); pinEl = null; } const mm = 1600 / VIEWS[pick.view][4], size = SIZES.find(q => q.k === pick.size), dia = Math.max(12, (size ? size.mm : 60) * mm * s * 1.25), im = $('img', carNow), up = pick.y * s * z - (dia / 2 * z + 34) - 40 > -(carbox.clientHeight - f.offsetHeight * z) / 2 - 14;
@@ -1142,6 +1207,7 @@ html[lang="en"] #close h2 { line-height: 1; }
       else { gsap.to(ri, { width: r * 2, height: r * 2, duration: .6, ease: 'back.out(1.7)' }); gsap.set(tag, { scale: 1 / z }); }
     } else { art(1); ri.style.width = ri.style.height = r * 2 + 'px'; ri.style.transform = 'translate(-50%,-50%)'; tag.style.transform = `translateX(-50%) scale(${1 / z})`; tag.style.transformOrigin = up ? '50% 100%' : '50% 0'; }
   }
+  /* choosing a size changes the dent on the car, so the car has to be on screen: the page moves back just far enough, the sizes stay under the hand */
   $('#views').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i !== pick.view) view(i, i > pick.view === isAr() ? -1 : 1); });
 
   /* everyday objects at one true scale, lying on the paint; the light bends to the size you choose */
@@ -1179,24 +1245,26 @@ html[lang="en"] #close h2 { line-height: 1; }
     const ar = isAr(), p = pick.part && PARTS[pick.part][ar ? 0 : 1], z = SIZES.find(s => s.k === pick.size), s = z && (ar ? z.ta : z.te);
     return ar ? `السلام عليكم، عندي صدمة في ${p || 'السيارة'}${s ? '، ' + s + ' تقريبًا' : ''}. هذي صورتها، ينفع لها شفط؟` : `Hello, I have a dent on ${p || 'my car'}${s ? ', ' + s : ''}. Here is a photo. Can it be fixed without paint?`;
   }
-  function sync() { $('#msg').textContent = text(); $('#send').href = wa(text()); const g = isAr() ? 'السلام عليكم، عندي صدمة في السيارة. هذي صورتها، ينفع لها شفط؟' : 'Hello, I have a dent on my car. Here is a photo. Can it be fixed without paint?'; $$('[data-wa]').forEach(a => a.href = wa(g)); }
+  function sync() { $('#msg').textContent = text(); $('#send').href = wa(text()); $$('[data-wa]').forEach(a => a.href = wa(text())); /* every WhatsApp button carries what was chosen here */ }
 
   /* ---------- one tube of light under the score; press it and it bends, then runs straight again ---------- */
+  const GLOW = [[46, .010], [40, .012], [34, .014], [28.5, .017], [23.5, .021], [19, .027], [15, .036], [11.5, .05], [8.5, .075], [6, .12]];
   const comb = {
-    c: $('#comb'), n: 49, y: new Float32Array(49), v: new Float32Array(49), on: still ? 1 : 0, busy: false,
+    c: $('#comb'), n: 49, y: new Float32Array(49), v: new Float32Array(49), on: still ? 1 : 0, join: still ? 1 : 0, busy: false,
     size() { const r = this.r = dpr(); this.w = this.c.clientWidth; this.h = this.c.clientHeight; this.c.width = this.w * r; this.c.height = this.h * r; this.x = this.c.getContext('2d'); this.draw(); },
     poke(px, amt) { for (let i = 0; i < this.n; i++) { const d = (i / (this.n - 1) * this.w - px) / Math.max(34, this.w * .045); this.y[i] += (amt * Math.exp(-d * d / 2) - this.y[i]) * .5 * Math.exp(-d * d / 6); } this.busy = true; },
     step(dt) { if (!this.busy) return; let e = 0; const m = 3, h = dt / m; for (let s = 0; s < m; s++) for (let i = 1; i < this.n - 1; i++) { this.v[i] += (-this.y[i] * 190 + (this.y[i - 1] + this.y[i + 1] - 2 * this.y[i]) * 520 - this.v[i] * 9) * h; this.y[i] += this.v[i] * h; e = Math.max(e, Math.abs(this.y[i]) + Math.abs(this.v[i]) * .05); } if (e < .05) { this.y.fill(0); this.v.fill(0); this.busy = false; } this.draw(); },
-    draw() { const { x, r, w, h, n, y, on } = this; if (!x) return; x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); if (on <= 0) return; const L = w * on, a = isAr() ? w - L : 0; x.save(); x.beginPath(); x.rect(a + (isAr() ? Thread.R : 0), 0, Math.max(0, L - Thread.R), h); x.clip(); const P = new Path2D(); for (let i = 0; i < n; i++) { const X = i / (n - 1) * w, Y = h / 2 + y[i]; if (!i) P.moveTo(X, Y); else { const X0 = (i - 1) / (n - 1) * w, Y0 = h / 2 + y[i - 1]; P.quadraticCurveTo(X0, Y0, (X0 + X) / 2, (Y0 + Y) / 2); if (i === n - 1) P.lineTo(X, Y); } } x.lineCap = 'butt'; [[30, .035], [16, .07], [9, .16]].forEach(([lw, o]) => { x.lineWidth = lw; x.strokeStyle = `rgba(214,230,250,${o})`; x.stroke(P); }); x.lineWidth = 4; x.strokeStyle = '#fff'; x.stroke(P); x.restore(); }
+    draw() { const { x, r, w, h, n, y, on } = this; if (!x) return; x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, w, h); if (on <= 0) return; const L = w * on, a = isAr() ? w - L : 0; x.save(); x.beginPath(); x.rect(a + (isAr() ? Thread.R : 0), 0, Math.max(0, L - Thread.R), h); x.clip(); const P = new Path2D(); for (let i = 0; i < n; i++) { const X = i / (n - 1) * w, Y = h / 2 + y[i]; if (!i) P.moveTo(X, Y); else { const X0 = (i - 1) / (n - 1) * w, Y0 = h / 2 + y[i - 1]; P.quadraticCurveTo(X0, Y0, (X0 + X) / 2, (Y0 + Y) / 2); if (i === n - 1) P.lineTo(X, Y); } } x.lineCap = 'butt'; GLOW.forEach(([lw, o]) => { x.lineWidth = lw; x.strokeStyle = `rgba(214,230,250,${o})`; x.stroke(P); }); x.lineWidth = 4; x.strokeStyle = '#fff'; x.stroke(P); /* the free end fades out */ const F = Math.min(120, w * .22), s = isAr() ? w : 0, d = isAr() ? -1 : 1, g = x.createLinearGradient(s, 0, s + d * F, 0); g.addColorStop(0, '#000'); g.addColorStop(.35, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(isAr() ? w - F : 0, 0, F, h);
+      if (this.join < 1) { const e = isAr() ? w - L + Thread.R : L - Thread.R, t = x.createLinearGradient(e, 0, e - d * 70, 0); t.addColorStop(0, `rgba(0,0,0,${1 - this.join})`); t.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = t; x.fillRect(d > 0 ? e - 70 : e, 0, 70, h); } x.restore(); }
   };
   const Thread = {
     R: 26, svg: null, L: 0, M: 0, last: '',
     /* where the car's own light begins, in the two pictures: at the nose and at the tail, as shares of width and height, with the slope of the line there */
     CAR: { d: [1920, 1080, [.149, .525, .05], [.866, .475, -.07]], m: [780, 1200, [.086, .510, .05], [.842, .4815, -.07]] },
-    P(k) { return $$('[data-k="' + k + '"]', this.svg); },
+    P(k) { return this.pp[k]; },
     build(main) {
-      const g = k => ['g1', 'g2', 'g3'].map(n => '<path class="' + n + '" data-k="' + k + '"/>').join(''), s = this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'thread'); s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = '<defs><linearGradient id="thr" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' + g('a') + g('b') + '<path class="g3" data-k="c" stroke="url(#thr)"/>'; main.append(s);
+      const g = (k, c) => GLOW.map(([w, o]) => `<path data-k="${k}" stroke="${c || 'rgb(214,230,250)'}" stroke-opacity="${o}" stroke-width="${w}"/>`).join('') + `<path data-k="${k}" stroke="${c || '#fff'}" stroke-width="4"/>`, s = this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'thread'); s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<defs><linearGradient id="thr" gradientUnits="userSpaceOnUse" y1="0" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>' + g('a') + g('b') + g('c', 'url(#thr)'); main.append(s); this.pp = {}; ['a', 'b', 'c'].forEach(k => this.pp[k] = $$('[data-k="' + k + '"]', s));
     },
     size() {
       const main = $('main'), R = this.R, cb = $('.comb'), tk = $('.dy.now .trk'), dy = $('.days'), en = $('#end'); if (!this.svg) this.build(main);
@@ -1208,11 +1276,12 @@ html[lang="en"] #close h2 { line-height: 1; }
         b: 'M' + f([xs, yt]) + 'V' + f([yd - R]) + 'Q' + f([xs, yd, xs - s * R, yd]) + 'H' + f([x0 + s * R]) + 'Q' + f([x0, yd, x0, yd + R]) + 'V' + f([yc - R]),
         c: 'M' + f([x0, yc - R]) + 'Q' + f([x0, yc, x0 + s * R, yc + m * s * R]) + 'L' + f([xa, ya])
       }, g = $('#thr', this.svg); g.setAttribute('x1', xa - s * Math.min(150, Math.abs(xa - x0) * .6)); g.setAttribute('x2', xa); this.svg.style.height = main.offsetHeight + 'px'; this.len = {};
-      Object.keys(q).forEach(k => this.P(k).forEach(p => { p.setAttribute('d', q[k]); this.len[k] = p.getTotalLength(); p.style.strokeDasharray = this.len[k] + ' 99999'; })); this.last = ''; this.draw();
+      Object.keys(q).forEach(k => this.P(k).forEach(p => { p.setAttribute('d', q[k]); this.len[k] = p.getTotalLength(); })); this.last = ''; this.draw();
     },
     draw() {
-      if (!this.len) return; const { a, b, c } = this.len, q = still ? [a, b, c] : [clamp(0, a, this.L), clamp(0, b, this.M), clamp(0, c, this.M - b)], key = q.map(v => v.toFixed(0)).join(); if (key === this.last) return; this.last = key;
-      ['a', 'b', 'c'].forEach((k, i) => this.P(k).forEach(p => { p.style.strokeDashoffset = this.len[k] - q[i]; p.style.visibility = q[i] < 1 ? 'hidden' : ''; }));
+      if (!this.len) return; const { a, b, c } = this.len, l = still ? a : this.L, m = still ? b + c + 90 : this.M, key = l.toFixed(0) + ',' + m.toFixed(0); if (key === this.last) return; this.last = key;
+      Object.keys(this.len).forEach(k => this.P(k).forEach((p, i) => { const cut = i < GLOW.length ? GLOW[i][0] * 1.6 : 0, from = k === 'b' ? cut : 0, to = k === 'a' ? clamp(0, a, l) - cut : k === 'b' ? clamp(0, b, m - cut) : clamp(0, c, m - cut - b); p.style.strokeDasharray = `0 ${from.toFixed(1)} ${Math.max(0, to - from).toFixed(1)} 99999`; p.style.visibility = to - from < 1 ? 'hidden' : ''; }));
+      const join = clamp(0, 1, l / 90); if (join !== comb.join) { comb.join = join; comb.draw(); }
     },
     /* the tip keeps to the lower part of the screen, races along the level parts and lands as the page ends */
     step(y, k) {
@@ -1253,7 +1322,7 @@ html[lang="en"] #close h2 { line-height: 1; }
   const num = $('#gnum'); trySay();
   const wireLive = async () => { if (live !== null) return; live = false; try {
     const m = await import('./assets/live/dent-live.js'); live = m.mount($('#live'), { still, fx: () => tall.matches ? .5 : .28, tall: () => tall.matches, tip: bi('اضغط هنا', 'Press here'), label: () => isAr() ? 'الصدمة: اضغط لتدفع الحديد من ورا' : 'The dent: press to push the metal from behind',
-      on: { say: trySay, straight: (v, y) => { num.textContent = Math.round(v * 100); gauge.draw(y); }, done: () => { T.classList.add('done'); ground(scrollY); }, reset: () => T.classList.remove('done') } });
+      on: { say: trySay, straight: (v, y) => { if (!still && !S.how.act) return; /* on the way out the number stays what it was */ num.textContent = Math.round(v * 100); gauge.draw(y); }, done: () => { T.classList.add('done'); ground(scrollY); }, reset: () => T.classList.remove('done') } });
     $('#again').addEventListener('click', () => { T.classList.remove('done'); live.reset(); }); if (still) live.enter();
   } catch (e) { /* the film's last frame stays */ } };
 
@@ -1266,80 +1335,86 @@ html[lang="en"] #close h2 { line-height: 1; }
   $('#lang').addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
 
   /* ---------- scenes: scroll sets a target, the picture follows with weight ---------- */
-  const st = { film: 0, scroll: 0, on: 1 }, S = { hero: { el: $('#hero'), p: 0, t: 0 }, how: { el: $('#how'), p: 0, t: 0 }, guide: { el: $('#gpin'), p: 0, t: 0 } };
-  let vh = innerHeight, tops = [];
+  const st = { film: 0, scroll: 0, on: 1 }, S = { hero: { el: $('#hero'), p: 0, t: 0, a: 1.8 }, how: { el: $('#how'), p: 0, t: 0 }, guide: { el: $('#gpin'), p: 0, t: 0 } };
+  let vh = innerHeight, HZ = 1, tops = []; const LEAD = .6; /* the second stage waits in place, unseen, this many screens before it is needed */
   const abs = el => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
   function layout() {
-    vh = $('#hero .stage').clientHeight; Object.values(S).forEach(s => { s.top = abs(s.el); s.len = Math.max(1, s.el.offsetHeight - vh); });
+    vh = $('#hero .stage').clientHeight; HZ = parseFloat(getComputedStyle(root).getPropertyValue('--hz')) || 1; beats(parseFloat(getComputedStyle(root).getPropertyValue('--x')) || 0); Object.values(S).forEach(s => { s.top = abs(s.el); s.len = Math.max(1, s.el.offsetHeight - vh); });
     tops = [['#guide', 0], ['#pick', 1], ['#words', 0]].map(([q, l]) => [abs($(q)), l]); posterFit(); Guide.size(); lines.forEach(l => l.measure()); Slabs.size(); tubes(); wordAt(); if (carNow) { fitCar(carNow, pick.view); pin(false); } thumb(); ruler.size(); comb.size(); gauge.size(); end.top = abs($('#close')); end.doc = document.body.scrollHeight; Thread.size();
   }
   const sayEl = $('.say'), nav = $('#nav'), flood = $('#flood'), layers = $('#layers'), steps = $$('.step'), tube = $$('#tube i'), end = { top: 1e9 }, logo = $('#logoLine');
   /* the door between two rooms is a tube of light: it starts on a real tube in the picture, at the same slope, then levels out and opens */
   const slit = (k, y, a = 0) => { const w = outC(seg(k, 0, .34)) / 2, h = io(seg(k, .3, 1)), hh = lerp(.0045, 1, h), t = lerp(y - .0022, 0, h), s = a * innerWidth / vh * (1 - io(seg(k, .2, .72))) * w, P = (x, v) => `${(x * 100).toFixed(2)}% ${(v * 100).toFixed(3)}%`; return `polygon(${P(.5 - w, t - s)},${P(.5 + w, t + s)},${P(.5 + w, t + hh + s)},${P(.5 - w, t + hh - s)})`; };
+  const over = (k, y) => lerp(y - .0022, 0, io(seg(k, .3, 1))) * vh < 32;
   /* where a tube runs in a frame: share of its height at the middle of the picture, and its slope. As a share of the stage */
   const tubeY = (r, iw, ih, f, a, w, top = 0) => clamp(.1, .9, (top + r.y + r.h * (f + a * ((w / 2 - r.x) / r.w - .5) * iw / ih)) / vh);
   const heroT = { y: .6, a: 0 }, inT = { y: .5, a: 0 };
-  let stepI = -2; const sayKids = [...sayEl.children], opener = $('.opener'), inside = $('#inside'), guide = $('#gpin'), tab = $('#tab');
+  let stepI = -2; const sayKids = [...sayEl.children], two = $('.two'), opener = $('.opener'), inside = $('#inside'), guide = $('#gpin'), tab = $('#tab');
   /* the second scene, in screens of scroll. [from, to, film from, film to] */
-  const LAY = [.40, 2.86], CUT = [2.96, 3.32], FR = [[3.2, 3.95, 0, 14], [3.95, 5.05, 14, 44], [5.05, 6.55, 44, 76], [6.55, 7.5, 76, 100]], TRY = [7.56, 8.5];
+  const LAY = [.34, 2.93], CUT = [2.96, 3.32]; let FR = [], TRY = [], TAB = [];
+  const beats = x => { FR = [[3.2, 3.95, 0, 14], [3.95, 5.05 + x, 14, 44], [5.05 + x, 6.55 + x, 44, 76], [6.55 + x, 7.5 + x, 76, 100]]; TRY = [7.56 + x, 8.52 + x]; TAB = [4.68, 5.02 + x]; };
   /* the hero, in screens: the film, the bright room, the words, and the bent word that becomes the dent in the drawing */
-  const H = { film: .95, open: [1, 1.5], level: [1.56, 1.84], leave: [1.86, 1.96], fly: [1.88, 2.08], go: 2.025 }, word = { p: sayKids[1], x: 0, y: 0, w: 1 };
+  const H = { film: .95, open: [1, 1.5], level: [1.56, 1.8], leave: [1.82, 1.93], fly: [1.86, 2.2], go: 1.935, head: [2.04, 2.15], slab: [2.05, 2.18], names: [2.13, 2.22] }, word = { p: sayKids[1], x: 0, y: 0, w: 1 };
   const wordAt = () => { const p = word.p, t = p.style.transform; p.style.transform = 'none'; const s = $(isAr() ? '.ar .soft' : '.en .soft', p), b = s.getBoundingClientRect(), f = flood.getBoundingClientRect(), q = p.getBoundingClientRect(); p.style.transform = t; word.x = b.left + b.width / 2 - f.left; word.y = b.top + b.height / 2 - f.top; word.w = b.width || 1; word.l = b.left - q.left - b.width * .06; word.r = b.right - q.left + b.width * .06; p.style.transformOrigin = `${(b.left + b.width / 2 - q.left).toFixed(1)}px ${(b.top + b.height / 2 - q.top).toFixed(1)}px`; };
   function applyHero(p) {
-    const u = p * S.hero.len / vh; st.scroll = seg(u, 0, H.film) * 59; const f = Math.max(st.film, st.scroll); heroFilm.seek(f * 2); bend('hero', 1 - ss(2, 43, f));
-    const k = seg(u, ...H.open), out = ss(...H.leave, u), fl = io(seg(u, ...H.fly)); flood.classList.toggle('hot', k > 0); flood.style.clipPath = k >= 1 ? 'none' : slit(k, heroT.y, heroT.a); opener.style.visibility = k >= 1 ? 'hidden' : '';
+    const u = p * S.hero.len / vh, a = S.hero.a; /* a: the same count, but it never rushes the word */ st.scroll = seg(u, 0, H.film) * 59; const f = Math.max(st.film, st.scroll); heroFilm.seek(f * 2); bend('hero', 1 - ss(2, 43, f));
+    const k = seg(u, ...H.open), out = ss(...H.leave, a), fp = seg(a, ...H.fly), fl = io(fp), up = a > H.go;
+    [[two, H.head], [Slabs.c, H.slab], [labBox, H.names]].forEach(([el, r]) => { const v = ss(...r, a); if (el._v !== v) { el._v = v; el.style.opacity = v.toFixed(3); if (el === two) el.style.translate = `0 ${((1 - v) * 28).toFixed(1)}px`; } }); S.hero.el.classList.toggle('fly', up && fp < 1 && S.hero.up); flood.classList.toggle('hot', k > 0); flood.style.clipPath = k >= 1 ? 'none' : slit(k, heroT.y, heroT.a); opener.style.visibility = k >= 1 ? 'hidden' : '';
     /* the lines land one after another, then leave upwards; the bent word stays behind, shrinks and lands in the drawing as the dent itself */
-    sayKids.forEach((el, i) => { const sy = ss(.4 + i * .07, .72 + i * .07, k); if (el === word.p) { const a = Slabs.S && Slabs.S.a, tx = a ? a.x - word.x : 0, ty = a ? a.y - 46 * Slabs.S.t - word.y : 0, sc = a ? Math.min(.9, Slabs.S.hw * .62 / word.w) : 1; const rest = 1 - ss(0, .7, out), L = word.l, R = word.r; el.style.webkitMaskImage = el.style.maskImage = rest < 1 ? `linear-gradient(90deg,rgba(0,0,0,${rest.toFixed(3)}) ${L}px,#000 ${L + 6}px,#000 ${R - 6}px,rgba(0,0,0,${rest.toFixed(3)}) ${R}px)` : ''; el.style.opacity = (sy * (1 - ss(.8, 1, fl))).toFixed(3); el.style.transform = `translate(${(tx * fl).toFixed(1)}px,${((1 - sy) * 64 + ty * fl).toFixed(1)}px) scale(${lerp(1, sc, fl).toFixed(4)})`; return; } el.style.opacity = (sy * (1 - out)).toFixed(3); el.style.transform = `translateY(${((1 - sy) * 64 + out * (i ? 44 + i * 8 : -64)).toFixed(1)}px)`; });
+    sayKids.forEach((el, i) => { const sy = ss(.4 + i * .07, .72 + i * .07, k); if (el === word.p) { const o = Slabs.S && Slabs.S.a, tx = o ? o.x - word.x : 0, ty = o ? o.y - 22 * Slabs.S.t - word.y : 0, sc = o ? Math.min(.9, Slabs.S.hw * .62 / word.w) : 1; const rest = 1 - ss(0, .7, out), L = word.l, R = word.r; el.style.webkitMaskImage = el.style.maskImage = rest < 1 ? `linear-gradient(90deg,rgba(0,0,0,${rest.toFixed(3)}) ${L}px,#000 ${L + 6}px,#000 ${R - 6}px,rgba(0,0,0,${rest.toFixed(3)}) ${R}px)` : ''; el.style.opacity = (sy * (1 - ss(.72, 1, fp))).toFixed(3); el.style.transform = `translate(${(tx * fl).toFixed(1)}px,${((1 - sy) * 64 + ty * fl).toFixed(1)}px) scale(${lerp(1, sc, fl).toFixed(4)})`; return; } el.style.opacity = (sy * (1 - out)).toFixed(3); el.style.transform = `translateY(${((1 - sy) * 64 + out * (i ? 44 + i * 8 : -64)).toFixed(1)}px)`; });
     /* "moves it back": the bent word springs level, and sinks again as it turns into the dent */
-    const b = seg(u, ...H.level); bend('say', Math.max(Math.exp(-4.5 * b) * Math.cos(8 * b) * (1 - b * b), ss(H.fly[0], H.fly[0] + .1, u))); S.hero.lit = k > .93;
+    const b = seg(u, ...H.level); bend('say', Math.max(Math.exp(-4.5 * b) * Math.cos(8 * b) * (1 - b * b), ss(H.fly[0], H.fly[0] + .1, a))); S.hero.lit = over(k, heroT.y);
   }
   const st0 = { y: .5, a: 0 }, tubes = () => { const t = tall.matches, f = $('#heroFilm'), w = f.clientWidth, h = f.clientHeight, v = $('#view'), vw = v.clientWidth; heroT.a = t ? -.0205 : -.0253; heroT.y = tubeY(t ? heroFit(w, h, 780, 1200) : heroFit(w, h, 1600, 900), t ? 780 : 1600, t ? 1200 : 900, t ? .567 : .611, heroT.a, w); inT.a = st0.a = t ? -.0415 : -.0403; const [iw, ih] = t ? [900, 900] : [1600, 900]; inT.y = st0.y = tubeY(viewFit(vw, v.clientHeight, iw, ih), iw, ih, t ? .503 : .4685, inT.a, vw, v.offsetTop); };
+  /* the browser lays out and uploads the whole second stage once, unseen, while nothing moves: later it only has to show it */
+  const rehearse = () => { const e = S.how.el; if (scrollY > vh * .5 || e.classList.contains('go')) return; e.classList.add('warm'); let n = 6; const f = () => --n ? requestAnimationFrame(f) : e.classList.remove('warm'); requestAnimationFrame(f); };
   function applyHow(p) {
-    const u = p * S.how.len / vh; Slabs.p = seg(u, ...LAY); if (S.how.near) Slabs.draw();
-    const k = 1 - seg(u, ...CUT); layers.style.clipPath = k >= 1 ? 'none' : slit(k, inT.y, inT.a); layers.classList.toggle('bare', u < .42); layers.style.visibility = k > 0 ? '' : 'hidden'; inside.style.visibility = k >= 1 ? 'hidden' : '';
-    let i = u < CUT[0] ? -1 : 0; FR.forEach((s, j) => { if (u >= s[0]) i = j; }); const s = FR[Math.max(0, i)], f = lerp(s[2], s[3], seg(u, s[0], s[1])); inFilm.seek(inAt(f));
-    const t = u > TRY[0] - .1 && u < 8.85, act = u > TRY[0] && u < TRY[1]; if (t) i = 4; if (i !== stepI) { stepI = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); T.classList.toggle('on', t); tube[0].parentNode.style.opacity = t ? 0 : 1; }
-    tab.classList.toggle('on', i === 1 && f > 35); if (live && live.enter) act ? live.enter() : live.leave(); S.how.act = act;
+    const u = (p * S.how.len / vh - LEAD) / HZ; Slabs.p = seg(u, ...LAY); if (S.how.near) Slabs.draw();
+    const k = 1 - seg(u, ...CUT); layers.style.clipPath = k >= 1 ? 'none' : slit(k, inT.y, inT.a); layers.style.visibility = k > 0 ? '' : 'hidden'; inside.style.visibility = k >= 1 ? 'hidden' : '';
+    let i = u < CUT[0] ? -1 : 0; FR.forEach((s, j) => { if (u >= s[0]) i = j; }); const s = FR[Math.max(0, i)], f = i === 1 ? (u < 5 ? lerp(14, 41.8, seg(u, 3.95, 4.9)) : lerp(41.8, 44, seg(u, s[1] - .06, s[1]))) /* the tool waits at the metal while the note is read */ : lerp(s[2], s[3], seg(u, s[0], s[1])); inFilm.seek(inAt(f));
+    const t = u > TRY[0] && u < TRY[1], act = t && u < TRY[1] - .13; if (u > TRY[0]) i = 4; /* once your turn has started, step 4 and the bar stay away until you scroll back above it */ { const o = 1 - ss(TRY[1] - .24, TRY[1] - .08, u); T.classList.toggle('out', o < 1); T.style.opacity = o < 1 ? o.toFixed(3) : ''; } if (i !== stepI) { stepI = i; steps.forEach((s, j) => s.classList.toggle('on', j === i)); T.classList.toggle('on', t); tube[0].parentNode.style.opacity = i === 4 ? 0 : 1; } else if (T._on !== t) T.classList.toggle('on', t); T._on = t; S.how.act = act;
+    tab.classList.toggle('on', u > TAB[0] && u < TAB[1]); if (live && live.enter) act ? live.enter() : live.leave();
     tube.forEach((e, j) => e.style.setProperty('--p', seg(u, FR[j][0], FR[j][1]).toFixed(3)));
-    S.how.lit = k > .9;
+    S.how.lit = over(k, inT.y);
   }
   const dock = $('.dock'); /* one red button per view: the dock steps back while the big one is on screen */
-  const ground = y => { const l = y + 32; let lit = 0; if (S.hero.lit && l > S.hero.top && l < S.hero.top + S.hero.el.offsetHeight) lit = 1; const h = S.how; if (l >= h.top && l < h.top + h.el.offsetHeight) lit = h.lit ? 1 : 0; tops.forEach(([t, v]) => { if (l >= t) lit = v; }); nav.classList.toggle('lit', !!lit); if (still) nav.classList.toggle('past', y > 60); nav.classList.toggle('solid', y > S.guide.top + S.guide.len + 60 && (small.matches || l < end.top + 40)); nav.classList.toggle('gone', small.matches && y > end.top - 150); dock.classList.toggle('calm', reds.size > 0 || (!!h.act && !T.classList.contains('done'))); };
+  const ground = y => { const l = y + 32; let lit = 0; if (S.hero.lit && l > S.hero.top && l < S.hero.top + S.hero.el.offsetHeight) lit = 1; const h = S.how; if (l >= h.top && l < h.top + h.el.offsetHeight) lit = h.lit ? 1 : 0; tops.forEach(([t, v]) => { if (l >= t) lit = v; }); nav.classList.toggle('lit', !!lit); if (still) nav.classList.toggle('past', y > 60); nav.classList.toggle('solid', y > S.guide.top + S.guide.len - 24 && (small.matches || l < end.top + 40)); nav.classList.toggle('gone', small.matches && y > end.top - 150); dock.classList.toggle('calm', reds.size > 0 || (!!h.act && !T.classList.contains('done'))); };
   /* one red action at a time: the dock goes quiet while another red button is on screen */
   const reds = new Set(), ioR = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? reds.add(e.target) : reds.delete(e.target)); }, { rootMargin: '-60px 0px -90px 0px', threshold: .5 }); $$('main .btn-fill').filter(b => !b.closest('.then')).forEach(b => ioR.observe(b));
 
   function boot() {
     const cars = () => fetch(A + 'car/map.json').then(r => r.json()).then(j => { MAP = j.views || j; SIZE = j.size || null; if (!carNow) view(0); }).catch(() => { MAP = {}; view(0); }); if (still) cars(); else { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); cars(); } }, { rootMargin: '1800px 0px' }); o.observe(carbox); }
-    ruler.init(); setLang(params.get('lang') === 'en' ? 'en' : 'ar'); root.classList.remove('pre');
+    ruler.init(); setLang(params.get('lang') === 'en' ? 'en' : 'ar'); const seen = !!window.__seen; /* on a slow line the words are already up: they are never taken away again */ root.classList.remove('pre');
     const io1 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const im = e.target; im.onerror = () => { im.style.visibility = 'hidden'; }; im.src = im.dataset.src; io1.unobserve(im); } }), { rootMargin: '900px 0px' }); $$('img[data-src]').filter(i => still || !i.closest('.step')).forEach(i => still ? (i.src = i.dataset.src) : io1.observe(i));
     if (frozen) $('#end img').loading = 'eager';
     if (still) { const t = frozen ? parseFloat(params.get('t')) || 0 : 99; if (t <= 7) heroFilm.load(); heroFilm.pos = t > 7 ? 118 : t < 1.4 ? 0 : clamp(0, 118, (t - 1.4) * 22); heroFilm.want(); bend('hero', 1 - ss(4, 86, heroFilm.pos)); wireLive(); S.how.lit = 0; heroFilm.draw(true); bend('say', 1); Slabs.p = 1; Slabs.q = -1; Slabs.draw(); if (t > 7) { const im = $('#heroFilm img'), so = $('#heroFilm source'); so.srcset = A + 'hero/clean-m.webp'; im.src = A + 'hero/clean-d.webp'; } addEventListener('scroll', () => ground(scrollY), { passive: true }); ground(scrollY); window.__ready = true; return; }
 
     let lenis = null; if (window.Lenis && fine) { lenis = window.__lenis = new Lenis({ duration: .9, smoothWheel: true }); }
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); const y = el.id === 'top' ? 0 : abs(el) - ({ visit: small.matches ? 84 : 130, guide: -vh * (Guide.IN + .07) }[el.id] || 0); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); const y = el.id === 'top' ? 0 : abs(el) - ({ visit: small.matches ? 84 : 130, guide: -vh * (Guide.IN + Guide.LEAD + .07), how: -vh * .93, pick: 24 }[el.id] || 0); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' }); }));
 
     /* opening: the tubes come on over the dented door, then the film shows the whole idea once by itself */
-    const G = window.gsap; let loop = null;
+    let G = window.gsap, loop = null;
+    const play = () => { G = window.gsap; loop = G.timeline({ paused: true, repeat: 2, repeatDelay: 0 }).to(st, { film: 0, duration: 1.500 }).to(st, { film: 45, duration: 3.4, ease: 'sine.inOut' }).to(st, { film: 59, duration: 1.6, ease: 'sine.out' }).to(st, { film: 59, duration: 2.6 }).to('#room', { opacity: .9, duration: .16, ease: 'power2.in' }).set(st, { film: 0 }).to('#room', { opacity: 0, duration: .8, ease: 'power2.out' }, '+=.1'); };
     if (G) {
-      G.ticker.lagSmoothing(0); G.set('#room', { opacity: .6 }); G.timeline().to('#room', { opacity: .35, duration: .09 }, .1).to('#room', { opacity: .8, duration: .12 }).to('#room', { opacity: 0, duration: .7, ease: 'power2.out' })
+      G.ticker.lagSmoothing(0); if (!seen) G.set('#room', { opacity: .6 }), G.timeline().to('#room', { opacity: .35, duration: .09 }, .1).to('#room', { opacity: .8, duration: .12 }).to('#room', { opacity: 0, duration: .7, ease: 'power2.out' })
         .from('[data-hl]', { y: 46, autoAlpha: 0, duration: 1.1, stagger: .1, ease: 'expo.out' }, .25).from('[data-hi]', { y: 26, autoAlpha: 0, duration: .9, stagger: .1, ease: 'expo.out' }, .55).from('.dock', { yPercent: 110, duration: .8, ease: 'expo.out' }, .7);
-      loop = G.timeline({ paused: true, repeat: 2, repeatDelay: 0 }).to(st, { film: 0, duration: 1.500 }).to(st, { film: 45, duration: 3.4, ease: 'sine.inOut' }).to(st, { film: 59, duration: 1.6, ease: 'sine.out' }).to(st, { film: 59, duration: 2.6 }).to('#room', { opacity: .9, duration: .16, ease: 'power2.in' }).set(st, { film: 0 }).to('#room', { opacity: 0, duration: .8, ease: 'power2.out' }, '+=.1');
-    } else $('#room').style.opacity = 0;
-    heroFilm.load(); let ready = false, last = performance.now(), tm = 0;
+      play();
+    } else { $('#room').style.opacity = 0; came($('script[data-lib="gsap"]'), () => window.gsap).then(() => window.gsap && scrollY < 24 && play()); } /* the library came late: the dent still shows its trick */
+    heroFilm.load(); let ready = false, last = performance.now(), tm = 0, fingers = 0, moved = 0, lastY = -1; ['touchstart', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { fingers = e.touches.length; moved = tm; }, { passive: true }));
 
     const aim = { x: .5, y: .6, a: 0 }, torch = $('#torch'); if (fine) $('#hero').addEventListener('pointermove', e => { torch.style.setProperty('--tx', e.clientX + 'px'); torch.style.setProperty('--ty', e.clientY + 'px'); torch.style.opacity = 1; }, { passive: true });
     if (fine) { $('#hero').addEventListener('pointerleave', () => torch.style.opacity = 0); }
     { const cb = $('#comb'), hit = e => { const r = cb.getBoundingClientRect(), d = e.clientY - r.top - r.height / 2; comb.poke(e.clientX - r.left, clamp(-comb.h * .42, comb.h * .42, (d < 0 ? 1 : -1) * Math.max(8, comb.h * .42 - Math.abs(d) * .6))); }; cb.addEventListener('pointermove', hit, { passive: true }); cb.addEventListener('pointerdown', hit, { passive: true }); }
 
     const frame = now => {
-      const dt = Math.min(.2, (now - last) / 1000); last = now; tm += dt; lenis && lenis.raf(now); const y = window.scrollY, k = 1 - Math.exp(-dt * (lenis ? 15 : 9));
+      const dt = Math.min(.2, (now - last) / 1000); last = now; tm += dt; lenis && lenis.raf(now); const y = window.scrollY, k = 1 - Math.exp(-dt * (lenis ? 15 : 9)); if (y !== lastY) { lastY = y; moved = tm; }
       if (!document.hidden) {
         const h = S.hero, inH = y < h.top + h.el.offsetHeight + 40;
-        if (inH) { h.t = clamp(0, 1, (y - h.top) / h.len); h.p += (h.t - h.p) * k; if (Math.abs(h.t - h.p) < .0002) h.p = h.t; if (!ready && heroFilm.half && heroFilm.blob.filter(Boolean).length >= heroFilm.half * .95) ready = true; if (loop) { if (ready && y < 24) loop.paused() && loop.play(); else if (!loop.paused()) { /* scrolling takes over: the light dips while the film runs back, so the repair always plays under the finger */
+        if (inH) { h.t = clamp(0, 1, (y - h.top) / h.len); h.p += (h.t - h.p) * k; if (Math.abs(h.t - h.p) < .0002) h.p = h.t; { /* one landing for slow and fast hands: the word follows the scroll, but takes at least half a second over the whole way */ const w = S.how, u = h.p * h.len / vh, to = clamp(1.8, 2.25, u), g = to - h.a; h.up = y >= w.top; h.a = (!h.up || u < 1.52) && h.a > H.go ? to : y - h.top > vh * 3 ? 2.25 : h.a + Math.sign(g) * Math.min(Math.abs(g), dt * (g > 0 ? Math.max(.8, g * 3) : Math.max(1.5, -g * 6))); } if (!ready && heroFilm.half && heroFilm.blob.filter(Boolean).length >= heroFilm.half * .95) { ready = true; if (!lite) Slabs.warm(() => { rehearse(); wireLive(); }); } if (loop) { if (ready && y < 24) loop.paused() && loop.play(); else if (!loop.paused()) { /* scrolling takes over: the light dips while the film runs back, so the repair always plays under the finger */
           loop.pause(); if (st.film > 6) G.timeline().to('#room', { opacity: .5, duration: .16, ease: 'power2.out' }).to(st, { film: 0, duration: .42, ease: 'power2.inOut', onComplete: () => { if (loop.paused()) loop.pause(0); st.film = 0; } }, 0).to('#room', { opacity: 0, duration: .5, ease: 'power2.out' }, .34); else G.to('#room', { opacity: 0, duration: .3 }); } } applyHero(h.p); if (h.p === 0 && st.film === 0) { /* light breathing in the dent while it waits */ heroFilm.seek(3 + Math.sin(tm * 1.1) * 3); } }
-        const w = S.how, d = y - w.top; w.near = d > -vh * 1.2 && d < w.len + vh * .9; if (!inH) { if (h.p !== 1) { /* jumped past it: the hero counts as played */ h.p = h.t = 1; if (loop && !loop.paused()) { loop.pause(0); st.film = 0; } applyHero(1); } heroFilm.rest(); } if (!w.near) inFilm.rest(); if (d > -vh * 1.9) inFilm.load(); w.el.classList.toggle('go', d >= 0 && h.p * h.len / vh > H.go); if (d > vh * 1.2) wireLive();
+        const w = S.how, d = y - w.top; w.near = d > -vh * 1.2 && d < w.len + vh * .9; if (!inH) { if (h.p !== 1) { /* jumped past it: the hero counts as played */ h.p = h.t = 1; h.a = 2.25; if (loop && !loop.paused()) { loop.pause(0); st.film = 0; } applyHero(1); } heroFilm.rest(); } if (!w.near) inFilm.rest(); if (d > -vh * 1.9) inFilm.load(); w.el.classList.toggle('go', d >= 0 && h.a > H.go); if (d > vh * 1.2) wireLive();
         if (w.near) { w.t = clamp(0, 1, d / w.len); w.p += (w.t - w.p) * k; if (Math.abs(w.t - w.p) < .00004) w.p = w.t; applyHow(w.p); w.idle = false; } else if (!w.idle) { w.idle = true; w.p = w.t = d > 0 ? 1 : 0; applyHow(w.p); live && live.leave && live.leave(); }
-        const g = S.guide, gd = (y - g.top) / vh; g.near = gd > -1.3 && gd < g.len / vh + 1.1; if (gd > -2.8) Guide.load(); Guide.near(g.near); if (g.near) { g.t = clamp(0, g.len / vh, gd); g.p += (g.t - g.p) * k; if (Math.abs(g.t - g.p) < .0004) g.p = g.t; guide.classList.toggle('shut', g.p <= 0 && gd < 0); Guide.apply(g.p, 1 - Math.exp(-dt * 9)); }
+        const g = S.guide, gd = (y - g.top) / vh; g.near = gd > -1.3 && gd < g.len / vh + 1.1; if (gd > -2.8) Guide.load(); Guide.near(g.near); if (g.near) { g.t = clamp(0, g.len / vh, gd); g.p += (g.t - g.p) * k; if (Math.abs(g.t - g.p) < .0004) g.p = g.t; const go = g.p - Guide.LEAD; guide.classList.toggle('shut', go <= 0); Guide.apply(Math.max(0, go), 1 - Math.exp(-dt * 9), !fingers && tm - moved > .14); }
         if (y + vh > Thread.y0) Thread.step(y, 1 - Math.exp(-dt * 7));
         if (comb.busy) comb.step(Math.min(dt, .04));
         const en = clamp(0, 1, (y + vh - end.top) / vh); if (en !== end.v && (en > 0 || end.v > 0)) { end.v = en; const run = en > .985; if (run !== end.run) { end.run = run; end.t0 = tm + .7; $('#end').classList.toggle('run', run); } const im = $('#end img'); im.style.transform = `scale(${lerp(1.16, 1, outC(en)).toFixed(4)})`; im.style.filter = `brightness(${lerp(.25, 1, ss(.25, .85, en)).toFixed(3)})`; }
@@ -1380,7 +1455,7 @@ html[lang="en"] #close h2 { line-height: 1; }
   const came = (el, ok) => ok() ? Promise.resolve() : new Promise(r => { el.addEventListener('load', r); el.addEventListener('error', r); }), late = ms => new Promise(r => setTimeout(r, ms));
   const type = $('#type'), fonts = came(type, () => type.media === 'all').then(() => document.fonts && Promise.all([document.fonts.load('700 80px Alexandria', 'الصدمة'), document.fonts.load('700 80px Alexandria', 'dent'), document.fonts.load('600 16px "IBM Plex Sans Arabic"', 'معجون')])).catch(() => {});
   let up = false; Promise.race([Promise.all([fonts, ...$$('script[data-lib]').map(s => came(s, () => window[s.dataset.lib]))]), late(2800)]).then(() => { up = true; boot(); }); fonts.then(() => document.fonts && document.fonts.ready).then(() => up && layout());
-  window.__sh = { S, Slabs, heroFilm, inFilm, st };
+  window.__sh = { S, Slabs, heroFilm, inFilm, st, Guide };
 })();
 </script>
 </body>
