@@ -323,7 +323,7 @@ html[lang="en"] .said li{font-size:clamp(29px,6.1vw,98px);line-height:1.2;letter
   <div class="dname" id="dname" aria-live="polite">
     <div class="on"><b><span><span class="ar">مندي</span><span class="en">Mandi</span></span></b><p><span class="ar">لحم يستوي على مهله في التنّور، والرز تحته ياخذ من طعمه.</span><span class="en">Lamb cooked slowly in a clay oven, over rice that catches all the flavour.</span></p></div>
     <div><b><span><span class="ar">مفطّح</span><span class="en">Mufattah</span></span></b><p><span class="ar">ذبيحة كاملة فوق الرز. إذا حضر المفطّح، عرف الضيف قدره.</span><span class="en">A whole lamb laid over rice. When this lands, guests know they are honoured.</span></p></div>
-    <div><b><span><span class="ar">كبسة</span><span class="en">Kabsa</span></span></b><p><span class="ar">الرز ينطبخ في مرق اللحم والبهارات، وكل حبّة لها طعم.</span><span class="en">Rice simmered in spiced lamb broth, so every grain tastes of it.</span></p></div>
+    <div><b><span><span class="ar">كبســة</span><span class="en">Kabsa</span></span></b><p><span class="ar">الرز ينطبخ في مرق اللحم والبهارات، وكل حبّة لها طعم.</span><span class="en">Rice simmered in spiced lamb broth, so every grain tastes of it.</span></p></div>
     <div><b><span><span class="ar">حنيذ</span><span class="en">Haneeth</span></span></b><p><span class="ar">أكلة أهل الجنوب. لحم يطوّل في التنّور لين يفكّ عن العظم.</span><span class="en">A southern classic. Lamb left in the oven until it falls off the bone.</span></p></div>
   </div>
   <div class="picks" id="picks" role="radiogroup" aria-label="الطبق">
@@ -519,7 +519,7 @@ void main(){
   let size = 0; const fit = () => { const s = Math.min(1500, Math.round(orb.offsetWidth * Math.min(devicePixelRatio || 1, small() ? 1.6 : 1.4))); if (s === size || !s) return; size = s; cv.width = cv.height = s; gl.viewport(0, 0, s, s); gl.uniform1f(uS, 1.6 * K / s * 1.4); };
   fit(); addEventListener('resize', fit);
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); paint = null; root.classList.remove('gl'); });
-  paint = t => { gl.uniform1f(uA, H.a * Math.PI / 180); gl.uniform1f(uU, t); gl.uniform2f(uM, H.px, -H.py); gl.uniform1f(uX, still ? .8 : 1); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  paint = t => { gl.uniform1f(uA, H.a * Math.PI / 180); gl.uniform1f(uU, t); gl.uniform2f(uM, H.px, -H.py); gl.uniform1f(uX, still ? .42 : .85); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   paint(still || calm ? 7.5 : T); root.classList.add('gl');
 };
 /* the photo, straightened so the tray is a true circle; shared by the hero and the sofra */
